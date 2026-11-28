@@ -42,7 +42,7 @@ window.SB_MENU = [
   {id:'s12',kind:'sandwich',num:'12',name:'هوت دوج',price:55,detail:'سوسيس هوت دوج مشوي مع مسطردة',photo:'assets/n-hotdog.jpg'},
   {id:'f01',kind:'fries',num:'01',name:'باكت بطاطس',price:30,detail:'بطاطس مقلية دهبي ومقرمشة',photo:''},
   {id:'f02',kind:'fries',num:'02',name:'بطاطس بصوص الشيدر أو الرانش',price:45,detail:'بطاطس مقرمشة مغطية بصوص الشيدر أو الرانش، إنت اللي تختار',photo:''},
-  {id:'f03',kind:'fries',num:'03',name:'علبة زنجر على بطاطس وصوص',price:85,detail:'قطع زنجر فراخ مقرمشة فوق بطاطس دهبي ومعاها صوص',photo:''},
+  {id:'f03',kind:'fries',num:'03',name:'زنجر فرايز',price:85,detail:'قطع زنجر فراخ مقرمشة فوق بطاطس دهبي ومعاها صوص',photo:''},
   {id:'sd01',kind:'side',num:'01',name:'أصابع موتزاريلا (6 قطع)',price:50,detail:'ستة أصابع موتزاريلا مقرمشة من برا وسايحة من جوه',photo:''},
   {id:'sd02',kind:'side',num:'02',name:'ناجتس فراخ (8 قطع)',price:55,detail:'تمن قطع ناجتس فراخ دهبي ومقرمش',photo:''},
   {id:'sd03',kind:'side',num:'03',name:'خبز التوم والجبنة المحمص',price:40,detail:'خبز محمص بالتوم والجبنة الدايبة',photo:''},
