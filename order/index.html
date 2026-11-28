@@ -41,6 +41,8 @@
     <div class="sbo-grid" id="grid-sand"></div>
   </section>
 
+  <div id="more-sections"></div>
+
   <section class="card">
     <h3 style="margin-top:0">طلبك</h3>
     <div id="cart"></div>
@@ -72,7 +74,8 @@ const M=window.SB_MENU, money=window.SB_MONEY, api=window.SB_API, errText=window
 let byId,extras;
 function rebuildM(){byId=Object.fromEntries(M.map(m=>[m.id,m]));extras=M.filter(m=>m.kind==='extra');}
 const SAUCE=['x05','x06','x07','x08','x09'];
-function extrasFor(l){return byId[l.id].kind==='pizza'?extras:extras.filter(x=>SAUCE.includes(x.id));}
+function extrasFor(l){const k=byId[l.id].kind;return k==='pizza'?extras:k==='sandwich'?extras.filter(x=>SAUCE.includes(x.id)):[];}
+function choicesFor(l){const k=byId[l.id].kind;return (k==='combo'?['c01','c02','c03']:l.id==='f02'?['c11','c12']:[]).map(i=>byId[i]).filter(Boolean);}
 rebuildM();
 let lines=[], keyN=0, busy=false;
 let token=localStorage.getItem('sb-order-token.v1')||'';
@@ -80,15 +83,47 @@ let token=localStorage.getItem('sb-order-token.v1')||'';
 const unit=l=>byId[l.id].price+(l.extras||[]).reduce((t,x)=>t+byId[x].price,0);
 const total=()=>lines.reduce((t,l)=>t+unit(l)*l.qty,0);
 
+const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭'};
+const SECS=[
+ {k:'fries',cls:'fr',ic:'🍟',t:'البطاطس',s:'سخنة ومقرمشة'},
+ {k:'side',cls:'sd',ic:'🧀',t:'حاجات جنب',s:'تكمل بيها الطلب'},
+ {k:'drink',cls:'dr',ic:'🥤',t:'المشروبات',s:'ساقعة وملبّنة'},
+ {k:'kids',cls:'kd',ic:'🧸',t:'ركن الكيدز',s:'أكل على قد الصغيرين',note:'كيدز ميل: أي صنف من هنا + عصير + لعبة بزيادة 35 ج.م بس'}];
+const COMBO_DRINKS=['c01','c02','c03'];
+let cmb={s:'',d:'c01'};
+const qtyOf=id=>lines.filter(l=>l.id===id).reduce((t,l)=>t+l.qty,0);
 function card(m){
-  const qty=lines.filter(l=>l.id===m.id).reduce((t,l)=>t+l.qty,0);
-  return `<div class="sbo-card">${m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:''}<div class="sbo-card-b"><b>${m.name}</b><p class="sbo-detail">${m.detail}</p><div class="sbo-card-f"><span class="sbo-price">${money(m.price)}</span><button type="button" class="sbo-add" onclick="add('${m.id}')">${qty>0?`+ زود (${qty})`:'+ أضف'}</button></div></div></div>`;
+  const qty=qtyOf(m.id);
+  const pic=m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:`<div class="sbo-ico" aria-hidden="true">${ICON[m.id]||'🍽️'}</div>`;
+  let acts;
+  if(m.id==='f02')acts=`<div class="sbo-acts"><button type="button" class="sbo-add sm" onclick="add('f02',['c11'])">+ شيدر</button><button type="button" class="sbo-add sm" onclick="add('f02',['c12'])">+ رانش</button></div>`;
+  else if(m.kind==='kids'){const mm=byId['km0'+m.id.slice(2)];acts=`<div class="sbo-acts"><button type="button" class="sbo-add sm" onclick="add('${m.id}')">${qty>0?`+ زود (${qty})`:'+ أضف'}</button>${mm?`<button type="button" class="sbo-add sm alt" onclick="add('${mm.id}')">+ كيدز ميل ${money(mm.price)}</button>`:''}</div>`;}
+  else acts=`<button type="button" class="sbo-add" onclick="add('${m.id}')">${qty>0?`+ زود (${qty})`:'+ أضف'}</button>`;
+  return `<div class="sbo-card">${pic}<div class="sbo-card-b"><b>${m.name}</b><p class="sbo-detail">${m.detail}</p><div class="sbo-card-f"><span class="sbo-price">${money(m.price)}</span>${acts}</div></div></div>`;
+}
+function comboHtml(){
+  const sands=M.filter(m=>m.kind==='sandwich'&&byId['cb'+m.id.slice(1)]);
+  const drinks=COMBO_DRINKS.map(i=>byId[i]).filter(Boolean);
+  if(!sands.length||!drinks.length)return '';
+  if(!sands.some(m=>m.id===cmb.s))cmb.s=sands[0].id;
+  if(!drinks.some(m=>m.id===cmb.d))cmb.d=drinks[0].id;
+  const sw=byId[cmb.s], c=byId['cb'+cmb.s.slice(1)], fries=byId.f01, dr=byId.d01;
+  const sep=sw.price+(fries?fries.price:30)+(dr?dr.price:25);
+  return `<section class="sbs sbs-cb"><div class="sbs-h"><div class="sbs-ic" aria-hidden="true">🔥</div><div><h3>الكومبو</h3><small>ساندوتش + بطاطس + مشروب</small></div><span class="sbs-badge">وفر ${sep-c.price} ج</span></div>
+  <div class="sbs-b"><p class="sbs-note" style="color:var(--green);border-color:var(--orange)">اختار أي ساندوتش، وهنزود عليه باكت بطاطس ومشروب بسعر الساندوتش + 40 ج.م بس</p><div class="cmb-f">
+  <label>الساندوتش<select onchange="cmb.s=this.value;renderMenu()">${sands.map(m=>`<option value="${m.id}"${m.id===cmb.s?' selected':''}>${m.name}</option>`).join('')}</select></label>
+  <label>المشروب<select onchange="cmb.d=this.value;renderMenu()">${drinks.map(m=>`<option value="${m.id}"${m.id===cmb.d?' selected':''}>${m.name.replace('مشروب: ','')}</option>`).join('')}</select></label>
+  <div class="cmb-p"><b>${money(c.price)}</b><s>${money(sep)}</s><span>وفرت ${sep-c.price} ج</span></div>
+  <button type="button" class="btn" onclick="add('${c.id}',['${cmb.d}'])">+ أضف الكومبو${qtyOf(c.id)?` (${qtyOf(c.id)})`:''}</button></div></div></section>`;
 }
 function renderMenu(){
   document.getElementById('grid-pizza').innerHTML=M.filter(m=>m.kind==='pizza').map(card).join('');
   document.getElementById('grid-sand').innerHTML=M.filter(m=>m.kind==='sandwich').map(card).join('');
+  document.getElementById('more-sections').innerHTML=SECS.map(sc=>{const its=M.filter(m=>m.kind===sc.k);if(!its.length)return '';
+    return `<section class="sbs sbs-${sc.cls}"><div class="sbs-h"><div class="sbs-ic" aria-hidden="true">${sc.ic}</div><div><h3>${sc.t}</h3><small>${sc.s}</small></div></div><div class="sbs-b">${sc.note?`<p class="sbs-note">${sc.note}</p>`:''}<div class="sbo-grid">${its.map(card).join('')}</div></div></section>`;}).join('')+comboHtml();
 }
-function add(id){lines.push({key:++keyN,id,qty:1,extras:[]});renderAll();}
+function add(id,ex){lines.push({key:++keyN,id,qty:1,extras:ex||[]});renderAll();}
+function setChoice(k,x){patch(k,l=>({...l,extras:[...(l.extras||[]).filter(e=>byId[e]&&byId[e].kind!=='choice'),x]}));}
 function patch(k,f){lines=lines.map(l=>l.key===k?f(l):l);renderAll();}
 function removeLine(k){lines=lines.filter(l=>l.key!==k);renderAll();}
 function toggleX(k,x){patch(k,l=>({...l,extras:(l.extras||[]).includes(x)?l.extras.filter(e=>e!==x):[...(l.extras||[]),x]}));}
@@ -98,7 +133,8 @@ function renderCart(){
   if(!lines.length){el.innerHTML='<p class="muted">لسه مفيش أصناف. اضغط على صنف فوق.</p>';}
   else el.innerHTML=lines.map(l=>`<div class="sbo-line"><div class="sbo-line-h"><b>${byId[l.id].name}</b><span>${money(unit(l)*l.qty)}</span></div>
     <div class="sbo-step"><button type="button" aria-label="قلل" onclick="${l.qty>1?`patch(${l.key},x=>({...x,qty:x.qty-1}))`:`removeLine(${l.key})`}">−</button><b>${l.qty}</b><button type="button" aria-label="زود" onclick="patch(${l.key},x=>({...x,qty:Math.min(20,x.qty+1)}))">+</button></div>
-    ${byId[l.id].kind!=='extra'?`<div class="sbo-chips">${extrasFor(l).map(x=>`<label class="sbo-chip${(l.extras||[]).includes(x.id)?' on':''}"><input type="checkbox" ${(l.extras||[]).includes(x.id)?'checked':''} onchange="toggleX(${l.key},'${x.id}')">${x.name} +${x.price}</label>`).join('')}</div>`:''}</div>`).join('');
+    ${choicesFor(l).length?`<div class="sbo-pick">${l.id==='f02'?'اختار الصوص':'اختار المشروب'}</div><div class="sbo-chips">${choicesFor(l).map(x=>`<label class="sbo-chip${(l.extras||[]).includes(x.id)?' on':''}"><input type="radio" name="ch${l.key}" ${(l.extras||[]).includes(x.id)?'checked':''} onchange="setChoice(${l.key},'${x.id}')">${x.name.replace(/^(مشروب|صوص): /,'')}</label>`).join('')}</div>`:''}
+    ${extrasFor(l).length?`<div class="sbo-chips">${extrasFor(l).map(x=>`<label class="sbo-chip${(l.extras||[]).includes(x.id)?' on':''}"><input type="checkbox" ${(l.extras||[]).includes(x.id)?'checked':''} onchange="toggleX(${l.key},'${x.id}')">${x.name} +${x.price}</label>`).join('')}</div>`:''}</div>`).join('');
   const tp=document.getElementById('cart-total');
   tp.style.display=lines.length?'':'none';
   tp.querySelector('b').textContent='إجمالي الأصناف: '+money(total());
