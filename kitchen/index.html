@@ -51,7 +51,7 @@
         <div class="sbo-form">
           <label>الاسم<input id="mf-name" maxlength="60"></label>
           <label>السعر (جنيه)<input id="mf-price" type="number" inputmode="numeric" min="1" max="5000" step="1" dir="ltr"></label>
-          <label>القسم<select id="mf-kind"><option value="pizza">بيتزا</option><option value="sandwich">سندوتشات</option><option value="extra">إضافات (على البيتزا)</option></select></label>
+          <label>القسم<select id="mf-kind"><option value="pizza">بيتزا</option><option value="sandwich">سندوتشات</option><option value="extra">إضافات (على البيتزا)</option><option value="fries">بطاطس</option><option value="side">حاجات جنب</option><option value="drink">مشروبات</option><option value="kids">ركن الكيدز</option><option value="kidsmeal">كيدز ميل</option><option value="combo">كومبو</option></select></label>
           <label>الوصف<textarea id="mf-detail" rows="3" maxlength="300"></textarea></label>
           <label>الصورة<input id="mf-photo" type="file" accept="image/*"></label>
           <img id="mf-prev" alt="" style="display:none;max-width:160px;border-radius:12px">
@@ -187,7 +187,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch
 
 
 /* ---- menu editor (staff only; the database enforces it) ---- */
-const KIND_AR={pizza:'البيتزا',sandwich:'السندوتشات',extra:'الإضافات'};
+const KIND_AR={pizza:'البيتزا',sandwich:'السندوتشات',extra:'الإضافات',fries:'البطاطس',side:'حاجات جنب',drink:'المشروبات',kids:'ركن الكيدز',kidsmeal:'كيدز ميل',combo:'الكومبو'};
 let mrows=[], medit=null, mfile=null;
 const $=id=>document.getElementById(id);
 function menuErr(m){const e=$('menu-err');e.textContent=m||'';e.style.display=m?'':'none';}
@@ -201,7 +201,7 @@ async function menuLoad(){
   catch(e){menuErr('ما قدرتش أحمّل المنيو. جرّب تاني.');}
 }
 function renderMenuList(){
-  $('menu-list').innerHTML=['pizza','sandwich','extra'].map(k=>{
+  $('menu-list').innerHTML=['pizza','sandwich','extra','fries','side','drink','kids','kidsmeal','combo'].map(k=>{
     const its=mrows.filter(m=>m.kind===k);
     return `<h4>${KIND_AR[k]}</h4>`+(its.length?its.map(m=>`<div class="sbo-line" style="${m.active?'':'opacity:.55'}"><div class="sbo-line-h"><span style="display:flex;gap:10px;align-items:center">${m.photo?`<img src="${escK(m.photo)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:10px">`:''}<b>${escK(m.name)}</b></span><span>${m.price} ج.م${m.active?'':' · مخفي'}</span></div>
       <div class="sbo-actions"><button type="button" class="btn sm sec" onclick="menuEdit('${m.id}')">تعديل</button><button type="button" class="btn ghost sm" onclick="menuToggle('${m.id}',${!m.active})">${m.active?'إخفاء':'إظهار'}</button></div></div>`).join(''):'<p class="muted">فاضي</p>');
