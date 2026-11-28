@@ -83,7 +83,7 @@ let token=localStorage.getItem('sb-order-token.v1')||'';
 const unit=l=>byId[l.id].price+(l.extras||[]).reduce((t,x)=>t+byId[x].price,0);
 const total=()=>lines.reduce((t,l)=>t+unit(l)*l.qty,0);
 
-const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭'};
+const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭',k07:'🍕'};
 const SECS=[
  {k:'fries',cls:'fr',ic:'🍟',t:'البطاطس',s:'سخنة ومقرمشة'},
  {k:'side',cls:'sd',ic:'🧀',t:'حاجات جنب',s:'تكمل بيها الطلب'},
