@@ -66,6 +66,11 @@
       <button type="button" data-f="all" class="on" aria-pressed="true">كل الأقسام</button>
       <button type="button" data-f="pizza" aria-pressed="false">البيتزا اللارج</button>
       <button type="button" data-f="sandwich" aria-pressed="false">السندوتشات</button>
+      <button type="button" data-f="fries" aria-pressed="false">🍟 البطاطس</button>
+      <button type="button" data-f="side" aria-pressed="false">🧀 حاجات جنب</button>
+      <button type="button" data-f="drink" aria-pressed="false">🥤 المشروبات</button>
+      <button type="button" data-f="kids" aria-pressed="false">🧸 ركن الكيدز</button>
+      <button type="button" data-f="combo" aria-pressed="false">🔥 الكومبو</button>
     </div>
     <div id="menu-sections"><section class="sbm-menu"><h3>البيتزا اللارج</h3><div class="sbm-row"><span class="n">01</span><div class="b"><b>مارجريتا</b><span>صوص البيتزا الإيطالي - موتزاريلا - فلفل - زيتون - زعتر</span></div><span class="p">125 ج.م</span></div><div class="sbm-row"><span class="n">02</span><div class="b"><b>ميكس جبنة</b><span>صوص البيتزا الإيطالي - موتزاريلا - شيدر - رومي - امنتال - صوص جبنة - جودة - زعتر</span></div><span class="p">145 ج.م</span></div><div class="sbm-row"><span class="n">03</span><div class="b"><b>تشيكن رانش</b><span>صوص البيتزا الإيطالي - موتزاريلا - فراخ جريل - مشروم - صوص الرانش - زعتر</span></div><span class="p">150 ج.م</span></div><div class="sbm-row"><span class="n">04</span><div class="b"><b>تشيكن باربيكيو</b><span>صوص البيتزا الإيطالي - موتزاريلا - فراخ جريل - بصل - مشروم - صوص الباربيكيو - زعتر</span></div><span class="p">145 ج.م</span></div><div class="sbm-row"><span class="n">05</span><div class="b"><b>شاورما فراخ</b><span>صوص البيتزا الإيطالي - موتزاريلا - شاورما فراخ جريل - فلفل فريش - بصل - زعتر</span></div><span class="p">150 ج.م</span></div><div class="sbm-row"><span class="n">06</span><div class="b"><b>تشيكن كريسبي</b><span>صوص البيتزا الإيطالي - موتزاريلا - فراخ كريسبي - فلفل - زعتر</span></div><span class="p">150 ج.م</span></div><div class="sbm-row"><span class="n">07</span><div class="b"><b>سجق شرقي</b><span>صوص البيتزا الإيطالي - موتزاريلا - سجق - بصل - فلفل - زعتر</span></div><span class="p">155 ج.م</span></div><div class="sbm-row"><span class="n">08</span><div class="b"><b>سوبر سوبريم</b><span>صوص البيتزا الإيطالي - موتزاريلا - بيبروني - سلامي - سجق إيطالي - فلفل - بصل - زيتون - زعتر</span></div><span class="p">160 ج.م</span></div><div class="sbm-row"><span class="n">09</span><div class="b"><b>تونة</b><span>صوص البيتزا الإيطالي - موتزاريلا - تونة - بصل - فلفل - زيتون - زعتر</span></div><span class="p">165 ج.م</span></div><div class="sbm-row"><span class="n">10</span><div class="b"><b>ميكس لحوم</b><span>صوص البيتزا الإيطالي - موتزاريلا - سجق - سلامي - شرائح اللحم - فلفل - زعتر</span></div><span class="p">170 ج.م</span></div></section><section class="sbm-menu"><h3>السندوتشات</h3><div class="sbm-row"><span class="n">01</span><div class="b"><b>برجر على الفحم</b><span>بيف مشوي على الفحم مع جبنة وخضار</span></div><span class="p">60 ج.م</span></div><div class="sbm-row"><span class="n">02</span><div class="b"><b>دبل برجر على الفحم</b><span>قطعتين بيف مشوي على الفحم</span></div><span class="p">100 ج.م</span></div><div class="sbm-row"><span class="n">03</span><div class="b"><b>سندوتش كريسبي تشيكن</b><span>فراخ كريسبي مقرمشة</span></div><span class="p">65 ج.م</span></div><div class="sbm-row"><span class="n">04</span><div class="b"><b>دبل كريسبي تشيكن</b><span>قطعتين فراخ كريسبي</span></div><span class="p">90 ج.م</span></div></section></div>
     <p class="sbm-photonote">الصور توضيحية ومصنوعة للتوضيح فقط، وليست صور المنتج الفعلي.</p>
@@ -76,6 +81,7 @@
     <h3 style="margin-top:0">اطلب</h3>
     <div id="order-pizza"></div>
     <div id="order-sand"></div>
+    <div id="order-more"></div>
     <div class="sbm-total">إجمالي الأصناف: <b id="sum">0 ج.م</b><small>بدون رسوم التوصيل، والإجمالي النهائي بيتأكد معاك قبل التنفيذ</small></div>
     <label>الاسم<input id="cname" autocomplete="name"></label>
     <label>العنوان بالتفصيل<textarea id="caddr" rows="2"></textarea></label>
@@ -109,20 +115,28 @@ window.SB_TRACK.lookup(document.getElementById("live-lookup"),document.getElemen
 <script>
 const ORDER_PHONE='201102707994';
 const M=window.SB_MENU, money=window.SB_MONEY;
-let pizza,extras,sandwiches,pizzaMap;
-function rebuildM(){pizza=M.filter(i=>i.kind==='pizza');extras=M.filter(i=>i.kind==='extra');sandwiches=M.filter(i=>i.kind==='sandwich');pizzaMap=Object.fromEntries(pizza.map(i=>[i.num,i]));}
+let pizza,extras,sandwiches,pizzaMap,byId;
+function rebuildM(){byId=Object.fromEntries(M.map(i=>[i.id,i]));pizza=M.filter(i=>i.kind==='pizza');extras=M.filter(i=>i.kind==='extra');sandwiches=M.filter(i=>i.kind==='sandwich');pizzaMap=Object.fromEntries(pizza.map(i=>[i.num,i]));}
 rebuildM();
-let units=[], sq={}, uidn=1, active='all';
+let units=[], sq={}, uidn=1, active='all', oq={}, cmbs=[], cmb={s:'',d:'c01'};
 
 /* ---- menu browsing ---- */
-function row(i){return `<div class="sbm-row">${i.photo?`<img src="${i.photo}" alt="${i.name}" loading="lazy">`:''}<span class="n">${i.num}</span><div class="b"><b>${i.name}</b><span>${i.detail}</span></div><span class="p">${i.price} ج.م</span></div>`;}
+const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭'};
+const MORE=[{k:'fries',cls:'fr',ic:'🍟',t:'البطاطس',s:'سخنة ومقرمشة'},{k:'side',cls:'sd',ic:'🧀',t:'حاجات جنب',s:'تكمل بيها الطلب'},{k:'drink',cls:'dr',ic:'🥤',t:'المشروبات',s:'ساقعة وملبّنة'},{k:'kids',cls:'kd',ic:'🧸',t:'ركن الكيدز',s:'أكل على قد الصغيرين',note:'كيدز ميل: أي صنف من هنا + عصير + لعبة بزيادة 35 ج.م بس'}];
+function row(i){return `<div class="sbm-row">${i.photo?`<img src="${i.photo}" alt="${i.name}" loading="lazy">`:''}<span class="n"${ICON[i.id]?' style="font-size:24px;min-width:34px"':''}>${ICON[i.id]||i.num}</span><div class="b"><b>${i.name}</b><span>${i.detail}</span></div><span class="p">${i.price} ج.م</span></div>`;}
+function moreSec(sc,its){return `<section class="sbs sbs-${sc.cls}"><div class="sbs-h"><div class="sbs-ic" aria-hidden="true">${sc.ic}</div><div><h3>${sc.t}</h3><small>${sc.s}</small></div>${sc.badge?`<span class="sbs-badge">${sc.badge}</span>`:''}</div><div class="sbs-b">${sc.note?`<p class="sbs-note"${sc.cls==='cb'?' style="color:var(--green);border-color:var(--orange)"':''}>${sc.note}</p>`:''}${its.map(row).join('')}</div></section>`;}
+function comboSave(){const f=byId.f01,d=byId.d01;return (f?f.price:30)+(d?d.price:25)-40;}
 function renderMenu(){
+  const combos=M.filter(i=>i.kind==='combo');
   const secs=[
     {id:'pizza',name:'البيتزا اللارج',en:'LARGE PIZZA',items:pizza,extra:extras},
     {id:'sandwich',name:'السندوتشات',en:'SANDWICHES',items:sandwiches,extra:[]}
   ].filter(s=>active==='all'||s.id===active);
-  document.getElementById('menu-sections').innerHTML=secs.map(s=>`<section class="sbm-menu"><small dir="ltr">${s.en}</small><h3>${s.name}</h3>${s.items.map(row).join('')}${s.extra.length?`<div class="sbm-extras"><h4>إضافات</h4>${s.extra.map(row).join('')}</div>`:''}</section>`).join('');
-  const total=pizza.length+sandwiches.length, shown=secs.reduce((n,s)=>n+s.items.length,0);
+  const more=MORE.filter(sc=>(active==='all'||sc.k===active)&&M.some(i=>i.kind===sc.k)).map(sc=>moreSec(sc,M.filter(i=>i.kind===sc.k))).join('');
+  const cb=(active==='all'||active==='combo')&&combos.length?moreSec({cls:'cb',ic:'🔥',t:'الكومبو',s:'ساندوتش + باكت بطاطس + مشروب',badge:'وفر '+comboSave()+' ج',note:'أي ساندوتش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير) بسعر الساندوتش + 40 ج.م بس'},combos):'';
+  document.getElementById('menu-sections').innerHTML=secs.map(s=>`<section class="sbm-menu"><small dir="ltr">${s.en}</small><h3>${s.name}</h3>${s.items.map(row).join('')}${s.extra.length?`<div class="sbm-extras"><h4>إضافات</h4>${s.extra.map(row).join('')}</div>`:''}</section>`).join('')+more+cb;
+  const SHOWN=['pizza','sandwich','fries','side','drink','kids','combo'];
+  const total=M.filter(i=>SHOWN.includes(i.kind)).length, shown=secs.reduce((n,s)=>n+s.items.length,0)+(more?M.filter(i=>MORE.some(sc=>sc.k===i.kind&&(active==='all'||sc.k===active))).length:0)+(cb?combos.length:0);
   document.getElementById('menu-count').textContent=`ظاهر ${shown} من ${total} صنف`;
 }
 document.querySelectorAll('.sbm-filters button').forEach(b=>b.addEventListener('click',()=>{
@@ -137,6 +151,10 @@ function addUnit(n){if(unitsOf(n).length>=20)return;units.push({uid:uidn++,key:n
 function delUnit(uid){units=units.filter(u=>u.uid!==uid);renderOrder();}
 function delLast(n){const idx=units.map(u=>u.key).lastIndexOf(n);if(idx>=0)units=units.filter((_,i)=>i!==idx);renderOrder();}
 function togX(uid,j){units=units.map(u=>u.uid===uid?{...u,x:u.x.map((v,k)=>k===j?!v:v)}:u);renderOrder();}
+function setO(k,d){oq[k]=Math.max(0,Math.min(20,(oq[k]||0)+d));renderOrder();}
+function addCmb(){if(cmbs.length>=10)return;cmbs.push({uid:uidn++,s:cmb.s,d:cmb.d});renderOrder();}
+function delCmb(u){cmbs=cmbs.filter(c=>c.uid!==u);renderOrder();}
+function entries(){const out=[];M.forEach(i=>{if(['fries','side','drink','kids','kidsmeal'].includes(i.kind)){if(i.id==='f02'){out.push({k:'f02|c11',label:'بطاطس بصوص الشيدر',price:i.price},{k:'f02|c12',label:'بطاطس بصوص الرانش',price:i.price});}else out.push({k:i.id,label:i.name,price:i.price});}});return out;}
 function setS(n,d){sq[n]=Math.max(0,Math.min(20,(sq[n]||0)+d));renderOrder();}
 const unitPrice=u=>pizzaMap[u.key].price+extras.reduce((t,x,j)=>t+(u.x[j]?x.price:0),0);
 
@@ -150,24 +168,30 @@ function renderOrder(){
   }).join('');
   document.getElementById('order-sand').innerHTML=sandwiches.map(i=>`<div class="ogroup"><div class="sbm-oline"><span class="sbm-oname">${i.name}<small>${i.price} ج.م</small></span>
     <span class="sbo-step"><button type="button" aria-label="زود ${i.name}" onclick="setS('${i.num}',1)">+</button><b aria-live="polite">${sq[i.num]||0}</b><button type="button" aria-label="قلل ${i.name}" onclick="setS('${i.num}',-1)">−</button></span></div></div>`).join('');
+  const ents=entries(), sands=sandwiches.filter(m=>byId['cb'+m.id.slice(1)]), dks=['c01','c02','c03'].map(i=>byId[i]).filter(Boolean);
+  if(!sands.some(m=>m.id===cmb.s))cmb.s=sands.length?sands[0].id:'';
+  if(!dks.some(m=>m.id===cmb.d))cmb.d=dks.length?dks[0].id:'';
+  document.getElementById('order-more').innerHTML=(ents.length?`<h4 style="margin:16px 0 4px;color:var(--green)">حاجات تانية</h4>`+ents.map(e=>`<div class="ogroup"><div class="sbm-oline"><span class="sbm-oname">${e.label}<small>${e.price} ج.م</small></span><span class="sbo-step"><button type="button" aria-label="زود ${e.label}" onclick="setO('${e.k}',1)">+</button><b aria-live="polite">${oq[e.k]||0}</b><button type="button" aria-label="قلل ${e.label}" onclick="setO('${e.k}',-1)">−</button></span></div></div>`).join(''):'')
+   +(sands.length&&dks.length?`<h4 style="margin:16px 0 4px;color:var(--green)">🔥 كومبو (وفر ${comboSave()} ج)</h4><div class="cmb-f"><label>الساندوتش<select onchange="cmb.s=this.value;renderOrder()">${sands.map(m=>`<option value="${m.id}"${m.id===cmb.s?' selected':''}>${m.name}</option>`).join('')}</select></label><label>المشروب<select onchange="cmb.d=this.value;renderOrder()">${dks.map(m=>`<option value="${m.id}"${m.id===cmb.d?' selected':''}>${m.name.replace('مشروب: ','')}</option>`).join('')}</select></label><button type="button" class="btn" onclick="addCmb()">+ أضف الكومبو ${byId['cb'+cmb.s.slice(1)]?byId['cb'+cmb.s.slice(1)].price:''} ج.م</button></div>`+cmbs.map(c=>{const m=byId['cb'+c.s.slice(1)];return m?`<div class="sbm-unit"><div class="sbm-unit-h"><span>${m.name} + ${byId[c.d]?byId[c.d].name.replace('مشروب: ',''):''} = ${m.price} ج.م</span><button type="button" class="sbm-del" onclick="delCmb(${c.uid})">شيل</button></div></div>`:'';}).join(''):'');
   const sandChosen=sandwiches.filter(i=>(sq[i.num]||0)>0);
-  const sum=units.reduce((t,u)=>t+unitPrice(u),0)+sandChosen.reduce((t,i)=>t+i.price*(sq[i.num]||0),0);
+  const otherChosen=ents.filter(e=>(oq[e.k]||0)>0), cmbOk=cmbs.filter(c=>byId['cb'+c.s.slice(1)]);
+  const sum=units.reduce((t,u)=>t+unitPrice(u),0)+sandChosen.reduce((t,i)=>t+i.price*(sq[i.num]||0),0)+otherChosen.reduce((t,e)=>t+e.price*oq[e.k],0)+cmbOk.reduce((t,c)=>t+byId['cb'+c.s.slice(1)].price,0);
   document.getElementById('sum').textContent=money(sum);
-  updateSend(sum,sandChosen);
+  updateSend(sum,sandChosen,otherChosen,cmbOk);
 }
-function updateSend(sum,sandChosen){
+function updateSend(sum,sandChosen,otherChosen,cmbOk){
   const cname=document.getElementById('cname').value, caddr=document.getElementById('caddr').value, cnote=document.getElementById('cnote').value;
-  const ready=(units.length>0||sandChosen.length>0)&&cname.trim().length>1&&caddr.trim().length>4;
+  const ready=(units.length>0||sandChosen.length>0||otherChosen.length>0||cmbOk.length>0)&&cname.trim().length>1&&caddr.trim().length>4;
   const a=document.getElementById('send');
   if(!ready){a.classList.add('off');a.setAttribute('aria-disabled','true');a.removeAttribute('href');return;}
   const unitLines=units.map((u,k)=>{const nm=pizzaMap[u.key].name;const ex=extras.filter((_,j)=>u.x[j]).map(x=>x.name.startsWith('إضافة ')?x.name:'إضافة '+x.name);return `${k+1}) بيتزا لارج ${nm}${ex.length?' مع '+ex.join(' + '):' (بدون إضافات)'} = ${unitPrice(u)} ج.م`;});
-  const msg=['طلب جديد من منيو سوبر بابا','',...(units.length?['البيتزا (كل بيتزا في سطر مستقل):',...unitLines,'']:[]),...(sandChosen.length?['السندوتشات:',...sandChosen.map(i=>`${sq[i.num]} × ${i.name} = ${i.price*(sq[i.num]||0)} ج.م`),'']:[]),`إجمالي الأصناف: ${sum} ج.م (بدون التوصيل)`,'',`الاسم: ${cname.trim()}`,`العنوان: ${caddr.trim()}`,...(cnote.trim()?[`ملاحظات: ${cnote.trim()}`]:[]),'','برجاء تأكيد التوصيل والإجمالي النهائي.'].join('\n');
+  const msg=['طلب جديد من منيو سوبر بابا','',...(units.length?['البيتزا (كل بيتزا في سطر مستقل):',...unitLines,'']:[]),...(sandChosen.length?['السندوتشات:',...sandChosen.map(i=>`${sq[i.num]} × ${i.name} = ${i.price*(sq[i.num]||0)} ج.م`),'']:[]),...(otherChosen.length?['حاجات تانية:',...otherChosen.map(e=>`${oq[e.k]} × ${e.label} = ${e.price*oq[e.k]} ج.م`),'']:[]),...(cmbOk.length?['كومبو (ساندوتش + باكت بطاطس + مشروب):',...cmbOk.map(c=>{const m=byId['cb'+c.s.slice(1)];return `${m.name} + ${byId[c.d]?byId[c.d].name.replace('مشروب: ',''):''} = ${m.price} ج.م`;}),'']:[]),`إجمالي الأصناف: ${sum} ج.م (بدون التوصيل)`,'',`الاسم: ${cname.trim()}`,`العنوان: ${caddr.trim()}`,...(cnote.trim()?[`ملاحظات: ${cnote.trim()}`]:[]),'','برجاء تأكيد التوصيل والإجمالي النهائي.'].join('\n');
   a.classList.remove('off');a.setAttribute('aria-disabled','false');
   a.href=`https://wa.me/${ORDER_PHONE}?text=${encodeURIComponent(msg)}`;
 }
 ['cname','caddr','cnote'].forEach(id=>document.getElementById(id).addEventListener('input',renderOrder));
 renderMenu();renderOrder();
-window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(ch=>{if(!ch)return;const n=extras.length;rebuildM();units=units.filter(u=>pizzaMap[u.key]);Object.keys(sq).forEach(k=>{if(!sandwiches.some(i=>i.num===k))delete sq[k];});if(extras.length!==n)units.forEach(u=>{u.x=extras.map(()=>false);});renderMenu();renderOrder();});
+window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(ch=>{if(!ch)return;const n=extras.length;rebuildM();units=units.filter(u=>pizzaMap[u.key]);Object.keys(sq).forEach(k=>{if(!sandwiches.some(i=>i.num===k))delete sq[k];});Object.keys(oq).forEach(k=>{if(!byId[k.split('|')[0]])delete oq[k];});cmbs=cmbs.filter(c=>byId['cb'+c.s.slice(1)]);if(extras.length!==n)units.forEach(u=>{u.x=extras.map(()=>false);});renderMenu();renderOrder();});
 </script>
 <script src="assets/reviews.js" defer></script>
 <script src="assets/pwa.js?v=4"></script>
