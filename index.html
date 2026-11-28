@@ -121,7 +121,7 @@ rebuildM();
 let units=[], sq={}, uidn=1, active='all', oq={}, cmbs=[], cmb={s:'',d:'c01'};
 
 /* ---- menu browsing ---- */
-const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭'};
+const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭',k07:'🍕'};
 const MORE=[{k:'fries',cls:'fr',ic:'🍟',t:'البطاطس',s:'سخنة ومقرمشة'},{k:'side',cls:'sd',ic:'🧀',t:'حاجات جنب',s:'تكمل بيها الطلب'},{k:'drink',cls:'dr',ic:'🥤',t:'المشروبات',s:'ساقعة وملبّنة'},{k:'kids',cls:'kd',ic:'🧸',t:'ركن الكيدز',s:'أكل على قد الصغيرين',note:'كيدز ميل: أي صنف من هنا + عصير + لعبة بزيادة 35 ج.م بس'}];
 function row(i){return `<div class="sbm-row">${i.photo?`<img src="${i.photo}" alt="${i.name}" loading="lazy">`:''}<span class="n"${ICON[i.id]?' style="font-size:24px;min-width:34px"':''}>${ICON[i.id]||i.num}</span><div class="b"><b>${i.name}</b><span>${i.detail}</span></div><span class="p">${i.price} ج.م</span></div>`;}
 function moreSec(sc,its){return `<section class="sbs sbs-${sc.cls}"><div class="sbs-h"><div class="sbs-ic" aria-hidden="true">${sc.ic}</div><div><h3>${sc.t}</h3><small>${sc.s}</small></div>${sc.badge?`<span class="sbs-badge">${sc.badge}</span>`:''}</div><div class="sbs-b">${sc.note?`<p class="sbs-note"${sc.cls==='cb'?' style="color:var(--green);border-color:var(--orange)"':''}>${sc.note}</p>`:''}${its.map(row).join('')}</div></section>`;}
