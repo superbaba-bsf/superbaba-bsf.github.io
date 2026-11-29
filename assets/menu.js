@@ -145,7 +145,7 @@ window.SB_OM=(function(){
     function total(){return lines.reduce(function(t,l){return t+unit(l)*l.qty;},0);}
     function count(){return lines.reduce(function(t,l){return t+l.qty;},0);}
     function qtyOf(id){return lines.filter(function(l){return l.id===id;}).reduce(function(t,l){return t+l.qty;},0);}
-    function extrasFor(l){var k=byId[l.id].kind;return k==='pizza'?extras:k==='sandwich'?extras.filter(function(x){return SAUCE.indexOf(x.id)>=0;}):[];}
+    function extrasFor(l){var k=byId[l.id].kind;var NUT=['x10','x11','x12','x13'];if(k==='pizza'){if(l.id==='p17')return extras.filter(function(x){return NUT.indexOf(x.id)>=0;});if(['p15','p18','p19'].indexOf(l.id)>=0)return [];return extras.filter(function(x){return NUT.indexOf(x.id)<0;});}return k==='sandwich'?extras.filter(function(x){return SAUCE.indexOf(x.id)>=0;}):[];}
     function choicesFor(l){var k=byId[l.id].kind;return (k==='combo'?['c01','c02','c03']:l.id==='f02'?['c11','c12']:[]).map(function(i){return byId[i];}).filter(Boolean);}
     function toast(t){var e=$('om-toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){e.style.display='none';},1600);}
     function card(m){
