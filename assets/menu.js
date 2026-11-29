@@ -273,7 +273,7 @@ window.SB_FLY=(function(){
       var pz=document.createElement('div');pz.innerHTML=pizza();pz.firstChild.style.cssText='left:50%;bottom:62%;position:absolute;width:'+Math.max(28,hr.width*.4)+'px;height:auto;margin-left:-'+Math.max(14,hr.width*.2)+'px';el.style.position='relative';el.appendChild(pz.firstChild);
       var last=S.lv>=LV.length-1;
       ov.querySelector('.fg-say').innerHTML='<span>برافو! البيتزا وصلت 🎉</span>';
-      var w=ov.querySelector('.fg-win');w.style.display='';
+      var w=ov.querySelector('.fg-win');if(last){setTimeout(function(){ov.classList.remove('on');document.body.style.overflow='';},1400);return;}w.style.display='';
       w.innerHTML='<div>'+(last?'أنت بطل التوصيل! خلصت كل المراحل':'عظيم! بابا وصّل البيتزا للبيت الأصفر')+'</div><button type="button" data-a="'+(last?'again':'next')+'">'+(last?'العب من الأول':'المرحلة الجاية')+'</button>';
     } else {
       el.classList.add('no');setTimeout(function(){el.classList.remove('no');},450);
