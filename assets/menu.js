@@ -123,7 +123,7 @@ window.SB_OM=(function(){
   +'.om-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--sand,#f6f1e7);z-index:5}.om-nav a{white-space:nowrap;border:1px solid var(--hair);background:#fff;border-radius:18px;padding:8px 14px;text-decoration:none;font-size:14px}'
   +'.om-step{display:inline-flex;align-items:center;gap:6px}.om-step button{width:44px;height:44px;border-radius:10px;border:0;background:var(--orange);color:#fff;font-size:22px;font-weight:700;cursor:pointer}.om-step b{min-width:22px;text-align:center}'
   +'.om-bar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);z-index:30;display:none}.om-bar button{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--green);color:#fff;font:inherit;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;line-height:1.3;box-shadow:0 4px 18px rgba(0,0,0,.3);cursor:pointer}.om-bar button>span{display:flex;align-items:center;gap:8px;line-height:1.3;padding:0}.om-bar .c{background:var(--orange);border-radius:12px;padding:2px 10px;line-height:1.4}'
-  +'.om-sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none}.om-sheet.on{display:block}.om-sheet>div{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--sand,#f6f1e7);border-radius:18px 18px 0 0;padding:14px 14px 28px}.om-sh{display:flex;justify-content:space-between;align-items:center}.om-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);background:#222;color:#fff;border-radius:20px;padding:8px 16px;font-size:14px;z-index:35;display:none}.om-pad{height:150px}.om-kids{background:#e8f7f5;border:2px dashed #2bb3a8;border-radius:16px;padding:12px}.om-kids>h3{background:linear-gradient(135deg,#0f8f88,#2bb3a8);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 6px}.om-kids>small{color:#0b5f5a}.om-kids .om-note{background:#fff;color:#0b5f5a}.om-kids .sbo-card{background:#fff;border:2px solid #bfe9e4}.om-kids .sbo-price{color:#0f7f79}.om-kids .sbo-add{background:#14a39a}.om-kids .sbo-add.alt{background:#0b5f5a}.om-kids .om-step button{background:#14a39a}.om-kids .sbo-card-f{flex-direction:column;align-items:stretch;gap:6px}.om-kids .sbo-acts{justify-content:flex-start}.om-nav a.k{border-color:#2bb3a8;color:#0f7f79;font-weight:700;background:#e8f7f5}.om-toy{display:inline-block;background:#fff3c4;color:#8a5a00;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700}.om-x{margin-top:6px}.om-x>summary{cursor:pointer;color:var(--green);font-weight:700;font-size:14px;padding:8px 0;min-height:36px}.om-x .sbo-chips{gap:4px;margin:2px 0}.om-x .sbo-chip{padding:3px 9px;font-size:12px;min-height:30px;line-height:1.4}.sbo-line .sbo-chips.om-ch .sbo-chip{padding:4px 10px;font-size:13px;min-height:32px}';
+  +'.om-sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none}.om-sheet.on{display:block}.om-sheet>div{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--sand,#f6f1e7);border-radius:18px 18px 0 0;padding:14px 14px 28px}.om-sh{display:flex;justify-content:space-between;align-items:center}.om-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);background:#222;color:#fff;border-radius:20px;padding:8px 16px;font-size:14px;z-index:35;display:none}.om-pad{height:150px}.og-play{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:14px;background:linear-gradient(135deg,#e8590c,#f59f00);color:#fff;font:inherit;padding:10px 14px;margin:6px 0 10px;cursor:pointer;text-align:right;min-height:64px;box-shadow:0 3px 10px rgba(0,0,0,.18)}.og-play b{font-size:18px;display:block}.og-play small{font-size:13px;opacity:.95}.og-play .og-i{font-size:34px}.og-ov{position:fixed;inset:0;z-index:20000;background:#0b3532;display:none;overflow:auto}.og-ov.on{display:block}.og-box{max-width:420px;margin:0 auto;padding:14px 12px 30px;color:#fff;text-align:center}.og-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.og-top h3{color:#fff;margin:0}.og-top button{background:#fff;color:var(--green);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}.og-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.og-c{aspect-ratio:1;border:0;border-radius:12px;padding:0;background:linear-gradient(135deg,#2bb3a8,#0f8f88);color:#fff;font-size:34px;cursor:pointer;overflow:hidden;position:relative;font:inherit}.og-c .bk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:34px}.og-c img{width:100%;height:100%;object-fit:cover;display:block}.og-c.up{background:#fff4dc}.og-c.ok{outline:4px solid #f59f00}.og-info{display:flex;justify-content:space-around;font-weight:700;margin:6px 0}.og-win{background:#fff4dc;color:var(--green);border-radius:14px;padding:12px;margin:10px 0;display:none}.og-win.on{display:block}.og-win .btn{margin-top:8px}.og-note{font-size:12px;opacity:.8;margin-top:8px}.og-pz{width:100%;max-width:300px;margin:6px auto;display:block}.og-steps{display:flex;justify-content:center;gap:6px;margin:4px 0 8px}.og-steps i{width:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}.og-steps i.on{background:#f59f00}.og-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.og-opts button{background:#fff4dc;color:var(--green);border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;min-height:48px;cursor:pointer;font-size:16px}.og-opts button.sel{outline:3px solid #f59f00}.og-say{background:#fff4dc;color:var(--green);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:700}.og-bar{height:14px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:10px 0}.og-bar>div{height:100%;width:0;background:#f59f00;transition:width 3s linear}.og-baba{width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:8px}.om-kids{background:#e8f7f5;border:2px dashed #2bb3a8;border-radius:16px;padding:12px}.om-kids>h3{background:linear-gradient(135deg,#0f8f88,#2bb3a8);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 6px}.om-kids>small{color:#0b5f5a}.om-kids .om-note{background:#fff;color:#0b5f5a}.om-kids .sbo-card{background:#fff;border:2px solid #bfe9e4}.om-kids .sbo-price{color:#0f7f79}.om-kids .sbo-add{background:#14a39a}.om-kids .sbo-add.alt{background:#0b5f5a}.om-kids .om-step button{background:#14a39a}.om-kids .sbo-card-f{flex-direction:column;align-items:stretch;gap:6px}.om-kids .sbo-acts{justify-content:flex-start}.om-nav a.k{border-color:#2bb3a8;color:#0f7f79;font-weight:700;background:#e8f7f5}.om-toy{display:inline-block;background:#fff3c4;color:#8a5a00;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700}.om-x{margin-top:6px}.om-x>summary{cursor:pointer;color:var(--green);font-weight:700;font-size:14px;padding:8px 0;min-height:36px}.om-x .sbo-chips{gap:4px;margin:2px 0}.om-x .sbo-chip{padding:3px 9px;font-size:12px;min-height:30px;line-height:1.4}.sbo-line .sbo-chips.om-ch .sbo-chip{padding:4px 10px;font-size:13px;min-height:32px}';
   var SECS=[{k:'pizza',id:'pizza',t:'بيتزا لارج',s:'اختار وزود إضافات من «عرض الطلب»'},{k:'sandwich',id:'sand',t:'سندوتشات',s:'برجر وكريسبي فراخ'},{k:'combo',id:'combo',t:'🔥 الكومبو',s:'ساندوتش + باكت بطاطس + مشروب',note:'أي ساندوتش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير) بسعر الساندوتش + 40 ج.م بس. اختار المشروب من «عرض الطلب».'},{k:'fries',id:'fries',t:'🍟 البطاطس',s:'سخنة ومقرمشة'},{k:'side',id:'side',t:'🧀 حاجات جنب',s:'تكمل بيها الطلب'},{k:'drink',id:'drink',t:'🥤 المشروبات',s:'ساقعة وملبّنة'},{k:'kids',id:'kids',t:'🧸 ركن الكيدز',s:'أكل على قد الصغيرين',note:'كيدز ميل: أي صنف من هنا + عصير + لعبة بزيادة 35 ج.م بس'}];
   var ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭',k07:'🍕'};
   var SAUCE=['x05','x06','x07','x08','x09'];
@@ -161,7 +161,7 @@ window.SB_OM=(function(){
     function renderMenu(){
       var secs=SECS.filter(function(s){return M.some(function(m){return m.kind===s.k;});});
       $('om-nav').innerHTML=secs.map(function(s){return '<a'+(s.k==='kids'?' class="k"':'')+' href="#om-'+s.id+'">'+s.t+'</a>';}).join('');
-      $('om-secs').innerHTML=secs.map(function(s){return '<section class="om-sec'+(s.k==='kids'?' om-kids':'')+'" id="om-'+s.id+'"><h3>'+s.t+'</h3><small>'+s.s+'</small>'+(s.note?'<p class="om-note">'+s.note+'</p>':'')+'<div class="sbo-grid">'+M.filter(function(m){return m.kind===s.k;}).map(card).join('')+'</div></section>';}).join('');
+      $('om-secs').innerHTML=secs.map(function(s){return '<section class="om-sec'+(s.k==='kids'?' om-kids':'')+'" id="om-'+s.id+'"><h3>'+s.t+'</h3><small>'+s.s+'</small>'+(s.note?'<p class="om-note">'+s.note+'</p>':'')+(s.k==='kids'?'<button type="button" class="og-play" data-game="1"><span class="og-i">🎮</span><span><b>العب: اعمل بيتزا مع بابا</b><small>اختار العجينة والصوص والجبنة وزيّن واخبزها</small></span></button>':'')+'<div class="sbo-grid">'+M.filter(function(m){return m.kind===s.k;}).map(card).join('')+'</div></section>';}).join('');
     }
     function defaultsFor(id,x){var k=byId[id].kind;if(x)return [x];if(k==='combo')return ['c01'];if(id==='f02')return ['c11'];return [];}
     function sig(l){return l.id+'|'+(l.extras||[]).slice().sort().join(',');}
@@ -192,7 +192,8 @@ window.SB_OM=(function(){
     }
     root.addEventListener('click',function(e){
       var t=e.target.closest('button');if(!t)return;
-      if(t.dataset.p){add(t.dataset.p,t.dataset.x);}
+      if(t.dataset.game){window.SB_GAME.open();}
+      else if(t.dataset.p){add(t.dataset.p,t.dataset.x);}
       else if(t.dataset.m){dec(t.dataset.m);}
       else if(t.dataset.lq){var k=+t.dataset.lq,d=+t.dataset.d;var l=lines.filter(function(x){return x.key===k;})[0];if(!l)return;if(l.qty+d<1){lines=lines.filter(function(x){return x.key!==k;});renderAll();}else qtyPatch(k,d);}
       else if(t.id==='om-open'){$('om-sheet').classList.add('on');}
@@ -217,4 +218,74 @@ window.SB_OM=(function(){
     return {lines:function(){return lines;}};
   }
   return {mount:mount};
+})();
+
+/* ---- kids game: make a pizza (no data, no network) ---- */
+window.SB_GAME=(function(){
+  var ov,S;
+  var SAUCES=[['red','صوص طماطم','#c8321e'],['white','صوص رانش','#f6ecd2'],['bbq','صوص باربكيو','#7a2e12']];
+  var TOP=[['pep','بيبروني 🍕','#b3261e'],['olive','زيتون ⚫','#222'],['pepper','فلفل 🫑','#3c9d3c'],['mush','مشروم 🍄','#e8d5b0'],['corn','درة 🌽','#f2c230']];
+  var STEPS=['العجينة','الصوص','الجبنة','الإضافات','الفرن'];
+  function fresh(){return {step:0,dough:'thin',sauce:null,cheese:0,tops:[],baked:false,baking:false};}
+  function rnd(n){return Math.random()*n;}
+  function pizzaSvg(){
+    var crust=S.baked?'#c98a3a':'#ecc27d', inner=S.baked?'#d9a24f':'#f3d08f';
+    var r=S.dough==='thick'?132:118;
+    var s='<svg class="og-pz" viewBox="0 0 300 300" role="img" aria-label="البيتزا"><circle cx="150" cy="150" r="146" fill="rgba(255,255,255,.12)"/><circle cx="150" cy="150" r="'+(r+14)+'" fill="'+crust+'"/><circle cx="150" cy="150" r="'+r+'" fill="'+inner+'"/>';
+    if(S.sauce){var c=SAUCES.filter(function(x){return x[0]===S.sauce;})[0][2];s+='<circle cx="150" cy="150" r="'+(r-12)+'" fill="'+c+'"/>';}
+    if(S.cheese){s+='<circle cx="150" cy="150" r="'+(r-18)+'" fill="'+(S.baked?'#f2b84b':'#fbdc7a')+'" opacity="'+Math.min(1,.45+S.cheese*.18)+'"/>';}
+    S.tops.forEach(function(t){
+      var col=TOP.filter(function(x){return x[0]===t.k;})[0][2];
+      if(t.k==='olive')s+='<circle cx="'+t.x+'" cy="'+t.y+'" r="9" fill="none" stroke="#222" stroke-width="5"/>';
+      else if(t.k==='pepper')s+='<rect x="'+(t.x-11)+'" y="'+(t.y-4)+'" width="22" height="8" rx="4" fill="'+col+'" transform="rotate('+t.a+' '+t.x+' '+t.y+')"/>';
+      else if(t.k==='corn')s+='<circle cx="'+t.x+'" cy="'+t.y+'" r="5" fill="'+col+'"/>';
+      else s+='<circle cx="'+t.x+'" cy="'+t.y+'" r="'+(t.k==='pep'?14:10)+'" fill="'+col+'"/>';
+    });
+    return s+'</svg>';
+  }
+  function place(k){
+    var R=(S.dough==='thick'?118:104)-20, a=rnd(6.283), d=Math.sqrt(Math.random())*R;
+    S.tops.push({k:k,x:Math.round(150+Math.cos(a)*d),y:Math.round(150+Math.sin(a)*d),a:Math.round(rnd(180))});
+    if(S.tops.length>24)S.tops.shift();
+  }
+  function view(){
+    var st='<div class="og-steps">'+STEPS.map(function(x,i){return '<i class="'+(i<=S.step?'on':'')+'"></i>';}).join('')+'</div>';
+    var h='',say='';
+    if(S.step===0){say='يلا نعمل بيتزا! اختار العجينة';h='<div class="og-opts"><button data-a="dough" data-v="thin" class="'+(S.dough==='thin'?'sel':'')+'">عجينة رفيعة</button><button data-a="dough" data-v="thick" class="'+(S.dough==='thick'?'sel':'')+'">عجينة سميكة</button></div><div class="og-opts"><button data-a="next">التالي</button></div>';}
+    else if(S.step===1){say='دلوقتي الصوص، اختار واحد';h='<div class="og-opts">'+SAUCES.map(function(x){return '<button data-a="sauce" data-v="'+x[0]+'" class="'+(S.sauce===x[0]?'sel':'')+'">'+x[1]+'</button>';}).join('')+'</div><div class="og-opts"><button data-a="next"'+(S.sauce?'':' disabled style="opacity:.5"')+'>التالي</button></div>';}
+    else if(S.step===2){say='اضغط على الجبنة كذا مرة عشان تكتّر';h='<div class="og-opts"><button data-a="cheese">🧀 زوّد جبنة ('+S.cheese+')</button></div><div class="og-opts"><button data-a="next"'+(S.cheese?'':' disabled style="opacity:.5"')+'>التالي</button></div>';}
+    else if(S.step===3){say='زيّن بيتزتك، اضغط على أي إضافة';h='<div class="og-opts">'+TOP.map(function(x){return '<button data-a="top" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div><div class="og-opts"><button data-a="clear">شيل الإضافات</button><button data-a="next">للفرن</button></div>';}
+    else {
+      if(S.baked){say='البيتزا جاهزة! بالهنا والشفا 🎉';h='<div class="og-opts"><button data-a="again">اعمل بيتزا تانية</button></div>';}
+      else if(S.baking){say='البيتزا في الفرن... استنى شوية';h='<div class="og-bar"><div id="og-fill"></div></div>';}
+      else {say='جاهزة للفرن؟';h='<div class="og-opts"><button data-a="bake">🔥 اخبز البيتزا</button></div>';}
+    }
+    ov.querySelector('.og-body').innerHTML=st+'<div class="og-say">'+say+'</div>'+pizzaSvg()+h;
+    if(S.baking){var f=document.getElementById('og-fill');setTimeout(function(){if(f)f.style.width='100%';},30);}
+  }
+  function act(b){
+    var a=b.dataset.a,v=b.dataset.v;
+    if(a==='dough'){S.dough=v;}
+    else if(a==='sauce'){S.sauce=v;}
+    else if(a==='cheese'){S.cheese=Math.min(4,S.cheese+1);}
+    else if(a==='top'){place(v);}
+    else if(a==='clear'){S.tops=[];}
+    else if(a==='next'){if(S.step===1&&!S.sauce)return;if(S.step===2&&!S.cheese)return;S.step++;}
+    else if(a==='bake'){S.baking=true;view();setTimeout(function(){S.baking=false;S.baked=true;if(ov&&ov.classList.contains('on'))view();},3100);return;}
+    else if(a==='again'){S=fresh();}
+    view();
+  }
+  function open(){
+    if(!ov){
+      ov=document.createElement('div');ov.className='og-ov';
+      ov.innerHTML='<div class="og-box"><div class="og-top"><h3>🎮 اعمل بيتزا مع بابا</h3><button type="button" class="og-x">إغلاق</button></div><div class="og-body"></div><p class="og-note">لعبة للتسلية بس. من غير تسجيل ومن غير بيانات.</p></div>';
+      document.body.appendChild(ov);
+      ov.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+        if(t.classList.contains('og-x')){ov.classList.remove('on');document.body.style.overflow='';}
+        else if(t.dataset.a){act(t);}
+      });
+    }
+    S=fresh();view();ov.classList.add('on');document.body.style.overflow='hidden';
+  }
+  return {open:open};
 })();
