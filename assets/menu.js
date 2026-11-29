@@ -1,23 +1,23 @@
 // Super Baba shared menu data. Server recomputes prices on order; display only.
 window.SB_MENU = [
-  {id:'p01',kind:'pizza',num:'01',name:'مارجريتا',price:125,detail:'صوص البيتزا الإيطالي - موتزاريلا - فلفل - زيتون - زعتر',photo:''},
-  {id:'p02',kind:'pizza',num:'02',name:'ميكس جبنة',price:145,detail:'',photo:''},
-  {id:'p03',kind:'pizza',num:'03',name:'تشيكن رانش',price:150,detail:'',photo:''},
-  {id:'p04',kind:'pizza',num:'04',name:'تشيكن باربيكيو',price:145,detail:'',photo:''},
-  {id:'p05',kind:'pizza',num:'05',name:'شاورما فراخ',price:150,detail:'',photo:''},
-  {id:'p06',kind:'pizza',num:'06',name:'تشيكن كريسبي',price:150,detail:'',photo:''},
-  {id:'p07',kind:'pizza',num:'07',name:'سجق شرقي',price:155,detail:'',photo:''},
-  {id:'p08',kind:'pizza',num:'08',name:'سوبر سوبريم',price:160,detail:'',photo:''},
-  {id:'p09',kind:'pizza',num:'09',name:'تونة',price:165,detail:'',photo:''},
-  {id:'p10',kind:'pizza',num:'10',name:'ميكس لحوم',price:170,detail:'',photo:''},
+  {id:'p01',kind:'pizza',num:'01',name:'مارجريتا',price:125,detail:'صوص البيتزا الإيطالي - موتزاريلا - فلفل - زيتون - زعتر',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-margherita.jpg'},
+  {id:'p02',kind:'pizza',num:'02',name:'ميكس جبنة',price:145,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-mixed-cheese.jpg'},
+  {id:'p03',kind:'pizza',num:'03',name:'تشيكن رانش',price:150,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-ranch.jpg'},
+  {id:'p04',kind:'pizza',num:'04',name:'تشيكن باربيكيو',price:145,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-bbq.jpg'},
+  {id:'p05',kind:'pizza',num:'05',name:'شاورما فراخ',price:150,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-shawarma.jpg'},
+  {id:'p06',kind:'pizza',num:'06',name:'تشيكن كريسبي',price:150,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-crispy.jpg'},
+  {id:'p07',kind:'pizza',num:'07',name:'سجق شرقي',price:155,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-oriental-sausage.jpg'},
+  {id:'p08',kind:'pizza',num:'08',name:'سوبر سوبريم',price:160,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-super-supreme.jpg'},
+  {id:'p09',kind:'pizza',num:'09',name:'تونة',price:165,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-tuna.jpg'},
+  {id:'p10',kind:'pizza',num:'10',name:'ميكس لحوم',price:170,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-mixed-meats.jpg'},
   {id:'x01',kind:'extra',num:'+',name:'حشو الأطراف',price:40,detail:'',photo:''},
   {id:'x02',kind:'extra',num:'+',name:'إضافة لحم',price:30,detail:'',photo:''},
   {id:'x03',kind:'extra',num:'+',name:'إضافة فراخ',price:30,detail:'',photo:''},
   {id:'x04',kind:'extra',num:'+',name:'إضافة جبن',price:30,detail:'',photo:''},
-  {id:'s01',kind:'sandwich',num:'01',name:'برجر على الفحم',price:60,detail:'بيف مشوي على الفحم مع جبنة وخضار طازة في عيش برجر دافي',photo:''},
-  {id:'s02',kind:'sandwich',num:'02',name:'دبل برجر على الفحم',price:100,detail:'قطعتين بيف مشويين على الفحم، عصاريين وتقال على بعض',photo:''},
-  {id:'s03',kind:'sandwich',num:'03',name:'سندوتش كريسبي تشيكن',price:65,detail:'فراخ كريسبي دهبي ومقرمشة في عيش طري',photo:''},
-  {id:'s04',kind:'sandwich',num:'04',name:'دبل كريسبي تشيكن',price:90,detail:'قطعتين فراخ كريسبي، مقرمشين من برا وعصاريين من جوه',photo:''},
+  {id:'s01',kind:'sandwich',num:'01',name:'برجر على الفحم',price:60,detail:'بيف مشوي على الفحم مع جبنة وخضار طازة في عيش برجر دافي',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-charcoal-grilled-burger.jpg'},
+  {id:'s02',kind:'sandwich',num:'02',name:'دبل برجر على الفحم',price:100,detail:'قطعتين بيف مشويين على الفحم، عصاريين وتقال على بعض',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-double-charcoal-burger.jpg'},
+  {id:'s03',kind:'sandwich',num:'03',name:'سندوتش كريسبي تشيكن',price:65,detail:'فراخ كريسبي دهبي ومقرمشة في عيش طري',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-crispy-chicken.jpg'},
+  {id:'s04',kind:'sandwich',num:'04',name:'دبل كريسبي تشيكن',price:90,detail:'قطعتين فراخ كريسبي، مقرمشين من برا وعصاريين من جوه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-double-crispy-chicken.jpg'},
   {id:'p11',kind:'pizza',num:'11',name:'بيتزا بيبروني',price:145,detail:'صوص البيتزا الإيطالي - موتزاريلا - شرائح بيبروني - زعتر',photo:'assets/n-pizza-pepperoni.jpg'},
   {id:'p12',kind:'pizza',num:'12',name:'بيتزا الفراخ الحارة بالرانش',price:150,detail:'صوص البيتزا الإيطالي - موتزاريلا - فراخ متبلة حارة - ذرة - صوص رانش',photo:'assets/n-pizza-spicy-chicken-ranch.jpg'},
   {id:'p13',kind:'pizza',num:'13',name:'بيتزا برجر',price:160,detail:'صوص طماطم خفيف - لحمة مفرومة متبلة - بصل - شيدر - موتزاريلا - مخلل - صوص برجر',photo:'assets/n-pizza-burger.jpg'},
@@ -40,48 +40,48 @@ window.SB_MENU = [
   {id:'p18',kind:'pizza',num:'18',name:'كالزوني لحمة',price:90,detail:'عجينة مقفولة مخبوزة - موتزاريلا - لحمة مفرومة - صوص طماطم للغمس',photo:'assets/n-calzone-beef.jpg'},
   {id:'p19',kind:'pizza',num:'19',name:'كالزوني ميكس جبن',price:85,detail:'عجينة مقفولة مخبوزة - ميكس جبن - صوص طماطم للغمس',photo:'assets/n-calzone-mixed-cheese.jpg'},
   {id:'s12',kind:'sandwich',num:'12',name:'هوت دوج',price:55,detail:'سوسيس هوت دوج مشوي مع مسطردة',photo:'assets/n-hotdog.jpg'},
-  {id:'f01',kind:'fries',num:'01',name:'باكت بطاطس',price:30,detail:'بطاطس مقلية دهبي ومقرمشة',photo:''},
-  {id:'f02',kind:'fries',num:'02',name:'بطاطس بصوص الشيدر أو الرانش',price:45,detail:'بطاطس مقرمشة مغطية بصوص الشيدر أو الرانش، إنت اللي تختار',photo:''},
-  {id:'f03',kind:'fries',num:'03',name:'زنجر فرايز',price:85,detail:'قطع زنجر فراخ مقرمشة فوق بطاطس دهبي ومعاها صوص',photo:''},
-  {id:'sd01',kind:'side',num:'01',name:'أصابع موتزاريلا (6 قطع)',price:50,detail:'ستة أصابع موتزاريلا مقرمشة من برا وسايحة من جوه',photo:''},
-  {id:'sd02',kind:'side',num:'02',name:'ناجتس فراخ (8 قطع)',price:55,detail:'تمن قطع ناجتس فراخ دهبي ومقرمش',photo:''},
-  {id:'sd03',kind:'side',num:'03',name:'خبز التوم والجبنة المحمص',price:40,detail:'خبز محمص بالتوم والجبنة الدايبة',photo:''},
-  {id:'d01',kind:'drink',num:'01',name:'بيبسي',price:25,detail:'بيبسي ساقعة',photo:''},
-  {id:'d02',kind:'drink',num:'02',name:'سفن أب',price:25,detail:'سفن أب ساقعة',photo:''},
-  {id:'d03',kind:'drink',num:'03',name:'عصير',price:25,detail:'كوباية عصير',photo:''},
-  {id:'d04',kind:'drink',num:'04',name:'مياه',price:15,detail:'زجاجة مياه',photo:''},
-  {id:'d05',kind:'drink',num:'05',name:'ميلك شيك',price:55,detail:'ميلك شيك كريمي وتقيل',photo:''},
-  {id:'k01',kind:'kids',num:'01',name:'بيتزا صغيرة مارجريتا',price:65,detail:'بيتزا صغيرة بصوص الطماطم والموتزاريلا السايحة',photo:''},
-  {id:'k02',kind:'kids',num:'02',name:'بيتزا صغيرة بيبروني',price:80,detail:'بيتزا صغيرة بالبيبروني والموتزاريلا السايحة',photo:''},
-  {id:'k03',kind:'kids',num:'03',name:'بيتزا صغيرة فراخ رانش',price:85,detail:'بيتزا صغيرة بالفراخ وصوص الرانش والموتزاريلا',photo:''},
-  {id:'k04',kind:'kids',num:'04',name:'ميني برجر',price:35,detail:'برجر صغير مشوي على قد إيد الكيدز',photo:''},
-  {id:'k05',kind:'kids',num:'05',name:'ميني كريسبي',price:35,detail:'فراخ كريسبي مقرمشة في عيش صغير',photo:''},
-  {id:'k06',kind:'kids',num:'06',name:'ميني هوت دوج',price:30,detail:'سوسيس في عيش صغير',photo:''},
-  {id:'k07',kind:'kids',num:'07',name:'ميني بيتزا برجر',price:45,detail:'برجر صغير بصوص البيتزا وموتزاريلا دايبة',photo:''},
+  {id:'f01',kind:'fries',num:'01',name:'باكت بطاطس',price:30,detail:'بطاطس مقلية دهبي ومقرمشة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-fries-packet.jpg'},
+  {id:'f02',kind:'fries',num:'02',name:'بطاطس بصوص الشيدر أو الرانش',price:45,detail:'بطاطس مقرمشة مغطية بصوص الشيدر أو الرانش، إنت اللي تختار',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-fries-cheddar-ranch.jpg'},
+  {id:'f03',kind:'fries',num:'03',name:'زنجر فرايز',price:85,detail:'قطع زنجر فراخ مقرمشة فوق بطاطس دهبي ومعاها صوص',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-zinger-fries-box.jpg'},
+  {id:'sd01',kind:'side',num:'01',name:'أصابع موتزاريلا (6 قطع)',price:50,detail:'ستة أصابع موتزاريلا مقرمشة من برا وسايحة من جوه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mozzarella-sticks.jpg'},
+  {id:'sd02',kind:'side',num:'02',name:'ناجتس فراخ (8 قطع)',price:55,detail:'تمن قطع ناجتس فراخ دهبي ومقرمش',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-chicken-nuggets.jpg'},
+  {id:'sd03',kind:'side',num:'03',name:'خبز التوم والجبنة المحمص',price:40,detail:'خبز محمص بالتوم والجبنة الدايبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-garlic-cheese-bread.jpg'},
+  {id:'d01',kind:'drink',num:'01',name:'بيبسي',price:25,detail:'بيبسي ساقعة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-pepsi.jpg'},
+  {id:'d02',kind:'drink',num:'02',name:'سفن أب',price:25,detail:'سفن أب ساقعة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-7up.jpg'},
+  {id:'d03',kind:'drink',num:'03',name:'عصير',price:25,detail:'كوباية عصير',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-juice.jpg'},
+  {id:'d04',kind:'drink',num:'04',name:'مياه',price:15,detail:'زجاجة مياه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-water.jpg'},
+  {id:'d05',kind:'drink',num:'05',name:'ميلك شيك',price:55,detail:'ميلك شيك كريمي وتقيل',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-milkshake.jpg'},
+  {id:'k01',kind:'kids',num:'01',name:'بيتزا صغيرة مارجريتا',price:85,detail:'بيتزا صغيرة بصوص الطماطم والموتزاريلا السايحة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-kids-pizza-margherita.jpg'},
+  {id:'k02',kind:'kids',num:'02',name:'بيتزا صغيرة بيبروني',price:85,detail:'بيتزا صغيرة بالبيبروني والموتزاريلا السايحة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-kids-pizza-pepperoni.jpg'},
+  {id:'k03',kind:'kids',num:'03',name:'بيتزا صغيرة فراخ رانش',price:85,detail:'بيتزا صغيرة بالفراخ وصوص الرانش والموتزاريلا',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-kids-pizza-chicken-ranch.jpg'},
+  {id:'k04',kind:'kids',num:'04',name:'ميني برجر',price:35,detail:'برجر صغير مشوي على قد إيد الكيدز',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-burger.jpg'},
+  {id:'k05',kind:'kids',num:'05',name:'ميني كريسبي',price:35,detail:'فراخ كريسبي مقرمشة في عيش صغير',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-crispy.jpg'},
+  {id:'k06',kind:'kids',num:'06',name:'ميني هوت دوج',price:30,detail:'سوسيس في عيش صغير',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-hotdog.jpg'},
+  {id:'k07',kind:'kids',num:'07',name:'بيتزا بالبرجر',price:85,detail:'بيتزا صغيرة بطعم البرجر وموتزاريلا دايبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-pizza-burger.jpg'},
   {id:'c01',kind:'choice',num:'+',name:'مشروب: بيبسي',price:0,detail:'',photo:''},
   {id:'c02',kind:'choice',num:'+',name:'مشروب: سفن أب',price:0,detail:'',photo:''},
   {id:'c03',kind:'choice',num:'+',name:'مشروب: عصير',price:0,detail:'',photo:''},
   {id:'c11',kind:'choice',num:'+',name:'صوص: شيدر',price:0,detail:'',photo:''},
   {id:'c12',kind:'choice',num:'+',name:'صوص: رانش',price:0,detail:'',photo:''},
-  {id:'km01',kind:'kidsmeal',num:'01',name:'كيدز ميل: بيتزا صغيرة مارجريتا',price:100,detail:'بيتزا صغيرة مارجريتا + عصير + لعبة',photo:''},
-  {id:'km02',kind:'kidsmeal',num:'02',name:'كيدز ميل: بيتزا صغيرة بيبروني',price:115,detail:'بيتزا صغيرة بيبروني + عصير + لعبة',photo:''},
-  {id:'km03',kind:'kidsmeal',num:'03',name:'كيدز ميل: بيتزا صغيرة فراخ رانش',price:120,detail:'بيتزا صغيرة فراخ رانش + عصير + لعبة',photo:''},
-  {id:'km04',kind:'kidsmeal',num:'04',name:'كيدز ميل: ميني برجر',price:70,detail:'ميني برجر + عصير + لعبة',photo:''},
-  {id:'km05',kind:'kidsmeal',num:'05',name:'كيدز ميل: ميني كريسبي',price:70,detail:'ميني كريسبي + عصير + لعبة',photo:''},
-  {id:'km06',kind:'kidsmeal',num:'06',name:'كيدز ميل: ميني هوت دوج',price:65,detail:'ميني هوت دوج + عصير + لعبة',photo:''},
-  {id:'km07',kind:'kidsmeal',num:'07',name:'كيدز ميل: ميني بيتزا برجر',price:80,detail:'ميني بيتزا برجر + عصير + لعبة',photo:''},
-  {id:'cb01',kind:'combo',num:'01',name:'كومبو برجر على الفحم',price:100,detail:'برجر على الفحم + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb02',kind:'combo',num:'02',name:'كومبو دبل برجر على الفحم',price:140,detail:'دبل برجر على الفحم + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb03',kind:'combo',num:'03',name:'كومبو سندوتش كريسبي تشيكن',price:105,detail:'سندوتش كريسبي تشيكن + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb04',kind:'combo',num:'04',name:'كومبو دبل كريسبي تشيكن',price:130,detail:'دبل كريسبي تشيكن + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb05',kind:'combo',num:'05',name:'كومبو زنجر',price:110,detail:'زنجر + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb06',kind:'combo',num:'06',name:'كومبو تشيز برجر',price:115,detail:'تشيز برجر + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb07',kind:'combo',num:'07',name:'كومبو كريسبي لافا',price:110,detail:'كريسبي لافا + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb08',kind:'combo',num:'08',name:'كومبو جولدن برجر',price:125,detail:'جولدن برجر + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb09',kind:'combo',num:'09',name:'كومبو فيلي بابا',price:135,detail:'فيلي بابا + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb10',kind:'combo',num:'10',name:'كومبو بافالو كراش',price:115,detail:'بافالو كراش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb11',kind:'combo',num:'11',name:'كومبو هوت دوج كرنش',price:105,detail:'هوت دوج كرنش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''},
-  {id:'cb12',kind:'combo',num:'12',name:'كومبو هوت دوج',price:95,detail:'هوت دوج + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:''}
+  {id:'km01',kind:'kidsmeal',num:'01',name:'كيدز ميل: بيتزا صغيرة مارجريتا',price:120,detail:'بيتزا صغيرة مارجريتا + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-kids-pizza-margherita.jpg'},
+  {id:'km02',kind:'kidsmeal',num:'02',name:'كيدز ميل: بيتزا صغيرة بيبروني',price:120,detail:'بيتزا صغيرة بيبروني + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-kids-pizza-pepperoni.jpg'},
+  {id:'km03',kind:'kidsmeal',num:'03',name:'كيدز ميل: بيتزا صغيرة فراخ رانش',price:120,detail:'بيتزا صغيرة فراخ رانش + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-kids-pizza-chicken-ranch.jpg'},
+  {id:'km04',kind:'kidsmeal',num:'04',name:'كيدز ميل: ميني برجر',price:70,detail:'ميني برجر + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-burger.jpg'},
+  {id:'km05',kind:'kidsmeal',num:'05',name:'كيدز ميل: ميني كريسبي',price:70,detail:'ميني كريسبي + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-crispy.jpg'},
+  {id:'km06',kind:'kidsmeal',num:'06',name:'كيدز ميل: ميني هوت دوج',price:65,detail:'ميني هوت دوج + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-hotdog.jpg'},
+  {id:'km07',kind:'kidsmeal',num:'07',name:'كيدز ميل: بيتزا بالبرجر',price:120,detail:'بيتزا بالبرجر + عصير + لعبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-mini-pizza-burger.jpg'},
+  {id:'cb01',kind:'combo',num:'01',name:'كومبو برجر على الفحم',price:100,detail:'برجر على الفحم + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-charcoal-grilled-burger.jpg'},
+  {id:'cb02',kind:'combo',num:'02',name:'كومبو دبل برجر على الفحم',price:140,detail:'دبل برجر على الفحم + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-double-charcoal-burger.jpg'},
+  {id:'cb03',kind:'combo',num:'03',name:'كومبو سندوتش كريسبي تشيكن',price:105,detail:'سندوتش كريسبي تشيكن + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-crispy-chicken.jpg'},
+  {id:'cb04',kind:'combo',num:'04',name:'كومبو دبل كريسبي تشيكن',price:130,detail:'دبل كريسبي تشيكن + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-double-crispy-chicken.jpg'},
+  {id:'cb05',kind:'combo',num:'05',name:'كومبو زنجر',price:110,detail:'زنجر + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-zinger.jpg'},
+  {id:'cb06',kind:'combo',num:'06',name:'كومبو تشيز برجر',price:115,detail:'تشيز برجر + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-cheeseburger.jpg'},
+  {id:'cb07',kind:'combo',num:'07',name:'كومبو كريسبي لافا',price:110,detail:'كريسبي لافا + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-crispy-red-hot.jpg'},
+  {id:'cb08',kind:'combo',num:'08',name:'كومبو جولدن برجر',price:125,detail:'جولدن برجر + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-charcoal-burger.jpg'},
+  {id:'cb09',kind:'combo',num:'09',name:'كومبو فيلي بابا',price:135,detail:'فيلي بابا + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-philly-cheesesteak.jpg'},
+  {id:'cb10',kind:'combo',num:'10',name:'كومبو بافالو كراش',price:115,detail:'بافالو كراش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-buffalo-chicken.jpg'},
+  {id:'cb11',kind:'combo',num:'11',name:'كومبو هوت دوج كرنش',price:105,detail:'هوت دوج كرنش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-hotdog-cheese-crispy-onion.jpg'},
+  {id:'cb12',kind:'combo',num:'12',name:'كومبو هوت دوج',price:95,detail:'هوت دوج + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-hotdog.jpg'}
 ];
 /* ---- live menu: the database is the source of truth (staff edit it from the kitchen page).
    The list above is only the first paint / offline fallback. ---- */
@@ -116,3 +116,100 @@ window.SB_MENU = [
 })();
 window.SB_STATUS_AR = {new:'استلمنا طلبك',preparing:'بيتجهز',ready:'جاهز للتوصيل',assigned:'اتسلّم لمندوب',picked_up:'في الطريق',delivered:'اتسلّم',cancelled:'اتلغى'};
 window.SB_MONEY = n => n + ' ج.م';
+
+/* ---- in-menu ordering (shared by home and /order) ---- */
+window.SB_OM=(function(){
+  var css='.om-sec{margin:14px 0}.om-sec>h3{margin:0 0 4px}.om-sec>small{display:block;color:var(--muted);margin-bottom:8px}.om-note{background:var(--cream);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--green);margin:6px 0}'
+  +'.om-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--sand,#f6f1e7);z-index:5}.om-nav a{white-space:nowrap;border:1px solid var(--hair);background:#fff;border-radius:18px;padding:8px 14px;text-decoration:none;font-size:14px}'
+  +'.om-step{display:inline-flex;align-items:center;gap:6px}.om-step button{width:44px;height:44px;border-radius:10px;border:0;background:var(--orange);color:#fff;font-size:22px;font-weight:700;cursor:pointer}.om-step b{min-width:22px;text-align:center}'
+  +'.om-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;display:none}.om-bar button{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--green);color:#fff;font:inherit;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;box-shadow:0 4px 18px rgba(0,0,0,.3);cursor:pointer}.om-bar .c{background:var(--orange);border-radius:12px;padding:2px 10px}'
+  +'.om-sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none}.om-sheet.on{display:block}.om-sheet>div{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--sand,#f6f1e7);border-radius:18px 18px 0 0;padding:14px 14px 28px}.om-sh{display:flex;justify-content:space-between;align-items:center}.om-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#222;color:#fff;border-radius:20px;padding:8px 16px;font-size:14px;z-index:35;display:none}.om-pad{height:80px}';
+  var SECS=[{k:'pizza',id:'pizza',t:'بيتزا لارج',s:'اختار وزود إضافات من «عرض الطلب»'},{k:'sandwich',id:'sand',t:'سندوتشات',s:'برجر وكريسبي فراخ'},{k:'combo',id:'combo',t:'🔥 الكومبو',s:'ساندوتش + باكت بطاطس + مشروب',note:'أي ساندوتش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير) بسعر الساندوتش + 40 ج.م بس. اختار المشروب من «عرض الطلب».'},{k:'fries',id:'fries',t:'🍟 البطاطس',s:'سخنة ومقرمشة'},{k:'side',id:'side',t:'🧀 حاجات جنب',s:'تكمل بيها الطلب'},{k:'drink',id:'drink',t:'🥤 المشروبات',s:'ساقعة وملبّنة'},{k:'kids',id:'kids',t:'🧸 ركن الكيدز',s:'أكل على قد الصغيرين',note:'كيدز ميل: أي صنف من هنا + عصير + لعبة بزيادة 35 ج.م بس'}];
+  var ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭',k07:'🍕'};
+  var SAUCE=['x05','x06','x07','x08','x09'];
+  function mount(root,opt){
+    opt=opt||{};
+    var M,byId,extras,lines=[],keyN=0,busy=false,toastT;
+    var money=window.SB_MONEY,api=window.SB_API,errText=window.SB_ERR;
+    function rebuild(){M=window.SB_MENU;byId={};M.forEach(function(m){byId[m.id]=m;});extras=M.filter(function(m){return m.kind==='extra';});}
+    rebuild();
+    if(!document.getElementById('om-css')){var st=document.createElement('style');st.id='om-css';st.textContent=css;document.head.appendChild(st);}
+    root.innerHTML='<div id="om-nav" class="om-nav"></div><div id="om-secs"></div><div class="om-pad"></div>'
+     +'<div class="om-bar" id="om-bar"><button type="button" id="om-open"></button></div><div class="om-toast" id="om-toast"></div>'
+     +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
+     +'<div id="om-cart"></div><p id="om-total" style="font-weight:700"></p>'
+     +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
+     +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
+    var $=function(i){return document.getElementById(i);};
+    function unit(l){return byId[l.id].price+(l.extras||[]).reduce(function(t,x){return t+byId[x].price;},0);}
+    function total(){return lines.reduce(function(t,l){return t+unit(l)*l.qty;},0);}
+    function count(){return lines.reduce(function(t,l){return t+l.qty;},0);}
+    function qtyOf(id){return lines.filter(function(l){return l.id===id;}).reduce(function(t,l){return t+l.qty;},0);}
+    function extrasFor(l){var k=byId[l.id].kind;return k==='pizza'?extras:k==='sandwich'?extras.filter(function(x){return SAUCE.indexOf(x.id)>=0;}):[];}
+    function choicesFor(l){var k=byId[l.id].kind;return (k==='combo'?['c01','c02','c03']:l.id==='f02'?['c11','c12']:[]).map(function(i){return byId[i];}).filter(Boolean);}
+    function toast(t){var e=$('om-toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){e.style.display='none';},1600);}
+    function card(m){
+      var q=qtyOf(m.id);
+      var pic=m.photo?'<img src="'+m.photo+'" alt="'+m.name+'" loading="lazy">':'<div class="sbo-ico" aria-hidden="true">'+(ICON[m.id]||'🍽️')+'</div>';
+      var acts;
+      var stepper=function(id,qq){return qq>0?'<span class="om-step"><button type="button" aria-label="قلل" data-m="'+id+'">−</button><b>'+qq+'</b><button type="button" aria-label="زود" data-p="'+id+'">+</button></span>':'<button type="button" class="sbo-add" data-p="'+id+'">+ أضف</button>';};
+      if(m.id==='f02')acts='<div class="sbo-acts"><button type="button" class="sbo-add sm" data-p="f02" data-x="c11">+ شيدر</button><button type="button" class="sbo-add sm" data-p="f02" data-x="c12">+ رانش</button></div>'+(q?'<small>في الطلب: '+q+'</small>':'');
+      else if(m.kind==='kids'){var mm=byId['km0'+m.id.slice(2)];acts='<div class="sbo-acts">'+stepper(m.id,q)+(mm?'<button type="button" class="sbo-add sm alt" data-p="'+mm.id+'">+ كيدز ميل '+money(mm.price)+(qtyOf(mm.id)?' ('+qtyOf(mm.id)+')':'')+'</button>':'')+'</div>';}
+      else acts=stepper(m.id,q);
+      return '<div class="sbo-card">'+pic+'<div class="sbo-card-b"><b>'+m.name+'</b><p class="sbo-detail">'+m.detail+'</p><div class="sbo-card-f"><span class="sbo-price">'+money(m.price)+'</span>'+acts+'</div></div></div>';
+    }
+    function renderMenu(){
+      var secs=SECS.filter(function(s){return M.some(function(m){return m.kind===s.k;});});
+      $('om-nav').innerHTML=secs.map(function(s){return '<a href="#om-'+s.id+'">'+s.t+'</a>';}).join('');
+      $('om-secs').innerHTML=secs.map(function(s){return '<section class="om-sec" id="om-'+s.id+'"><h3>'+s.t+'</h3><small>'+s.s+'</small>'+(s.note?'<p class="om-note">'+s.note+'</p>':'')+'<div class="sbo-grid">'+M.filter(function(m){return m.kind===s.k;}).map(card).join('')+'</div></section>';}).join('');
+    }
+    function defaultsFor(id,x){var k=byId[id].kind;if(x)return [x];if(k==='combo')return ['c01'];if(id==='f02')return ['c11'];return [];}
+    function add(id,x){lines.push({key:++keyN,id:id,qty:1,extras:defaultsFor(id,x)});toast('اتضاف: '+byId[id].name);renderAll();}
+    function dec(id){for(var i=lines.length-1;i>=0;i--){if(lines[i].id===id){if(lines[i].qty>1)lines[i].qty--;else lines.splice(i,1);break;}}renderAll();}
+    function patch(k,f){lines=lines.map(function(l){return l.key===k?f(l):l;});renderAll(true);}
+    function renderCart(){
+      var el=$('om-cart');
+      if(!lines.length){el.innerHTML='<p class="muted">لسه مفيش أصناف. اضغط + على أي صنف.</p>';}
+      else el.innerHTML=lines.map(function(l){var ch=choicesFor(l),ex=extrasFor(l);return '<div class="sbo-line"><div class="sbo-line-h"><b>'+byId[l.id].name+'</b><span>'+money(unit(l)*l.qty)+'</span></div>'
+       +'<div class="sbo-step"><button type="button" aria-label="قلل" data-lq="'+l.key+'" data-d="-1">−</button><b>'+l.qty+'</b><button type="button" aria-label="زود" data-lq="'+l.key+'" data-d="1">+</button></div>'
+       +(ch.length?'<div class="sbo-pick">'+(l.id==='f02'?'اختار الصوص':'اختار المشروب')+'</div><div class="sbo-chips">'+ch.map(function(x){var on=(l.extras||[]).indexOf(x.id)>=0;return '<label class="sbo-chip'+(on?' on':'')+'"><input type="radio" name="ch'+l.key+'" '+(on?'checked':'')+' data-ch="'+l.key+'" data-x="'+x.id+'">'+x.name.replace(/^(مشروب|صوص): /,'')+'</label>';}).join('')+'</div>':'')
+       +(ex.length?'<div class="sbo-chips">'+ex.map(function(x){var on=(l.extras||[]).indexOf(x.id)>=0;return '<label class="sbo-chip'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked':'')+' data-tx="'+l.key+'" data-x="'+x.id+'">'+x.name+' +'+x.price+'</label>';}).join('')+'</div>':'')+'</div>';}).join('');
+      $('om-total').textContent=lines.length?'إجمالي الأصناف: '+money(total())+' (بدون التوصيل)':'';
+      validate();
+    }
+    function renderBar(){var b=$('om-bar');b.style.display=lines.length?'block':'none';$('om-open').innerHTML='<span>عرض الطلب <span class="c">'+count()+'</span></span><span>'+money(total())+'</span>';}
+    function renderAll(keepScroll){
+      var y=window.scrollY;renderMenu();renderCart();renderBar();if(keepScroll!==undefined||true)window.scrollTo(0,y);
+    }
+    function validate(){
+      var name=$('f-name').value,phone=$('f-phone').value,addr=$('f-addr').value;
+      var ready=lines.length>0&&name.trim().length>0&&/^[0-9+]{8,15}$/.test(phone.replace(/\s+/g,''))&&addr.trim().length>=5&&!busy;
+      var b=$('send');b.disabled=!ready;b.textContent=busy?'بيتبعت...':'إرسال الطلب';
+    }
+    root.addEventListener('click',function(e){
+      var t=e.target.closest('button');if(!t)return;
+      if(t.dataset.p){add(t.dataset.p,t.dataset.x);}
+      else if(t.dataset.m){dec(t.dataset.m);}
+      else if(t.dataset.lq){var k=+t.dataset.lq,d=+t.dataset.d;var l=lines.filter(function(x){return x.key===k;})[0];if(!l)return;if(l.qty+d<1){lines=lines.filter(function(x){return x.key!==k;});renderAll();}else patch(k,function(x){x.qty=Math.min(20,x.qty+d);return x;});}
+      else if(t.id==='om-open'){$('om-sheet').classList.add('on');}
+      else if(t.id==='om-close'){$('om-sheet').classList.remove('on');}
+    });
+    root.addEventListener('change',function(e){
+      var t=e.target;
+      if(t.dataset.ch){var k=+t.dataset.ch,x=t.dataset.x;patch(k,function(l){l.extras=(l.extras||[]).filter(function(e2){return byId[e2]&&byId[e2].kind!=='choice';}).concat([x]);return l;});}
+      else if(t.dataset.tx){var k2=+t.dataset.tx,x2=t.dataset.x;patch(k2,function(l){var a=l.extras||[];l.extras=a.indexOf(x2)>=0?a.filter(function(v){return v!==x2;}):a.concat([x2]);return l;});}
+    });
+    ['f-name','f-phone','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
+    $('om-sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+    $('send').addEventListener('click',function(){
+      busy=true;validate();var err=$('err');err.style.display='none';
+      api.placeOrder({name:$('f-name').value,phone:$('f-phone').value,address:$('f-addr').value,note:$('f-note').value,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
+      .then(function(t){lines=[];busy=false;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(t);})
+      .catch(function(e){err.textContent=errText(e);err.style.display='';busy=false;validate();});
+    });
+    renderAll();
+    window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(function(ch){if(!ch)return;rebuild();lines=lines.filter(function(l){return byId[l.id];}).map(function(l){l.extras=(l.extras||[]).filter(function(x){return byId[x];});return l;});renderAll();});
+    return {lines:function(){return lines;}};
+  }
+  return {mount:mount};
+})();
