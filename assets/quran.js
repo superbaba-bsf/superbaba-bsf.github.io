@@ -33,7 +33,7 @@
   function mount(){
     btn=document.createElement('button');btn.type='button';btn.className='sbq-btn';
     var st=document.createElement('style');
-    st.textContent='.sbq-btn{position:fixed;top:150px;left:10px;z-index:30;width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,60,58,.92);color:#fff;font-size:20px;line-height:40px;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}';
+    st.textContent='.sbq-btn{position:fixed;top:150px;left:10px;z-index:2147483000;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#0f3c3a;color:#fff;font-size:22px;line-height:44px;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}';
     document.head.appendChild(st);
     btn.addEventListener('click',function(e){
       e.stopPropagation();
