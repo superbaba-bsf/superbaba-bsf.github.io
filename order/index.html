@@ -32,35 +32,7 @@
   <div id="track"></div>
   <p class="muted" id="track-hint" style="display:none">احفظ لينك التتبع ده، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.</p>
 
-  <section class="card">
-    <h3 style="margin-top:0"><small class="muted" style="display:block;font-size:12px">اختار</small>بيتزا لارج</h3>
-    <div class="sbo-grid" id="grid-pizza"></div>
-  </section>
-  <section class="card">
-    <h3 style="margin-top:0"><small class="muted" style="display:block;font-size:12px">وكمان</small>سندوتشات</h3>
-    <div class="sbo-grid" id="grid-sand"></div>
-  </section>
-
-  <div id="more-sections"></div>
-
-  <section class="card">
-    <h3 style="margin-top:0">طلبك</h3>
-    <div id="cart"></div>
-    <p id="cart-total" style="display:none"><b></b> (بدون التوصيل)</p>
-  </section>
-
-  <section class="card">
-    <h3 style="margin-top:0">بياناتك</h3>
-    <div class="sbo-form">
-      <label>الاسم<input id="f-name" autocomplete="name"></label>
-      <label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label>
-      <label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label>
-      <label>ملاحظات<textarea id="f-note" rows="2"></textarea></label>
-    </div>
-    <button type="button" class="btn" id="send" disabled>إرسال الطلب</button>
-    <p class="err" id="err" role="alert" style="display:none"></p>
-    <p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p>
-  </section>
+  <div id="om-root"></div>
 
   <footer class="closing">متوصل بالتخزين.</footer>
   <div class="sb-credit" style="text-align:center;font-size:10px;opacity:.4;line-height:1.5;margin:4px 0 8px;pointer-events:none">محمد شعبان<br>آية مغاوري</div>
@@ -70,101 +42,8 @@
 <script src="../assets/api.js"></script>
 <script src="../assets/track.js"></script>
 <script>
-const M=window.SB_MENU, money=window.SB_MONEY, api=window.SB_API, errText=window.SB_ERR, STATUS_AR=window.SB_STATUS_AR;
-let byId,extras;
-function rebuildM(){byId=Object.fromEntries(M.map(m=>[m.id,m]));extras=M.filter(m=>m.kind==='extra');}
-const SAUCE=['x05','x06','x07','x08','x09'];
-function extrasFor(l){const k=byId[l.id].kind;return k==='pizza'?extras:k==='sandwich'?extras.filter(x=>SAUCE.includes(x.id)):[];}
-function choicesFor(l){const k=byId[l.id].kind;return (k==='combo'?['c01','c02','c03']:l.id==='f02'?['c11','c12']:[]).map(i=>byId[i]).filter(Boolean);}
-rebuildM();
-let lines=[], keyN=0, busy=false;
+const api=window.SB_API;
 let token=localStorage.getItem('sb-order-token.v1')||'';
-
-const unit=l=>byId[l.id].price+(l.extras||[]).reduce((t,x)=>t+byId[x].price,0);
-const total=()=>lines.reduce((t,l)=>t+unit(l)*l.qty,0);
-
-const ICON={f01:'🍟',f02:'🍟',f03:'🍗',sd01:'🧀',sd02:'🍗',sd03:'🥖',d01:'🥤',d02:'🥤',d03:'🧃',d04:'💧',d05:'🥛',k01:'🍕',k02:'🍕',k03:'🍕',k04:'🍔',k05:'🍗',k06:'🌭',k07:'🍕'};
-const SECS=[
- {k:'fries',cls:'fr',ic:'🍟',t:'البطاطس',s:'سخنة ومقرمشة'},
- {k:'side',cls:'sd',ic:'🧀',t:'حاجات جنب',s:'تكمل بيها الطلب'},
- {k:'drink',cls:'dr',ic:'🥤',t:'المشروبات',s:'ساقعة وملبّنة'},
- {k:'kids',cls:'kd',ic:'🧸',t:'ركن الكيدز',s:'أكل على قد الصغيرين',note:'كيدز ميل: أي صنف من هنا + عصير + لعبة بزيادة 35 ج.م بس'}];
-const COMBO_DRINKS=['c01','c02','c03'];
-let cmb={s:'',d:'c01'};
-const qtyOf=id=>lines.filter(l=>l.id===id).reduce((t,l)=>t+l.qty,0);
-function card(m){
-  const qty=qtyOf(m.id);
-  const pic=m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:`<div class="sbo-ico" aria-hidden="true">${ICON[m.id]||'🍽️'}</div>`;
-  let acts;
-  if(m.id==='f02')acts=`<div class="sbo-acts"><button type="button" class="sbo-add sm" onclick="add('f02',['c11'])">+ شيدر</button><button type="button" class="sbo-add sm" onclick="add('f02',['c12'])">+ رانش</button></div>`;
-  else if(m.kind==='kids'){const mm=byId['km0'+m.id.slice(2)];acts=`<div class="sbo-acts"><button type="button" class="sbo-add sm" onclick="add('${m.id}')">${qty>0?`+ زود (${qty})`:'+ أضف'}</button>${mm?`<button type="button" class="sbo-add sm alt" onclick="add('${mm.id}')">+ كيدز ميل ${money(mm.price)}</button>`:''}</div>`;}
-  else acts=`<button type="button" class="sbo-add" onclick="add('${m.id}')">${qty>0?`+ زود (${qty})`:'+ أضف'}</button>`;
-  return `<div class="sbo-card">${pic}<div class="sbo-card-b"><b>${m.name}</b><p class="sbo-detail">${m.detail}</p><div class="sbo-card-f"><span class="sbo-price">${money(m.price)}</span>${acts}</div></div></div>`;
-}
-function comboHtml(){
-  const sands=M.filter(m=>m.kind==='sandwich'&&byId['cb'+m.id.slice(1)]);
-  const drinks=COMBO_DRINKS.map(i=>byId[i]).filter(Boolean);
-  if(!sands.length||!drinks.length)return '';
-  if(!sands.some(m=>m.id===cmb.s))cmb.s=sands[0].id;
-  if(!drinks.some(m=>m.id===cmb.d))cmb.d=drinks[0].id;
-  const sw=byId[cmb.s], c=byId['cb'+cmb.s.slice(1)], fries=byId.f01, dr=byId.d01;
-  const sep=sw.price+(fries?fries.price:30)+(dr?dr.price:25);
-  return `<section class="sbs sbs-cb"><div class="sbs-h"><div class="sbs-ic" aria-hidden="true">🔥</div><div><h3>الكومبو</h3><small>ساندوتش + بطاطس + مشروب</small></div><span class="sbs-badge">وفر ${sep-c.price} ج</span></div>
-  <div class="sbs-b"><p class="sbs-note" style="color:var(--green);border-color:var(--orange)">اختار أي ساندوتش، وهنزود عليه باكت بطاطس ومشروب بسعر الساندوتش + 40 ج.م بس</p><div class="cmb-f">
-  <label>الساندوتش<select onchange="cmb.s=this.value;renderMenu()">${sands.map(m=>`<option value="${m.id}"${m.id===cmb.s?' selected':''}>${m.name}</option>`).join('')}</select></label>
-  <label>المشروب<select onchange="cmb.d=this.value;renderMenu()">${drinks.map(m=>`<option value="${m.id}"${m.id===cmb.d?' selected':''}>${m.name.replace('مشروب: ','')}</option>`).join('')}</select></label>
-  <div class="cmb-p"><b>${money(c.price)}</b><s>${money(sep)}</s><span>وفرت ${sep-c.price} ج</span></div>
-  <button type="button" class="btn" onclick="add('${c.id}',['${cmb.d}'])">+ أضف الكومبو${qtyOf(c.id)?` (${qtyOf(c.id)})`:''}</button></div></div></section>`;
-}
-function renderMenu(){
-  document.getElementById('grid-pizza').innerHTML=M.filter(m=>m.kind==='pizza').map(card).join('');
-  document.getElementById('grid-sand').innerHTML=M.filter(m=>m.kind==='sandwich').map(card).join('');
-  document.getElementById('more-sections').innerHTML=SECS.map(sc=>{const its=M.filter(m=>m.kind===sc.k);if(!its.length)return '';
-    return `<section class="sbs sbs-${sc.cls}"><div class="sbs-h"><div class="sbs-ic" aria-hidden="true">${sc.ic}</div><div><h3>${sc.t}</h3><small>${sc.s}</small></div></div><div class="sbs-b">${sc.note?`<p class="sbs-note">${sc.note}</p>`:''}<div class="sbo-grid">${its.map(card).join('')}</div></div></section>`;}).join('')+comboHtml();
-}
-function add(id,ex){lines.push({key:++keyN,id,qty:1,extras:ex||[]});renderAll();}
-function setChoice(k,x){patch(k,l=>({...l,extras:[...(l.extras||[]).filter(e=>byId[e]&&byId[e].kind!=='choice'),x]}));}
-function patch(k,f){lines=lines.map(l=>l.key===k?f(l):l);renderAll();}
-function removeLine(k){lines=lines.filter(l=>l.key!==k);renderAll();}
-function toggleX(k,x){patch(k,l=>({...l,extras:(l.extras||[]).includes(x)?l.extras.filter(e=>e!==x):[...(l.extras||[]),x]}));}
-
-function renderCart(){
-  const el=document.getElementById('cart');
-  if(!lines.length){el.innerHTML='<p class="muted">لسه مفيش أصناف. اضغط على صنف فوق.</p>';}
-  else el.innerHTML=lines.map(l=>`<div class="sbo-line"><div class="sbo-line-h"><b>${byId[l.id].name}</b><span>${money(unit(l)*l.qty)}</span></div>
-    <div class="sbo-step"><button type="button" aria-label="قلل" onclick="${l.qty>1?`patch(${l.key},x=>({...x,qty:x.qty-1}))`:`removeLine(${l.key})`}">−</button><b>${l.qty}</b><button type="button" aria-label="زود" onclick="patch(${l.key},x=>({...x,qty:Math.min(20,x.qty+1)}))">+</button></div>
-    ${choicesFor(l).length?`<div class="sbo-pick">${l.id==='f02'?'اختار الصوص':'اختار المشروب'}</div><div class="sbo-chips">${choicesFor(l).map(x=>`<label class="sbo-chip${(l.extras||[]).includes(x.id)?' on':''}"><input type="radio" name="ch${l.key}" ${(l.extras||[]).includes(x.id)?'checked':''} onchange="setChoice(${l.key},'${x.id}')">${x.name.replace(/^(مشروب|صوص): /,'')}</label>`).join('')}</div>`:''}
-    ${extrasFor(l).length?`<div class="sbo-chips">${extrasFor(l).map(x=>`<label class="sbo-chip${(l.extras||[]).includes(x.id)?' on':''}"><input type="checkbox" ${(l.extras||[]).includes(x.id)?'checked':''} onchange="toggleX(${l.key},'${x.id}')">${x.name} +${x.price}</label>`).join('')}</div>`:''}</div>`).join('');
-  const tp=document.getElementById('cart-total');
-  tp.style.display=lines.length?'':'none';
-  tp.querySelector('b').textContent='إجمالي الأصناف: '+money(total());
-  validate();
-}
-function renderAll(){renderMenu();renderCart();}
-
-function validate(){
-  const name=document.getElementById('f-name').value, phone=document.getElementById('f-phone').value, addr=document.getElementById('f-addr').value;
-  const ready=lines.length>0&&name.trim().length>0&&/^[0-9+]{8,15}$/.test(phone.replace(/\s+/g,''))&&addr.trim().length>=5&&!busy;
-  const b=document.getElementById('send');b.disabled=!ready;b.textContent=busy?'بيتبعت...':'إرسال الطلب';
-}
-['f-name','f-phone','f-addr'].forEach(id=>document.getElementById(id).addEventListener('input',validate));
-
-document.getElementById('send').addEventListener('click',async()=>{
-  busy=true;validate();
-  const err=document.getElementById('err');err.style.display='none';
-  try{
-    const t=await api.placeOrder({
-      name:document.getElementById('f-name').value, phone:document.getElementById('f-phone').value,
-      address:document.getElementById('f-addr').value, note:document.getElementById('f-note').value,
-      items:lines.map(({id,qty,extras})=>({id,qty,extras}))});
-    token=t;localStorage.setItem('sb-order-token.v1',t);
-    lines=[];renderAll();startTrack();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }catch(e){err.textContent=errText(e);err.style.display='';}
-  busy=false;validate();
-});
-
-/* ---- live tracking ---- */
 function startTrack(){
   const el=document.getElementById('track');
   const hint=document.getElementById('track-hint');
@@ -175,8 +54,7 @@ function startTrack(){
 }
 if(token)startTrack();
 else{document.getElementById('lk-card').style.display='';window.SB_TRACK.lookup(document.getElementById('lk-box'),document.getElementById('lk-out'));}
-renderAll();
-window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(ch=>{if(!ch)return;rebuildM();lines=lines.filter(l=>byId[l.id]).map(l=>({...l,extras:(l.extras||[]).filter(x=>byId[x])}));renderAll();});
+window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem('sb-order-token.v1',t);document.getElementById('lk-card').style.display='none';startTrack();window.scrollTo({top:0,behavior:'smooth'});}});
 </script>
 <script src="../assets/pwa.js?v=4"></script>
 </body>
