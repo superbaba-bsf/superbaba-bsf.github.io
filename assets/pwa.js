@@ -9,9 +9,10 @@
 
   const bar = document.createElement('div');
   bar.id = 'sb-install-bar';
-  bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#103d3b;color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit';
-  bar.innerHTML = '<span style="font-weight:700;font-size:15px">📲 حمّل تطبيق سوبر بابا</span>' +
-    '<button type="button" id="sb-install-btn" style="background:#f28c28;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;min-height:44px;cursor:pointer">تحميل التطبيق</button>';
+  bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#103d3b;color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit';
+  bar.innerHTML = '<span style="font-weight:700;font-size:14px;white-space:nowrap">📲 حمّل تطبيق سوبر بابا</span>' +
+    '<button type="button" id="sb-install-btn" style="background:#f28c28;color:#fff;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;font-weight:700;min-height:44px;white-space:nowrap;cursor:pointer">تحميل التطبيق</button>';
+  if (/Android/i.test(ua)) bar.style.paddingTop = 'calc(env(safe-area-inset-top, 0px) + 30px)';
   document.body.insertBefore(bar, document.body.firstChild);
 
   const help = document.createElement('div');
@@ -46,7 +47,7 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'super-baba.apk';
       document.body.appendChild(a); a.click(); a.remove();
-      note.style.display = 'block';
+      note.style.top = bar.offsetHeight + 'px'; note.style.display = 'block';
     } catch (e) {
       await pwaInstall();
     } finally { const lk2 = document.getElementById('sb-apk-link'); if (lk2) lk2.textContent = 'تحميل APK'; }
