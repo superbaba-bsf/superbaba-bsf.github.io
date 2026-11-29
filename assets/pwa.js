@@ -38,6 +38,16 @@
   const downloadApk = async () => {
     const lk = document.getElementById('sb-apk-link'); if (lk) lk.textContent = 'جاري التحميل...';
     try {
+      const h = await fetch('/apk/super-baba.apk', { method: 'HEAD', cache: 'no-store' });
+      if (h.ok) {
+        const d = document.createElement('a');
+        d.href = '/apk/super-baba.apk'; d.download = 'super-baba.apk';
+        document.body.appendChild(d); d.click(); d.remove();
+        note.style.top = bar.offsetHeight + 'px'; note.style.display = 'block';
+        return;
+      }
+    } catch (e0) {}
+    try {
       const r = await fetch('/apk/v3.txt?v=3', { cache: 'no-store' });
       if (!r.ok) throw new Error('apk');
       const b64 = (await r.text()).replace(/\s+/g, '');
