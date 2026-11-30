@@ -93,11 +93,11 @@ document.getElementById('logout').addEventListener('click',()=>{
 });
 
 const TRACK_BASE=location.origin+'/track/#';
-const trackCode=o=>'SB-'+String(o.public_token||'').slice(0,6).toUpperCase();
+const trackCode=o=>o.order_code||('#'+(o.order_no||''));
 function trackLink(o){return TRACK_BASE+o.public_token;}
 function waTrack(o){
   const p=String(o.phone||'').replace(/\D/g,'').replace(/^0/,'');
-  const msg='أهلاً '+o.customer_name+'، طلبك من سوبر بابا '+trackCode(o)+' اتسجل عندنا. تابع حالته من اللينك ده: '+trackLink(o);
+  const msg='أهلاً '+o.customer_name+'، طلبك من سوبر بابا \u2066'+trackCode(o)+'\u2069 اتسجل عندنا. تابع حالته من اللينك ده: '+trackLink(o);
   return 'https://wa.me/20'+p+'?text='+encodeURIComponent(msg);
 }
 function copyTrack(btn){
@@ -112,7 +112,7 @@ function orderCard(o,couriers){
   if(o.status==='preparing')actions.push(`<button type="button" class="btn sm" onclick="act('${o.id}','ready')">جاهز</button>`);
   if(o.status==='ready'||o.status==='assigned')couriers.forEach(c=>actions.push(`<button type="button" class="btn sm${o.courier_id===c.user_id?'':' sec'}" onclick="assign('${o.id}','${c.user_id}')">سلّم لـ ${c.name}</button>`));
   if(o.status!=='picked_up')actions.push(`<button type="button" class="btn ghost sm" onclick="act('${o.id}','cancelled')">إلغاء</button>`);
-  return `<div class="sbo-line"><div class="sbo-line-h"><b>${o.customer_name}</b><span class="sbo-pill s-${o.status}">${STATUS_AR[o.status]||o.status}</span></div>
+  return `<div class="sbo-line"><div class="sbo-line-h"><b>${o.customer_name} <bdi dir="ltr" class="muted" style="unicode-bidi:isolate;font-size:.8em">${o.order_code||""}</bdi></b><span class="sbo-pill s-${o.status}">${STATUS_AR[o.status]||o.status}</span></div>
     <p>${o.address}</p>
     <p class="sbo-links"><a href="tel:${o.phone}" dir="ltr">${o.phone}</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}" target="_blank" rel="noreferrer">الخريطة</a></p>
     <p class="sbo-links"><a href="${waTrack(o)}" target="_blank" rel="noreferrer">ابعت لينك التتبع واتساب</a><button type="button" class="btn ghost sm" onclick="copyTrack(this)" data-link="${trackLink(o)}">انسخ لينك التتبع</button></p>
@@ -277,7 +277,7 @@ async function loadReviews(){
     const rest=r.restaurant||{};
     box.innerHTML=`<h3>التقييمات</h3><p><b>الأكل: ${rest.count?Number(rest.avg).toFixed(1)+' ★ ('+rest.count+')':'لسه مفيش'}</b></p>`+
       (r.couriers&&r.couriers.length?'<p>'+r.couriers.map(c=>`${escK(c.name)}: ${Number(c.avg).toFixed(1)} ★ (${c.count})`).join(' · ')+'</p>':'')+
-      (r.reviews||[]).map(x=>`<div class="sbo-line"><div class="sbo-line-h"><b>${escK(x.name||'عميل')} <small class="muted">${escK(x.code)}</small></b><span class="sbo-pill">${x.hidden?'مخفي':'ظاهر'}</span></div>
+      (r.reviews||[]).map(x=>`<div class="sbo-line"><div class="sbo-line-h"><b>${escK(x.name||'عميل')} <bdi dir="ltr" class="muted" style="unicode-bidi:isolate;font-size:.8em">${escK(x.code)}</bdi></b><span class="sbo-pill">${x.hidden?'مخفي':'ظاهر'}</span></div>
         <p>الأكل ${starsK(x.restaurant_stars)}${x.courier_name?' · '+escK(x.courier_name)+' '+starsK(x.courier_stars):''}</p>${x.comment?'<p>'+escK(x.comment)+'</p>':''}
         <div class="sbo-actions"><button type="button" class="btn ghost sm" onclick="hideReview('${x.id}',${!x.hidden})">${x.hidden?'أظهر':'اخفي'}</button></div></div>`).join('');
   }catch(e){}
