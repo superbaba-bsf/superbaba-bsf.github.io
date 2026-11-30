@@ -59,10 +59,10 @@ window.SB_TRACK = (() => {
       const mark = cls === 'done' ? '✓' : cls === 'now' ? '•' : '';
       return `<li class="${cls}"><span class="trk-dot" aria-hidden="true">${mark}</span><b>${s.title}</b><span>${t ? time(t) + ' · ' : ''}${s.note}</span></li>`;
     }).join('');
-    const wa = 'https://wa.me/201102707994?text=' + encodeURIComponent('استفسار عن طلب ' + (o.code || ''));
+    const wa = 'https://wa.me/201102707994?text=' + encodeURIComponent('استفسار عن طلب \u2066' + (o.code || '') + '\u2069');
     return `
       <div class="trk-head">
-        <div><span class="trk-code">${esc(o.code || '')}</span><h2>${cancelled ? HEADS.cancelled : HEADS[st] || 'طلبك'}</h2></div>
+        <div><span class="trk-code" dir="ltr" style="unicode-bidi:isolate;display:inline-block">${esc(o.code || '')}</span><h2>${cancelled ? HEADS.cancelled : HEADS[st] || 'طلبك'}</h2></div>
         <span class="sbo-pill s-${esc(st)}">${esc(window.SB_STATUS_AR && window.SB_STATUS_AR[st] || st)}</span>
       </div>
       ${cancelled ? '<div class="callout warn"><b>الطلب اتلغى</b>لو ده مش متوقع، كلمنا على واتساب.</div>' : `<ol class="trk-steps">${steps}</ol>`}
@@ -285,7 +285,7 @@ window.SB_TRACK = (() => {
     const age = Date.now() - new Date(o.updated_at).getTime();
     if (finished(o.status) && age > 3 * 3600 * 1000) { localStorage.removeItem(KEY); return; }
     const head = o.status === 'cancelled' ? HEADS.cancelled : HEADS[o.status] || 'طلبك';
-    el.innerHTML = `<a class="callout trk-banner" href="${trackUrl}#${tok}" style="display:block;text-decoration:none"><b>طلبك ${esc(o.code)}: ${esc(head)}</b>اضغط لتتابع طلبك خطوة بخطوة</a>`;
+    el.innerHTML = `<a class="callout trk-banner" href="${trackUrl}#${tok}" style="display:block;text-decoration:none"><b>طلبك <bdi dir="ltr" style="unicode-bidi:isolate">${esc(o.code)}</bdi>: ${esc(head)}</b>اضغط لتتابع طلبك خطوة بخطوة</a>`;
     if (!finished(o.status)) setTimeout(() => banner(el, trackUrl), 20000);
   }
 
@@ -295,7 +295,7 @@ window.SB_TRACK = (() => {
       <p class="muted">اكتب رقم التليفون اللي طلبت بيه، وهتشوف حالة طلبك فورًا.</p>
       <div class="sbo-form">
         <label>رقم التليفون<input id="lk-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
-        <label>كود الطلب (اختياري، لو عاوز تفاصيل الطلب)<input id="lk-code" dir="ltr" placeholder="SB-XXXXXX"></label>
+        <label>رقم الطلب (اختياري، لو عاوز تفاصيل الطلب)<input id="lk-code" dir="ltr" placeholder="1012001#5"></label>
       </div>
       <button type="button" class="btn" id="lk-go">اعرض طلبي</button>
       <p class="err" id="lk-err" role="alert" style="display:none"></p>`;
