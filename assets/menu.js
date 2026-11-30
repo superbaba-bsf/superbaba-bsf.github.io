@@ -41,7 +41,7 @@ window.SB_MENU = [
   {id:'p19',kind:'pizza',num:'19',name:'كالزوني ميكس جبن',price:85,detail:'عجينة مقفولة مخبوزة - ميكس جبن - صوص طماطم للغمس',photo:'assets/n-calzone-mixed-cheese.jpg'},
   {id:'p20',kind:'pizza',num:'20',name:'فاهيتا فراخ',price:150,detail:'صوص البيتزا الإيطالي - موتزاريلا - فراخ - فلفل ألوان - بصل - سويت كورن - مشروم - صوص باربكيو',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-fajita-chicken.jpg'},
   {id:'s12',kind:'sandwich',num:'12',name:'هوت دوج',price:55,detail:'سوسيس هوت دوج مشوي مع مسطردة',photo:'assets/n-hotdog.jpg'},
-  {id:'s13',kind:'sandwich',num:'13',name:'فاهيتا فراخ',price:75,detail:'فراخ مشوحة - فلفل ألوان - بصل - سويت كورن - مشروم - جبنة - صوص باربكيو',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-fajita-chicken.jpg'},
+  {id:'s13',kind:'sandwich',num:'13',name:'فاهيتا فراخ',price:75,detail:'عيش صب - فراخ مشوحة - فلفل ألوان - بصل - سويت كورن - مشروم - جبنة - صوص باربكيو',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-fajita-sub.jpg'},
   {id:'f01',kind:'fries',num:'01',name:'باكت بطاطس',price:30,detail:'بطاطس مقلية دهبي ومقرمشة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-fries-packet.jpg'},
   {id:'f02',kind:'fries',num:'02',name:'بطاطس بصوص الشيدر أو الرانش',price:45,detail:'بطاطس مقرمشة مغطية بصوص الشيدر أو الرانش، إنت اللي تختار',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-fries-cheddar-ranch.jpg'},
   {id:'f03',kind:'fries',num:'03',name:'زنجر فرايز',price:85,detail:'قطع زنجر فراخ مقرمشة فوق بطاطس دهبي ومعاها صوص',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-zinger-fries-box.jpg'},
@@ -84,6 +84,7 @@ window.SB_MENU = [
   {id:'cb10',kind:'combo',num:'10',name:'كومبو بافالو كراش',price:115,detail:'بافالو كراش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-buffalo-chicken.jpg'},
   {id:'cb11',kind:'combo',num:'11',name:'كومبو هوت دوج كرنش',price:105,detail:'هوت دوج كرنش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-hotdog-cheese-crispy-onion.jpg'},
   {id:'cb12',kind:'combo',num:'12',name:'كومبو هوت دوج',price:95,detail:'هوت دوج + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-hotdog.jpg'}
+  {id:'cb13',kind:'combo',num:'13',name:'كومبو فاهيتا فراخ',price:115,detail:'فاهيتا فراخ + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-combo-fajita.jpg'},
 ];
 /* ---- live menu: the database is the source of truth (staff edit it from the kitchen page).
    The list above is only the first paint / offline fallback. ---- */
