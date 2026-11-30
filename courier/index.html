@@ -90,7 +90,7 @@ setInterval(()=>{if(jwt)refresh().catch(()=>{});},30*60*1000);
 
 function orderCard(o){
   const label=o.status==='assigned'?'استلمت من المطعم':'اتسلّم للعميل';
-  return `<div class="sbo-line"><div class="sbo-line-h"><b>${o.customer_name}</b><span class="sbo-pill s-${o.status}">${STATUS_AR[o.status]||o.status}</span></div>
+  return `<div class="sbo-line"><div class="sbo-line-h"><b>${o.customer_name} <bdi dir="ltr" class="muted" style="unicode-bidi:isolate;font-size:.8em">${o.order_code||""}</bdi></b><span class="sbo-pill s-${o.status}">${STATUS_AR[o.status]||o.status}</span></div>
     <p>${o.address}</p>
     <p class="sbo-links"><a href="tel:${o.phone}" dir="ltr">${o.phone}</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}" target="_blank" rel="noreferrer">الخريطة</a></p>
     ${o.note?`<p class="muted">ملاحظات: ${o.note}</p>`:''}
