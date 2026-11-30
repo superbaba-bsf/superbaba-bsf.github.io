@@ -83,7 +83,7 @@ window.SB_MENU = [
   {id:'cb09',kind:'combo',num:'09',name:'كومبو فيلي بابا',price:135,detail:'فيلي بابا + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-philly-cheesesteak.jpg'},
   {id:'cb10',kind:'combo',num:'10',name:'كومبو بافالو كراش',price:115,detail:'بافالو كراش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-buffalo-chicken.jpg'},
   {id:'cb11',kind:'combo',num:'11',name:'كومبو هوت دوج كرنش',price:105,detail:'هوت دوج كرنش + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-sandwich-hotdog-cheese-crispy-onion.jpg'},
-  {id:'cb12',kind:'combo',num:'12',name:'كومبو هوت دوج',price:95,detail:'هوت دوج + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-hotdog.jpg'}
+  {id:'cb12',kind:'combo',num:'12',name:'كومبو هوت دوج',price:95,detail:'هوت دوج + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'assets/n-hotdog.jpg'},
   {id:'cb13',kind:'combo',num:'13',name:'كومبو فاهيتا فراخ',price:115,detail:'فاهيتا فراخ + باكت بطاطس + مشروب (بيبسي أو سفن أب أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-combo-fajita.jpg'},
 ];
 /* ---- live menu: the database is the source of truth (staff edit it from the kitchen page).
