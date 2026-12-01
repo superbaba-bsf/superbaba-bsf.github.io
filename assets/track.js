@@ -207,10 +207,14 @@ window.SB_TRACK = (() => {
     let timer = null, last = '', prev = null, subbed = false, scrolled = false;
     const paint = o => {
       if (!o) {
+        if (last) return false;
+        const s = readSnap(typeof token === 'string' ? token : null);
+        if (s) { snapBanner(el, '/track/', s); return false; }
         el.innerHTML = '<div class="callout warn"><b>مفيش طلب بالرقم ده</b>راجع اللينك اللي وصلك من سوبر بابا.</div>';
         return false;
       }
       if (o.items === undefined) o.items = null;
+      if (typeof token === 'string') saveSnap(token, o);
       const h = html(o, opts);
       if (h !== last) { el.innerHTML = h; last = h; }
       const btn = typeof token === 'string' ? el.querySelector('[data-trk-copy]') : null;
@@ -272,18 +276,28 @@ window.SB_TRACK = (() => {
     return v;
   }
   const KEY = 'sb-order-token.v1';
+  const SNAP = 'sb-last-order.v1';
+  function saveSnap(tok, o) { try { localStorage.setItem(SNAP, JSON.stringify({ token: tok, code: o.code, status: o.status, at: Date.now() })); } catch (e) {} }
+  function readSnap(tok) { try { const s = JSON.parse(localStorage.getItem(SNAP) || 'null'); if (s && s.code && (!tok || s.token === tok)) return s; } catch (e) {} return null; }
+  function snapBanner(el, trackUrl, s) {
+    const head = s.status === 'cancelled' ? HEADS.cancelled : HEADS[s.status] || 'طلبك';
+    el.innerHTML = `<a class="callout trk-banner" href="${trackUrl}#${s.token}" style="display:block;text-decoration:none"><b>آخر طلب <bdi dir="ltr" style="unicode-bidi:isolate">${esc(s.code)}</bdi>: ${esc(head)}</b>اضغط لتتابع طلبك خطوة بخطوة</a>`;
+  }
   const finished = st => st === 'delivered' || st === 'cancelled';
   const normPhone = v => String(v || '').replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/\D/g, '');
 
   // Status banner on any page: shows when this phone remembers an order.
   async function banner(el, trackUrl) {
     const tok = localStorage.getItem(KEY);
-    if (!tok || !el) return;
+    if (!el) return;
+    const snap = readSnap(tok);
+    if (!tok) { if (snap) snapBanner(el, trackUrl, snap); return; }
     let o;
-    try { o = await window.SB_API.track(tok); } catch (e) { return; }
-    if (!o) { localStorage.removeItem(KEY); return; }
+    try { o = await window.SB_API.track(tok); } catch (e) { if (snap) snapBanner(el, trackUrl, snap); return; }
+    if (!o) { if (snap) snapBanner(el, trackUrl, snap); return; }
+    saveSnap(tok, o);
     const age = Date.now() - new Date(o.updated_at).getTime();
-    if (finished(o.status) && age > 3 * 3600 * 1000) { localStorage.removeItem(KEY); return; }
+    if (finished(o.status) && age > 3 * 3600 * 1000) { el.innerHTML = ''; return; }
     const head = o.status === 'cancelled' ? HEADS.cancelled : HEADS[o.status] || 'طلبك';
     el.innerHTML = `<a class="callout trk-banner" href="${trackUrl}#${tok}" style="display:block;text-decoration:none"><b>طلبك <bdi dir="ltr" style="unicode-bidi:isolate">${esc(o.code)}</bdi>: ${esc(head)}</b>اضغط لتتابع طلبك خطوة بخطوة</a>`;
     if (!finished(o.status)) setTimeout(() => banner(el, trackUrl), 20000);
