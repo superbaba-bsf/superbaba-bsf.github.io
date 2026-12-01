@@ -195,7 +195,7 @@ window.SB_OM=(function(){
     function renderAll(keepScroll){
       var y=window.scrollY;renderMenu();renderCart();renderBar();if(keepScroll!==undefined||true)window.scrollTo(0,y);
     }
-    function normPhone(v){v=String(v==null?'':v).replace(/[^0-9+]/g,'');if(/^\+20/.test(v))v='0'+v.slice(3);else if(/^0020/.test(v))v='0'+v.slice(4);else if(/^20/.test(v)&&v.length===12)v='0'+v.slice(2);return v;}
+    function normPhone(v){v=String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/[^0-9+]/g,'');if(/^\+20/.test(v))v='0'+v.slice(3);else if(/^0020/.test(v))v='0'+v.slice(4);else if(/^20/.test(v)&&v.length===12)v='0'+v.slice(2);return v;}
     function phoneOk(v){return /^01[0125][0-9]{8}$/.test(v);}
     function phoneErr(id,msg){var e=$(id);if(!e)return;e.textContent=msg||'';e.style.display=msg?'':'none';}
     function validate(){
