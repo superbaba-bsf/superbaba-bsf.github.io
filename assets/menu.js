@@ -144,7 +144,7 @@ window.SB_OM=(function(){
     if(!document.getElementById('om-css')){var st=document.createElement('style');st.id='om-css';st.textContent=css;document.head.appendChild(st);}
     root.innerHTML='<div class="om-note om-closed" id="om-closed-top" style="display:none"></div><div id="om-nav" class="om-nav"></div><div id="om-secs"></div><div class="om-pad"></div>'
      +'<div class="om-bar" id="om-bar"><button type="button" id="om-open"></button></div><div class="om-toast" id="om-toast"></div>'
-     +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
+     +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-back">↑ رجوع للأصناف</button> <button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
      +'<div class="om-note om-closed" id="om-closed" style="display:none"></div><div id="om-cart"></div><p id="om-total" style="font-weight:700"></p>'
      +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone-err" role="alert" style="display:none"></p><label>رقم تاني (اختياري)<input id="f-phone2" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone2-err" role="alert" style="display:none"></p><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
      +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
@@ -213,6 +213,7 @@ window.SB_OM=(function(){
       else if(t.dataset.lq){var k=+t.dataset.lq,d=+t.dataset.d;var l=lines.filter(function(x){return x.key===k;})[0];if(!l)return;if(l.qty+d<1){lines=lines.filter(function(x){return x.key!==k;});renderAll();}else qtyPatch(k,d);}
       else if(t.id==='om-open'){showClosed();$('om-sheet').classList.add('on');}
       else if(t.id==='om-close'){$('om-sheet').classList.remove('on');}
+      else if(t.id==='om-back'){$('om-sheet').classList.remove('on');var rr=$('om-root');if(rr)rr.scrollIntoView({block:'start',behavior:'smooth'});}
     });
     root.addEventListener('toggle',function(e){var d=e.target;if(d.dataset&&d.dataset.ok){openK[d.dataset.ok]=d.open;}},true);
     root.addEventListener('change',function(e){
