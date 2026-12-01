@@ -37,9 +37,9 @@
   <div class="sb-credit" style="text-align:center;font-size:10px;opacity:.4;line-height:1.5;margin:4px 0 8px;pointer-events:none">محمد شعبان<br>آية مغاوري</div>
 </div>
 
-<script src="../assets/menu.js?v=19"></script>
+<script src="../assets/menu.js?v=20"></script>
 <script src="../assets/api.js"></script>
-<script src="../assets/track.js"></script>
+<script src="../assets/track.js?v=2"></script>
 <script>
 const api=window.SB_API;
 const KEY='sb-order-token.v1';
@@ -57,7 +57,7 @@ async function startTrack(){
   if(!token){clearTrack();return;}
   let o;
   try{o=await api.track(token);}catch(e){mountTrack();return;}
-  if(!o){localStorage.removeItem(KEY);token='';clearTrack();return;}
+  if(!o){mountTrack();return;}
   mountTrack();
 }
 if(token)startTrack();
