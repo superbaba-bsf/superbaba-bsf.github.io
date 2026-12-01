@@ -61,8 +61,9 @@ async function startTrack(){
   mountTrack();
 }
 if(token)startTrack();
-window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem(KEY,t);mountTrack();window.scrollTo({top:0,behavior:'smooth'});}});
+window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem(KEY,t);mountTrack();if(window.SB_FEEDBACK)SB_FEEDBACK.refresh();window.scrollTo({top:0,behavior:'smooth'});}});
 </script>
+<script src="../assets/feedback.js?v=1"></script>
 <script src="../assets/pwa.js?v=4"></script>
 </body>
 </html>
