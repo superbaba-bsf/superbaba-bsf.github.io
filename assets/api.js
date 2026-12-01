@@ -79,6 +79,13 @@ window.SB_API = (() => {
 window.SB_ERR = e => {
   const m = (e && e.message) ? String(e.message) : '';
   if (m === 'NOT_CONNECTED') return 'النظام مش متوصل لسه.';
+  let q = /bad extras\|([^|"]*)\|([^"]*)"/.exec(m);
+  if (q) return 'مش ينفع نضيف «' + q[2] + '» على «' + q[1] + '». شيل الإضافة دي وجرّب تاني.';
+  q = /choose option\|([^|"]*)"/.exec(m);
+  if (q) return 'اختار الصوص أو المشروب لـ «' + q[1] + '» الأول.';
+  if (/bad items/.test(m)) return 'الطلب كبير أوي. قسّمه على طلبين.';
+  if (/too many orders/.test(m)) return 'عملت طلبات كتير في وقت قصير. كلمنا على واتساب.';
+  if (/bad qty/.test(m)) return 'الكمية مش صح. راجع الأصناف.';
   if (/bad phone2/.test(m)) return 'الرقم التاني مش صح. اكتبه 11 رقم يبدأ بـ 01، أو سيب الخانة فاضية.';
   if (/bad phone/.test(m)) return 'رقم التليفون مش صح. اكتبه 11 رقم يبدأ بـ 01.';
   return 'حصلت مشكلة. جرّب تاني.';
