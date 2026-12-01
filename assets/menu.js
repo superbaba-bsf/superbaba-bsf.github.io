@@ -146,7 +146,7 @@ window.SB_OM=(function(){
      +'<div class="om-bar" id="om-bar"><button type="button" id="om-open"></button></div><div class="om-toast" id="om-toast"></div>'
      +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
      +'<div class="om-note om-closed" id="om-closed" style="display:none"></div><div id="om-cart"></div><p id="om-total" style="font-weight:700"></p>'
-     +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
+     +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone-err" role="alert" style="display:none"></p><label>رقم تاني (اختياري)<input id="f-phone2" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone2-err" role="alert" style="display:none"></p><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
      +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
     var $=function(i){return document.getElementById(i);};
     function sbClosed(){var H=window.SB_HOURS,h;try{h=+new Intl.DateTimeFormat('en-GB',{timeZone:H.tz,hour:'numeric',hourCycle:'h23'}).format(new Date());}catch(e){return false;}var q=/[?&]sbhour=(\d+)/.exec(location.search);if(q)h=+q[1];return H.open>H.close?(h>=H.close&&h<H.open):(h>=H.close&&h<H.open);}
@@ -195,9 +195,15 @@ window.SB_OM=(function(){
     function renderAll(keepScroll){
       var y=window.scrollY;renderMenu();renderCart();renderBar();if(keepScroll!==undefined||true)window.scrollTo(0,y);
     }
+    function normPhone(v){v=String(v==null?'':v).replace(/[^0-9+]/g,'');if(/^\+20/.test(v))v='0'+v.slice(3);else if(/^0020/.test(v))v='0'+v.slice(4);else if(/^20/.test(v)&&v.length===12)v='0'+v.slice(2);return v;}
+    function phoneOk(v){return /^01[0125][0-9]{8}$/.test(v);}
+    function phoneErr(id,msg){var e=$(id);if(!e)return;e.textContent=msg||'';e.style.display=msg?'':'none';}
     function validate(){
-      var name=$('f-name').value,phone=$('f-phone').value,addr=$('f-addr').value;
-      var ready=lines.length>0&&name.trim().length>0&&/^[0-9+]{8,15}$/.test(phone.replace(/\s+/g,''))&&addr.trim().length>=5&&!busy&&!sbClosed();
+      var name=$('f-name').value,phone=normPhone($('f-phone').value),phone2=normPhone($('f-phone2').value),addr=$('f-addr').value;
+      var bad1=phone.length>0&&!phoneOk(phone),bad2=phone2.length>0&&!phoneOk(phone2);
+      phoneErr('f-phone-err',bad1?'رقم التليفون مش صح. اكتبه 11 رقم يبدأ بـ 01: 010 أو 011 أو 012 أو 015.':'');
+      phoneErr('f-phone2-err',bad2?'الرقم التاني مش صح. اكتبه 11 رقم يبدأ بـ 01، أو سيب الخانة فاضية.':'');
+      var ready=lines.length>0&&name.trim().length>0&&phoneOk(phone)&&(phone2.length===0||phoneOk(phone2))&&addr.trim().length>=5&&!busy&&!sbClosed();
       var b=$('send');b.disabled=!ready;b.textContent=busy?'بيتبعت...':(sbClosed()?'المطعم مقفول دلوقتي':'إرسال الطلب');
     }
     root.addEventListener('click',function(e){
@@ -214,12 +220,15 @@ window.SB_OM=(function(){
       if(t.dataset.ch){var k=+t.dataset.ch,x=t.dataset.x;patch(k,function(l){l.extras=(l.extras||[]).filter(function(e2){return byId[e2]&&byId[e2].kind!=='choice';}).concat([x]);return l;});}
       else if(t.dataset.tx){var k2=+t.dataset.tx,x2=t.dataset.x;patch(k2,function(l){var a=l.extras||[];l.extras=a.indexOf(x2)>=0?a.filter(function(v){return v!==x2;}):a.concat([x2]);return l;});}
     });
-    ['f-name','f-phone','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
+    ['f-name','f-phone','f-phone2','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
     $('om-sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
     $('send').addEventListener('click',function(){
       if(showClosed()){var cn=$('om-closed');if(cn&&cn.scrollIntoView)cn.scrollIntoView({block:'center'});}
       busy=true;validate();var err=$('err');err.style.display='none';
-      api.placeOrder({name:$('f-name').value,phone:$('f-phone').value,address:$('f-addr').value,note:$('f-note').value,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
+      var ph=normPhone($('f-phone').value),ph2=normPhone($('f-phone2').value);
+      if(!phoneOk(ph)||(ph2&&!phoneOk(ph2))){busy=false;validate();return;}
+      $('f-phone').value=ph;if(ph2)$('f-phone2').value=ph2;
+      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
       .then(function(t){lines=[];busy=false;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(t);})
       .catch(function(e){err.textContent=/closed/.test(String((e&&e.message)||e))?window.SB_HOURS.msg:errText(e);err.style.display='';busy=false;validate();});
     });
