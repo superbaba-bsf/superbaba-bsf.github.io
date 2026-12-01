@@ -33,7 +33,7 @@
   function open() {
     if (box) return;
     box = document.createElement('div');
-    box.setAttribute('style', 'position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);overflow:auto;padding:16px 12px');
+    box.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);overflow:auto;padding:76px 12px 24px');
     var c = code();
     box.innerHTML = '<div class="card" style="max-width:480px;margin:0 auto" dir="rtl"><h3 style="margin-top:0">شكوى أو اقتراح</h3>'
       + (c ? '<p class="muted" style="margin:0 0 8px">على طلبك <bdi dir="ltr" style="unicode-bidi:isolate">' + esc(c) + '</bdi></p>' : '')
@@ -63,7 +63,7 @@
         $('fb-form').style.display = 'none'; $('fb-done').style.display = '';
       }).catch(function (e) { err.textContent = errText(e); err.style.display = ''; chk(); });
     });
-    msg.focus();
+    try{msg.focus({preventScroll:true});}catch(e){}
   }
   function init() {
     if (!token()) return;
