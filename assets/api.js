@@ -21,6 +21,7 @@ window.SB_API = (() => {
     placeOrder(o) {
       return call('/rest/v1/rpc/create_order', 'POST', {
         p_name: o.name.trim(), p_phone: o.phone.replace(/\s+/g, ''),
+        p_phone2: (o.phone2 || '').trim() || null,
         p_address: o.address.trim(), p_note: o.note.trim() || null, p_items: o.items,
       });
     },
@@ -75,4 +76,10 @@ window.SB_API = (() => {
     },
   };
 })();
-window.SB_ERR = e => (e && e.message === 'NOT_CONNECTED' ? 'النظام مش متوصل لسه.' : 'حصلت مشكلة. جرّب تاني.');
+window.SB_ERR = e => {
+  const m = (e && e.message) ? String(e.message) : '';
+  if (m === 'NOT_CONNECTED') return 'النظام مش متوصل لسه.';
+  if (/bad phone2/.test(m)) return 'الرقم التاني مش صح. اكتبه 11 رقم يبدأ بـ 01، أو سيب الخانة فاضية.';
+  if (/bad phone/.test(m)) return 'رقم التليفون مش صح. اكتبه 11 رقم يبدأ بـ 01.';
+  return 'حصلت مشكلة. جرّب تاني.';
+};
