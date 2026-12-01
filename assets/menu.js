@@ -141,6 +141,12 @@ window.SB_OM=(function(){
     var money=window.SB_MONEY,api=window.SB_API,errText=window.SB_ERR;
     function rebuild(){M=window.SB_MENU;byId={};M.forEach(function(m){byId[m.id]=m;});extras=M.filter(function(m){return m.kind==='extra';});}
     rebuild();
+    var CK2='sb-cart.v1',FK2='sb-form.v1',cartRestored=false;
+    function saveCart(){try{if(!lines.length){localStorage.removeItem(CK2);return;}localStorage.setItem(CK2,JSON.stringify(lines.map(function(l){return {id:l.id,qty:l.qty,extras:(l.extras||[]).slice(),halves:l.halves||null};})));}catch(e){}}
+    function loadCart(){try{var s=localStorage.getItem(CK2);if(!s)return [];var a=JSON.parse(s);if(!Array.isArray(a))return [];var out=[];a.forEach(function(l){if(!l||typeof l.id!=='string'||!byId[l.id])return;var q=+l.qty||1;if(q<1||q>20)q=1;var ex=Array.isArray(l.extras)?l.extras.filter(function(x){return byId[x];}):[];var hv=Array.isArray(l.halves)?l.halves.filter(function(x){return byId[x];}):[];out.push({key:++keyN,id:l.id,qty:q,extras:ex,halves:hv.length===2?hv:null});});return out;}catch(e){return [];}}
+    function tryRestore(){if(cartRestored)return;if(!M||!M.length)return;if(lines.length)return;cartRestored=true;lines=loadCart();}
+    function saveForm(){try{localStorage.setItem(FK2,JSON.stringify({n:$('f-name').value,p:$('f-phone').value,p2:$('f-phone2').value,a:$('f-addr').value,no:$('f-note').value}));}catch(e){}}
+    function loadForm(){try{var v=JSON.parse(localStorage.getItem(FK2)||'null');if(!v)return;if(v.n)$('f-name').value=v.n;if(v.p)$('f-phone').value=v.p;if(v.p2)$('f-phone2').value=v.p2;if(v.a)$('f-addr').value=v.a;if(v.no)$('f-note').value=v.no;}catch(e){}}
     if(!document.getElementById('om-css')){var st=document.createElement('style');st.id='om-css';st.textContent=css;document.head.appendChild(st);}
     root.innerHTML='<div class="om-note om-closed" id="om-closed-top" style="display:none"></div><div id="om-nav" class="om-nav"></div><div id="om-secs"></div><div class="om-pad"></div>'
      +'<div class="om-bar" id="om-bar"><button type="button" id="om-open"></button></div><div class="om-toast" id="om-toast"></div>'
@@ -193,7 +199,7 @@ window.SB_OM=(function(){
     }
     function renderBar(){var b=$('om-bar');b.style.display=lines.length?'block':'none';$('om-open').innerHTML='<span>عرض الطلب <span class="c">'+count()+'</span></span><span>'+money(total())+'</span>';}
     function renderAll(keepScroll){
-      var y=window.scrollY;renderMenu();renderCart();renderBar();if(keepScroll!==undefined||true)window.scrollTo(0,y);
+      saveCart();var y=window.scrollY;renderMenu();renderCart();renderBar();if(keepScroll!==undefined||true)window.scrollTo(0,y);
     }
     function normPhone(v){v=String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/[^0-9+]/g,'');if(/^\+20/.test(v))v='0'+v.slice(3);else if(/^0020/.test(v))v='0'+v.slice(4);else if(/^20/.test(v)&&v.length===12)v='0'+v.slice(2);return v;}
     function phoneOk(v){return /^01[0125][0-9]{8}$/.test(v);}
@@ -233,8 +239,10 @@ window.SB_OM=(function(){
       .then(function(t){lines=[];busy=false;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(t);})
       .catch(function(e){err.textContent=/closed/.test(String((e&&e.message)||e))?window.SB_HOURS.msg:errText(e);err.style.display='';busy=false;validate();});
     });
-    showClosed();renderAll();
-    window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(function(ch){if(!ch)return;rebuild();lines=lines.filter(function(l){return byId[l.id];}).map(function(l){l.extras=(l.extras||[]).filter(function(x){return byId[x];});return l;});renderAll();});
+    tryRestore();loadForm();showClosed();renderAll();
+    if(lines.length)toast('رجّعنا طلبك اللي كنت بتعمله');
+    ['f-name','f-phone','f-phone2','f-addr','f-note'].forEach(function(i){var e=$(i);if(e)e.addEventListener('input',saveForm);});
+    window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(function(ch){if(!ch)return;rebuild();tryRestore();lines=lines.filter(function(l){return byId[l.id];}).map(function(l){l.extras=(l.extras||[]).filter(function(x){return byId[x];});return l;});renderAll();});
     return {lines:function(){return lines;}};
   }
   return {mount:mount};
