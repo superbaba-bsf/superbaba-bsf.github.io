@@ -29,6 +29,7 @@
 .mn-d{width:100%;color:var(--muted);font-size:12px;line-height:1.6}
 .mn-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .mn-jump a{background:#fff;border:1px solid rgba(16,61,59,.18);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--green);text-decoration:none}
+.mn-hot{display:inline-block;background:#fff3c4;color:#8a5a00;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-inline-end:6px;vertical-align:middle;white-space:nowrap;line-height:1.5}
 </style>
 </head>
 <body>
@@ -206,5 +207,6 @@
   <footer class="closing">مواعيد الشغل يوميًا من 2 الظهر لـ 2 الفجر. الطلب بيتأكد معاك قبل التنفيذ، ورسوم التوصيل بتتحدد حسب عنوانك.</footer>
   <div class="sb-credit" style="text-align:center;font-size:10px;opacity:.4;line-height:1.5;margin:4px 0 8px;pointer-events:none">محمد شعبان<br>آية مغاوري</div>
 </div>
+<script>(function(){var B='https://oyrebngeqxfkiczsltru.supabase.co',K='sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';fetch(B+'/rest/v1/menu_items?select=name,price_egp&hot=eq.true&active=eq.true',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[];}).then(function(rows){var s={};rows.forEach(function(r){s[r.name+'|'+r.price_egp]=1;});document.querySelectorAll('.mn-list li').forEach(function(li){var n=li.querySelector('.mn-n'),p=li.querySelector('.mn-p');if(!n||!p||n.querySelector('.mn-hot'))return;if(s[n.textContent.trim()+'|'+parseInt(p.textContent,10)]){var b=document.createElement('span');b.className='mn-hot';b.textContent='بيتطلب كتير';n.insertBefore(b,n.firstChild);}});}).catch(function(){});})();</script>
 </body>
 </html>
