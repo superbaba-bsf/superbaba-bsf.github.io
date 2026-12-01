@@ -3,3 +3,28 @@ Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
 Sitemap: https://superbaba-bsf.github.io/sitemap.xml
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /kitchen/
+Disallow: /courier/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /kitchen/
+Disallow: /courier/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /kitchen/
+Disallow: /courier/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /kitchen/
+Disallow: /courier/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /kitchen/
+Disallow: /courier/
