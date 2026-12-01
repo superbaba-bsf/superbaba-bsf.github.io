@@ -28,8 +28,6 @@
   </nav>
 
   <p class="muted">الصور توضيحية</p>
-  <section class="card" id="lk-card" style="display:none"><div id="lk-box"></div></section>
-  <div id="lk-out"></div>
   <div id="track"></div>
   <p class="muted" id="track-hint" style="display:none">احفظ لينك التتبع ده، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.</p>
 
@@ -44,18 +42,26 @@
 <script src="../assets/track.js"></script>
 <script>
 const api=window.SB_API;
-let token=localStorage.getItem('sb-order-token.v1')||'';
-function startTrack(){
-  const el=document.getElementById('track');
-  const hint=document.getElementById('track-hint');
-  if(!token){el.innerHTML='';hint.style.display='none';return;}
-  window.SB_TRACK.mount(el,token,{share:true});
-  hint.style.display='';
-  hint.innerHTML='لينك تتبع طلبك: <a href="../track/#'+token+'">افتح صفحة التتبع</a>. احفظه، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.';
+const KEY='sb-order-token.v1';
+const elTrack=document.getElementById('track');
+const elHint=document.getElementById('track-hint');
+let token=localStorage.getItem(KEY)||'';
+// The tracking block shows only when this device has an order. Without one it stays hidden; /track/ keeps the phone lookup.
+function clearTrack(){elTrack.innerHTML='';elHint.style.display='none';}
+function mountTrack(){
+  window.SB_TRACK.mount(elTrack,token,{share:true});
+  elHint.style.display='';
+  elHint.innerHTML='لينك تتبع طلبك: <a href="../track/#'+token+'">افتح صفحة التتبع</a>. احفظه، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.';
+}
+async function startTrack(){
+  if(!token){clearTrack();return;}
+  let o;
+  try{o=await api.track(token);}catch(e){mountTrack();return;}
+  if(!o){localStorage.removeItem(KEY);token='';clearTrack();return;}
+  mountTrack();
 }
 if(token)startTrack();
-else{document.getElementById('lk-card').style.display='';window.SB_TRACK.lookup(document.getElementById('lk-box'),document.getElementById('lk-out'));}
-window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem('sb-order-token.v1',t);document.getElementById('lk-card').style.display='none';startTrack();window.scrollTo({top:0,behavior:'smooth'});}});
+window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem(KEY,t);mountTrack();window.scrollTo({top:0,behavior:'smooth'});}});
 </script>
 <script src="../assets/pwa.js?v=4"></script>
 </body>
