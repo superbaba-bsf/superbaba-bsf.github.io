@@ -118,7 +118,7 @@ window.SB_STATUS_AR = {new:'استلمنا طلبك',preparing:'بيتجهز',re
 window.SB_MONEY = n => n + ' ج.م';
 
 /* ---- in-menu ordering (shared by home and /order) ---- */
-window.SB_HOURS={open:14,close:2,tz:'Africa/Cairo',msg:'معلش، المطعم مقفول دلوقتي. بنشتغل كل يوم من 2 الضهر لـ 2 بالليل.'};
+window.SB_HOURS={open:14,close:2,tz:'Africa/Cairo',msg:'بيتزا ؟🤦\nدلوقتي ؟🥹\nسوبر بابا نايم دلوقتي حضرتك🙂\nتعالى الساعة 2 الضهر هتلاقينا صاحيين لحد 2 الفجر🫶'};
 window.SB_OM=(function(){
   var css='.om-sec{margin:14px 0}.om-sec>h3{margin:0 0 4px}.om-sec>small{display:block;color:var(--muted);margin-bottom:8px}.om-note{background:var(--cream);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--green);margin:6px 0}'
   +'.om-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--sand,#f6f1e7);z-index:5}.om-nav a{white-space:nowrap;border:1px solid var(--hair);background:#fff;border-radius:18px;padding:8px 14px;text-decoration:none;font-size:14px}'
@@ -143,7 +143,7 @@ window.SB_OM=(function(){
      +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
     var $=function(i){return document.getElementById(i);};
     function sbClosed(){var H=window.SB_HOURS,h;try{h=+new Intl.DateTimeFormat('en-GB',{timeZone:H.tz,hour:'numeric',hourCycle:'h23'}).format(new Date());}catch(e){return false;}var q=/[?&]sbhour=(\d+)/.exec(location.search);if(q)h=+q[1];return H.open>H.close?(h>=H.close&&h<H.open):(h>=H.close&&h<H.open);}
-    function showClosed(){var c=sbClosed(),H=window.SB_HOURS;['om-closed','om-closed-top'].forEach(function(i){var e=$(i);if(!e)return;e.textContent=c?H.msg:'';e.style.display=c?'':'none';});try{validate();}catch(x){}return c;}
+    function showClosed(){var c=sbClosed(),H=window.SB_HOURS;['om-closed','om-closed-top'].forEach(function(i){var e=$(i);if(!e)return;e.textContent=c?H.msg:'';e.style.whiteSpace='pre-line';e.style.display=c?'':'none';});try{validate();}catch(x){}return c;}
     function unit(l){return byId[l.id].price+(l.extras||[]).reduce(function(t,x){return t+byId[x].price;},0);}
     function total(){return lines.reduce(function(t,l){return t+unit(l)*l.qty;},0);}
     function count(){return lines.reduce(function(t,l){return t+l.qty;},0);}
