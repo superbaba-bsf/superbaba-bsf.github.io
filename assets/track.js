@@ -50,6 +50,7 @@ window.SB_TRACK = (() => {
     const rank = RANK[st] == null ? 0 : RANK[st];
     const cancelled = st === 'cancelled';
     const done = st === 'delivered';
+    const disc = +(o.discount_egp || 0);
     const items = (o.items || []).map(i =>
       `<li><span>${esc(i.qty)} × ${esc(i.name)}${(i.extras || []).length ? ' <small class="muted">+ ' + i.extras.map(esc).join(' + ') + '</small>' : ''}</span><b>${money(i.unit_price * i.qty)}</b></li>`
     ).join('');
@@ -71,7 +72,11 @@ window.SB_TRACK = (() => {
       ${o.items ? `<div class="trk-sum">
         <b>تفاصيل الطلب</b>
         <ul>${items}</ul>
-        <p class="trk-total"><span>إجمالي الأصناف</span><b>${money(o.total_egp)}</b></p>
+        ${disc > 0
+          ? `<p class="trk-total"><span>إجمالي الأصناف</span><b>${money(o.subtotal_egp || (o.total_egp + disc))}</b></p>
+        <p class="trk-total" style="color:#0f7f79"><span>خصم أول طلب اليوم ${esc(o.discount_pct || 25)}%</span><b>−${money(disc)}</b></p>
+        <p class="trk-total"><span>الإجمالي بعد الخصم</span><b>${money(o.total_egp)}</b></p>`
+          : `<p class="trk-total"><span>إجمالي الأصناف</span><b>${money(o.total_egp)}</b></p>`}
         <p class="muted">بدون رسوم التوصيل. الإجمالي النهائي بيتأكد معاك على واتساب.</p>
         ${o.address ? `<p class="muted">العنوان: ${esc(o.address)}</p>` : ''}
       </div>` : '<p class="muted">لعرض تفاصيل الطلب افتح لينك التتبع، أو اكتب كود الطلب مع رقم التليفون.</p>'}
