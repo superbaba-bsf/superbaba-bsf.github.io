@@ -153,7 +153,7 @@ window.SB_OM=(function(){
      +'<div class="om-bar" id="om-bar"><button type="button" id="om-open"></button></div><div class="om-toast" id="om-toast"></div>'
      +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-back">↑ رجوع للأصناف</button> <button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
      +'<div class="om-note om-closed" id="om-closed" style="display:none"></div><div id="om-cart"></div><p id="om-total" style="font-weight:700"></p>'
-     +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone-err" role="alert" style="display:none"></p><label>رقم تاني (اختياري)<input id="f-phone2" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone2-err" role="alert" style="display:none"></p><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
+     +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone-err" role="alert" style="display:none"></p><label>رقم تاني (اختياري)<input id="f-phone2" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone2-err" role="alert" style="display:none"></p><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><div id="f-loc"></div><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
      +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
     var $=function(i){return document.getElementById(i);};
     function sbClosed(){var H=window.SB_HOURS,h;try{h=+new Intl.DateTimeFormat('en-GB',{timeZone:H.tz,hour:'numeric',hourCycle:'h23'}).format(new Date());}catch(e){return false;}var q=/[?&]sbhour=(\d+)/.exec(location.search);if(q)h=+q[1];return H.open>H.close?(h>=H.close&&h<H.open):(h>=H.close&&h<H.open);}
@@ -260,11 +260,11 @@ window.SB_OM=(function(){
       var ph=normPhone($('f-phone').value),ph2=normPhone($('f-phone2').value);
       if(!phoneOk(ph)||(ph2&&!phoneOk(ph2))){busy=false;validate();return;}
       $('f-phone').value=ph;if(ph2)$('f-phone2').value=ph2;
-      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
-      .then(function(t){lines=[];busy=false;disc=null;discFor=-1;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(t);})
+      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,loc:(window.SB_LOC&&SB_LOC.get())||null,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
+      .then(function(t){try{window.SB_LOC&&SB_LOC.clear();}catch(x){}lines=[];busy=false;disc=null;discFor=-1;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(t);})
       .catch(function(e){err.textContent=/closed/.test(String((e&&e.message)||e))?window.SB_HOURS.msg:/unknown item/.test(String((e&&e.message)||e))?'فيه صنف في طلبك مش متاح دلوقتي. حدّث الصفحة وجرّب تاني.':errText(e);err.style.display='';busy=false;validate();});
     });
-    tryRestore();loadForm();showClosed();renderAll();
+    tryRestore();loadForm();try{window.SB_LOC&&SB_LOC.mount($('f-loc'));}catch(x){}showClosed();renderAll();
     if(lines.length)toast('رجّعنا طلبك اللي كنت بتعمله');
     ['f-name','f-phone','f-phone2','f-addr','f-note'].forEach(function(i){var e=$(i);if(e)e.addEventListener('input',saveForm);});
     window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(function(ch){if(!ch)return;rebuild();tryRestore();var n0=lines.length;lines=lines.filter(function(l){return byId[l.id]&&byId[l.id].active!==false;}).map(function(l){l.extras=(l.extras||[]).filter(function(x){return byId[x]&&byId[x].active!==false;});return l;});if(lines.length<n0)toast('اتشال من طلبك صنف مش متاح دلوقتي');renderAll();});
