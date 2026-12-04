@@ -55,7 +55,7 @@ window.SB_MENU = [
   {id:'sd02',kind:'side',num:'02',name:'ناجتس فراخ (8 قطع)',price:55,detail:'تمن قطع ناجتس فراخ دهبي ومقرمش',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-chicken-nuggets.jpg'},
   {id:'sd04',kind:'side',num:'04',name:'وينجز فراخ (6 قطع)',price:55,detail:'٦ قطع وينجز مقرمشة — اختار الصوص: رانش، بافلو، أو باربكيو.',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/1-n-chicken-wings.jpg'},
   {id:'sd03',kind:'side',num:'03',name:'خبز التوم والجبنة المحمص',price:40,detail:'خبز محمص بالتوم والجبنة الدايبة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-garlic-cheese-bread.jpg'},
-  {id:'sd05',kind:'side',num:'05',name:'سلطة كولسلو',price:35,detail:'كرنب أبيض وأحمر، جزر، مايونيز وصوص كولسلو',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/4-n-side-coleslaw.jpg'},
+  {id:'sd05',kind:'side',num:'05',name:'سلطة كولسلو',price:35,detail:'كرنب أبيض، جزر، مايونيز وصوص كولسلو',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/1-n-side-coleslaw-white.jpg'},
   {id:'d01',kind:'drink',num:'01',name:'حاجة ساقعة',price:25,detail:'حاجة ساقعة',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-pepsi.jpg'},
   {id:'d03',kind:'drink',num:'03',name:'عصير',price:25,detail:'كوباية عصير',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-juice.jpg'},
   {id:'d04',kind:'drink',num:'04',name:'مياه',price:15,detail:'زجاجة مياه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-drink-water.jpg'},
