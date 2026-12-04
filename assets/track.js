@@ -79,6 +79,7 @@ window.SB_TRACK = (() => {
           : `<p class="trk-total"><span>إجمالي الأصناف</span><b>${money(o.total_egp)}</b></p>`}
         <p class="muted">بدون رسوم التوصيل. الإجمالي النهائي بيتأكد معاك على واتساب.</p>
         ${o.address ? `<p class="muted">العنوان: ${esc(o.address)}</p>` : ''}
+        ${o.lat != null && o.lng != null && isFinite(o.lat) && isFinite(o.lng) ? `<p class="muted">موقعك على الخريطة: <a href="https://www.google.com/maps/search/?api=1&query=${Number(o.lat)},${Number(o.lng)}" target="_blank" rel="noopener noreferrer">افتح الموقع</a> <small dir="ltr">${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}</small></p>` : ''}
       </div>` : '<p class="muted">لعرض تفاصيل الطلب افتح لينك التتبع، أو اكتب كود الطلب مع رقم التليفون.</p>'}
       ${!done && !cancelled && opts.share && 'Notification' in window && Notification.permission === 'default' ? '<button type="button" class="btn ghost sm" data-trk-notify>🔔 نبّهني لما الطلب يوصل</button><p class="muted">هنبعتلك تنبيه حتى لو الموبايل مقفول.</p>' : (!done && !cancelled && opts.share && isIos && !isStandalone ? '<p class="muted">على الآيفون: ضيف التطبيق للشاشة الرئيسية الأول عشان توصلك التنبيهات.</p>' : '')}
       ${done ? '<div class="rv-box" data-review></div>' : ''}
