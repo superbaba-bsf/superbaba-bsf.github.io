@@ -28,6 +28,8 @@ window.SB_LOC = (() => {
       '.sbl-ok{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#e8f4ee;border:1px solid #bfe0cf;border-radius:12px;padding:8px 12px;font-weight:700;color:#14573a}',
       '.sbl-ok small{font-weight:400;color:#3b6b55;direction:ltr;unicode-bidi:embed}',
       '.sbl-ok .sbl-a{font:inherit;font-size:13px;background:none;border:0;color:var(--green,#103d3b);text-decoration:underline;cursor:pointer;padding:2px 4px}',
+      '.sbl-load{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--hair,#e3dccd);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--green,#103d3b)}',
+      '.sbl-spin{width:18px;height:18px;border:3px solid #cfd8d6;border-top-color:var(--orange,#df642c);border-radius:50%;animation:sblspin .8s linear infinite;flex:none}@keyframes sblspin{to{transform:rotate(360deg)}}',
       '.sbl-err{font-size:13px;color:var(--red,#b3402a);margin:0}',
       '.sbl-ov{position:fixed;inset:0;z-index:100000;background:var(--sand,#f6f1e7);display:flex;flex-direction:column;font-family:inherit;direction:rtl}',
       '.sbl-top{background:var(--green,#103d3b);color:#fff;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}',
@@ -63,13 +65,33 @@ window.SB_LOC = (() => {
       box.innerHTML = '<div class="sbl-ok"><span>✓ تم تحديد موقعك على الخريطة</span><small>' + fmt(pos) + '</small>' +
         '<span><button type="button" class="sbl-a" data-sbl="open">تغيير</button><button type="button" class="sbl-a" data-sbl="clear">مسح</button></span></div>';
     } else {
-      box.innerHTML = '<button type="button" class="sbl-btn" data-sbl="open">حدد موقعك على الخريطة</button>' +
+      box.innerHTML = '<button type="button" class="sbl-btn" data-sbl="quick">حدد موقعك على الخريطة</button>' +
         '<p class="sbl-hint">اختياري. بيوصّل المندوب لباب بيتك أسرع. اكتب العنوان بالتفصيل برضه.</p><p class="sbl-err" data-sbl-err style="display:none"></p>';
     }
   }
+  // One tap: ask the device for its location and save it. Any failure falls back to the map so he can place the pin.
+  let quickTok = 0;
+  function quick() {
+    if (!navigator.geolocation) { openMap({ note: 'جهازك مش بيدّي الموقع. اضغط على الخريطة مكان بيتك أو اسحب الدبوس، أو اكتب العنوان بس.' }); return; }
+    const tok = ++quickTok;
+    box.innerHTML = '<div class="sbl-load"><span class="sbl-spin"></span><span>بنحدد موقعك... اسمح للموقع لو المتصفح سأل.</span></div>';
+    let done = false;
+    const fail = (note) => { if (done || tok !== quickTok) return; done = true; clearTimeout(timer); renderBox(); openMap({ note }); };
+    const timer = setTimeout(() => fail('الموقع اتأخر. اضغط على الخريطة مكان بيتك أو اسحب الدبوس، أو اكتب العنوان بس.'), 15000);
+    navigator.geolocation.getCurrentPosition(p => {
+      if (done || tok !== quickTok) return; done = true; clearTimeout(timer);
+      pos = { lat: Math.round(p.coords.latitude * 1e6) / 1e6, lng: Math.round(p.coords.longitude * 1e6) / 1e6 };
+      persist(); renderBox();
+    }, err => {
+      fail((err && err.code === 1)
+        ? 'الموقع مش مسموح. عادي: اضغط على الخريطة مكان بيتك أو اسحب الدبوس. أو اكتب العنوان بس وكمّل الطلب.'
+        : 'مقدرناش نحدد موقعك. اضغط على الخريطة مكان بيتك أو اسحب الدبوس، أو اكتب العنوان بس.');
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
   function showErr(msg) { const e = box && box.querySelector('[data-sbl-err]'); if (e) { e.textContent = msg; e.style.display = msg ? '' : 'none'; } }
 
-  function openMap() {
+  function openMap(opts) {
+    opts = opts || {};
     css();
     const ov = document.createElement('div'); ov.className = 'sbl-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'حدد موقعك');
     ov.innerHTML = '<div class="sbl-top"><span>حدد موقعك</span><button type="button" data-x aria-label="إغلاق">✕</button></div>' +
@@ -117,6 +139,7 @@ window.SB_LOC = (() => {
       map.on('click', e => { setPin(e.latlng, false); st.textContent = 'تمام. لو الدبوس مكانه صح اضغط تأكيد.'; });
       setTimeout(() => map && map.invalidateSize(), 150);
       if (pos) { cur = { lat: pos.lat, lng: pos.lng }; placed = true; $('[data-ok]').disabled = false; st.textContent = 'ده موقعك اللي اخترته. اسحب الدبوس لو عايز تغيّره.'; }
+      else if (opts.note) st.textContent = opts.note;
       else locate(true);
     }).catch(() => {
       close();
@@ -136,7 +159,8 @@ window.SB_LOC = (() => {
     css(); box = el; renderBox();
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-sbl]'); if (!b) return;
-      if (b.dataset.sbl === 'open') openMap();
+      if (b.dataset.sbl === 'quick') quick();
+      else if (b.dataset.sbl === 'open') openMap();
       else if (b.dataset.sbl === 'clear') { pos = null; persist(); renderBox(); }
     });
   }
