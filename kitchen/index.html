@@ -116,6 +116,7 @@ function orderCard(o,couriers){
   return `<div class="sbo-line"><div class="sbo-line-h"><b>${o.customer_name} <bdi dir="ltr" class="muted" style="unicode-bidi:isolate;font-size:.8em">${o.order_code||""}</bdi></b><span class="sbo-pill s-${o.status}">${STATUS_AR[o.status]||o.status}</span></div>
     <p>${o.address}</p>
     <p class="sbo-links"><a href="tel:${o.phone}" dir="ltr">${o.phone}</a>${o.phone2?`<span class="muted">رقم تاني:</span><a href="tel:${o.phone2}" dir="ltr">${o.phone2}</a>`:''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}" target="_blank" rel="noreferrer">الخريطة</a></p>
+    ${o.lat!=null&&o.lng!=null&&isFinite(o.lat)&&isFinite(o.lng)?`<p class="sbo-links"><a href="https://www.google.com/maps/search/?api=1&query=${Number(o.lat)},${Number(o.lng)}" target="_blank" rel="noreferrer">موقع العميل على الخريطة</a><small class="muted" dir="ltr">${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}</small></p>`:''}
     <p class="sbo-links"><a href="${waTrack(o)}" target="_blank" rel="noreferrer">ابعت لينك التتبع واتساب</a><button type="button" class="btn ghost sm" onclick="copyTrack(this)" data-link="${trackLink(o)}">انسخ لينك التتبع</button></p>
     ${o.note?`<p class="muted">ملاحظات: ${o.note}</p>`:''}
     <ul>${o.items.map(i=>`<li>${i.qty} × ${i.name}${i.extras.length?' + '+i.extras.join(' + '):''}</li>`).join('')}</ul>
