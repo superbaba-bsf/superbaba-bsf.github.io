@@ -19,11 +19,14 @@ window.SB_API = (() => {
   }
   return {
     placeOrder(o) {
-      return call('/rest/v1/rpc/create_order', 'POST', {
+      const body = {
         p_name: o.name.trim(), p_phone: o.phone.replace(/\s+/g, ''),
         p_phone2: (o.phone2 || '').trim() || null,
         p_address: o.address.trim(), p_note: o.note.trim() || null, p_items: o.items,
-      });
+      };
+      // Optional map pin. Only sent when the customer set one, so the request is unchanged otherwise.
+      if (o.loc && isFinite(o.loc.lat) && isFinite(o.loc.lng)) { body.p_lat = +o.loc.lat; body.p_lng = +o.loc.lng; }
+      return call('/rest/v1/rpc/create_order', 'POST', body);
     },
     // First-order-of-the-day discount preview. The server decides the real discount at order time; this is display only.
     discount(subtotal) {
