@@ -119,7 +119,9 @@ function orderCard(o,couriers){
     <p class="sbo-links"><a href="${waTrack(o)}" target="_blank" rel="noreferrer">ابعت لينك التتبع واتساب</a><button type="button" class="btn ghost sm" onclick="copyTrack(this)" data-link="${trackLink(o)}">انسخ لينك التتبع</button></p>
     ${o.note?`<p class="muted">ملاحظات: ${o.note}</p>`:''}
     <ul>${o.items.map(i=>`<li>${i.qty} × ${i.name}${i.extras.length?' + '+i.extras.join(' + '):''}</li>`).join('')}</ul>
-    <p><b>${money(o.total_egp)}</b> بدون التوصيل</p>
+    ${(+(o.discount_egp||0))>0
+      ? `<p><b>${money(o.total_egp)}</b> بدون التوصيل</p><p><span class="sbo-pill" style="background:#fff3c4;color:#8a5a00">خصم أول طلب ${o.discount_pct||25}% −${money(o.discount_egp)}</span> <span class="muted">قبل الخصم ${money(o.subtotal_egp||o.total_egp)}</span></p>`
+      : `<p><b>${money(o.total_egp)}</b> بدون التوصيل</p>`}
     <div class="sbo-actions">${actions.join('')}</div></div>`;
 }
 
