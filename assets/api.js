@@ -25,6 +25,10 @@ window.SB_API = (() => {
         p_address: o.address.trim(), p_note: o.note.trim() || null, p_items: o.items,
       });
     },
+    // First-order-of-the-day discount preview. The server decides the real discount at order time; this is display only.
+    discount(subtotal) {
+      return call('/rest/v1/rpc/order_discount', 'POST', { p_subtotal: subtotal });
+    },
     // Full customer-facing tracking payload: status, steps timeline, items, courier.
     track(token) {
       return call('/rest/v1/rpc/order_track', 'POST', { p_token: token });
