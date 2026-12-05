@@ -2,7 +2,7 @@
 window.SB_MENU = [
   {id:'p01',kind:'pizza',num:'01',name:'مارجريتا',price:125,detail:'صوص البيتزا الإيطالي - موتزاريلا - فلفل - زيتون - زعتر',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-margherita.jpg'},
   {id:'p02',kind:'pizza',num:'02',name:'بيتزا تشيز لافرز',price:155,detail:'صوص بيتزا إيطالي، موتزاريلا، رومي، جودة، بلو تشيز، صوص شيدر',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/7-n-pizza-cheese-lovers.jpg'},
-  {id:'p03',kind:'pizza',num:'03',name:'تشيكن رانش',price:150,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-ranch.jpg'},
+  {id:'p03',kind:'pizza',num:'03',name:'تشيكن رانش',price:150,detail:'فراخ جريل ومشروم فريش وصوص الرانش',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-ranch.jpg'},
   {id:'p04',kind:'pizza',num:'04',name:'تشيكن باربيكيو',price:145,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-bbq.jpg'},
   {id:'p05',kind:'pizza',num:'05',name:'شاورما فراخ',price:150,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-shawarma.jpg'},
   {id:'p06',kind:'pizza',num:'06',name:'تشيكن كريسبي',price:150,detail:'',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-pizza-chicken-crispy.jpg'},
@@ -21,7 +21,7 @@ window.SB_MENU = [
   {id:'s03',kind:'sandwich',num:'03',name:'سندوتش كريسبي تشيكن',price:65,detail:'فراخ كريسبي دهبي ومقرمشة في عيش طري',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-crispy-chicken.jpg'},
   {id:'s04',kind:'sandwich',num:'04',name:'دبل كريسبي تشيكن',price:90,detail:'قطعتين فراخ كريسبي، مقرمشين من برا وعصاريين من جوه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-sandwich-double-crispy-chicken.jpg'},
   {id:'p11',kind:'pizza',num:'11',name:'بيتزا بيبروني',price:145,detail:'صوص البيتزا الإيطالي - موتزاريلا - شرائح بيبروني - زعتر',photo:'assets/n-pizza-pepperoni.jpg'},
-  {id:'p12',kind:'pizza',num:'12',name:'بيتزا الفراخ الحارة بالرانش',price:150,detail:'صوص البيتزا الإيطالي - موتزاريلا - فراخ متبلة حارة - ذرة - صوص رانش',photo:'assets/n-pizza-spicy-chicken-ranch.jpg'},
+  {id:'p12',kind:'pizza',num:'12',name:'بيتزا الفراخ الحارة بالرانش',price:150,detail:'صوص البيتزا الإيطالي - موتزاريلا - فراخ جريل - مشروم فريش - ذرة - صوص رانش - هالبينو',photo:'assets/n-pizza-spicy-chicken-ranch.jpg'},
   {id:'p13',kind:'pizza',num:'13',name:'بيتزا برجر',price:160,detail:'صوص طماطم خفيف - لحمة مفرومة متبلة - بصل - شيدر - موتزاريلا - مخلل - صوص برجر',photo:'assets/n-pizza-burger.jpg'},
   {id:'p14',kind:'pizza',num:'14',name:'بيتزا باربكيو رانش بالبصل المقرمش',price:155,detail:'صوص باربكيو - فراخ - بصل أحمر - موتزاريلا - بصل مقرمش - صوص رانش',photo:'assets/n-pizza-bbq-ranch-crispy-onion.jpg'},
   {id:'p15',kind:'pizza',num:'15',name:'كالزوني فراخ',price:85,detail:'عجينة مقفولة مخبوزة - موتزاريلا - فراخ - صوص طماطم للغمس',photo:'assets/n-calzone-chicken.jpg'},
