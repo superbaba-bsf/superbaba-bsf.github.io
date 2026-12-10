@@ -24,6 +24,24 @@
 <link rel="apple-touch-icon" href="assets/hero.png">
 <link rel="icon" href="assets/hero.png" type="image/png">
 <link rel="stylesheet" href="assets/shared.css">
+<style>
+.sb-profile{text-align:center}
+.sb-rate{font-size:16px;margin:0 0 10px;color:var(--ink)}
+.sb-line{margin:6px 0;font-size:15px;line-height:1.7}
+.sb-badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;vertical-align:middle}
+.sb-badge.on{background:#e6f6ee;color:#0f7f4f}
+.sb-badge.off{background:#fdecec;color:#b3402a}
+.sb-cta{display:grid;gap:8px;margin:12px 0 6px}
+.sb-cta .btn{width:100%;text-align:center}
+.sb-note{font-size:13px;margin:6px 0 0}
+.rv-top{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 12px}
+.rv-big{font-size:40px;font-weight:800;line-height:1;color:var(--green)}
+.rv-bars{margin:0 0 10px}
+.rv-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;color:var(--muted)}
+.rv-bar .rv-n{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.rv-bar .track{flex:1;height:8px;border-radius:4px;background:var(--sand);overflow:hidden}
+.rv-bar .fill{display:block;height:100%;background:#f5a623}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -42,6 +60,17 @@
     </div>
     <div class="sb-fig"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="640" height="640" alt="شخصية سوبر بابا الكرتونية تحمل أكلة من المنيو"><img class="sb-cape" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="640" height="640" alt="" aria-hidden="true"></div>
   </div>
+
+  <section class="card sb-profile">
+    <div class="sb-rate" id="sb-rate"></div>
+    <p class="sb-line"><b>المكان:</b> بني سويف · بنوصل لكل بني سويف شرق وغرب</p>
+    <p class="sb-line"><b>مواعيد العمل:</b> يوميًا من 2 الظهر لـ 2 الفجر <span class="sb-badge" id="sb-open" hidden></span></p>
+    <div class="sb-cta">
+      <a class="btn" href="tel:+201102707994">اتصل الآن · 01102707994</a>
+      <a class="btn sec" href="https://wa.me/201102707994" target="_blank" rel="noopener">واتساب</a>
+    </div>
+    <p class="muted sb-note">توصيل بس، مفيش استلام في المطعم. الدفع كاش للمندوب، ورسوم التوصيل بنأكدها معاك قبل التنفيذ.</p>
+  </section>
 
   <div class="callout"><b>إزاي تطلب</b>اضغط + جنب أي صنف في المنيو، وبعدين «عرض الطلب» تحت، اكتب اسمك وتليفونك وعنوانك وابعت الطلب وتابعه لحد باب البيت. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ. مفيش دفع أونلاين من الصفحة.</div>
 
@@ -64,7 +93,10 @@
 
   <section class="card" id="menu"><h3 style="margin-top:0">المنيو واطلب</h3><p class="muted" style="margin:0 0 6px">اضغط + جنب أي صنف، وبعدين «عرض الطلب» تحت.</p><p class="sbm-photonote">الصور توضيحية</p><div id="om-root"></div></section>
 
-  <section class="card" id="reviews" style="display:none"></section>
+  <section class="card" id="reviews">
+    <h2 style="margin-top:0">آراء عملائنا</h2>
+    <div id="rv-body"><p class="muted" style="margin:0">بنحمّل التقييمات…</p></div>
+  </section>
 
   <section class="card" id="faq">
     <h2 style="margin-top:0">أسئلة متكررة</h2>
@@ -120,7 +152,26 @@ window.SB_TRACK.lookup(document.getElementById("live-lookup"),document.getElemen
 <script>
 window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){try{localStorage.setItem('sb-order-token.v1',t);}catch(e){}location.href='track/#'+t;}});
 </script>
-<script src="assets/reviews.js" defer></script>
+<script src="assets/reviews.js?v=2" defer></script>
+<script>
+(function(){
+  var el=document.getElementById('sb-open'), H=window.SB_HOURS;
+  if(!el||!H) return;
+  function hourNow(){
+    try{ var n=Number(new Intl.DateTimeFormat('en-GB',{timeZone:H.tz||'Africa/Cairo',hour:'numeric',hourCycle:'h23'}).format(new Date())); return isNaN(n)?null:n%24; }
+    catch(e){ return null; }
+  }
+  function draw(){
+    var n=hourNow();
+    if(n===null){ el.hidden=true; return; }
+    var open = H.open>H.close ? (n>=H.open||n<H.close) : (n>=H.open&&n<H.close);
+    el.hidden=false;
+    el.className='sb-badge '+(open?'on':'off');
+    el.textContent = open ? 'مفتوح الآن' : 'مقفول دلوقتي · بيفتح 2 الظهر';
+  }
+  draw(); setInterval(draw,60000);
+})();
+</script>
 <script src="assets/pwa.js?v=4"></script>
 <script src="assets/assets/fig.js?v=2" defer></script>
 </body>
