@@ -82,6 +82,16 @@
     <a class="btn" href="order/">اطلب أونلاين</a> <a class="btn sec" href="menu/">📋 المنيو بالأسعار</a> <a class="btn sec" href="track/">🔎 تتبّع طلبك</a>
   </section>
 
+  <div class="card" id="sb-appcard" style="display:none;padding:14px">
+    <div style="display:flex;align-items:center;gap:10px;margin:0 0 10px">
+      <img src="assets/hero.png" alt="" width="40" height="40" style="border-radius:10px;flex:0 0 auto;display:block">
+      <div style="flex:1;min-width:0">
+        <b style="font-size:15px;display:block">تطبيق سوبر بابا</b>
+        <span class="muted" style="font-size:13px">اطلب وتابع طلبك من موبايلك.</span>
+      </div>
+    </div>
+    <a class="btn" href="apk/super-baba.apk" download="super-baba.apk" style="display:block;width:100%;text-align:center">حمّل التطبيق</a>
+  </div>
   <section class="card" id="live-lookup"></section>
   <div id="live-out"></div>
 
@@ -172,7 +182,17 @@ window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){try{
   draw(); setInterval(draw,60000);
 })();
 </script>
-<script src="assets/pwa.js?v=4"></script>
+<script>
+(function(){
+  var c=document.getElementById('sb-appcard'); if(!c) return;
+  var ua=navigator.userAgent||'';
+  var st=false; try{ st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){}
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var wv=/\bwv\b/.test(ua), q=/[?&]source=app/.test(location.search||'');
+  if(!st&&!wv&&!q&&!ios) c.style.display='block';
+})();
+</script>
+<script src="assets/pwa.js?v=5"></script>
 <script src="assets/assets/fig.js?v=2" defer></script>
 </body>
 </html>
