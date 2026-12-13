@@ -27,6 +27,16 @@
     <a href="../courier/">المندوب</a>
   </nav>
 
+  <div class="card" id="sb-appcard" style="display:none;padding:14px">
+    <div style="display:flex;align-items:center;gap:10px;margin:0 0 10px">
+      <img src="../assets/hero.png" alt="" width="40" height="40" style="border-radius:10px;flex:0 0 auto;display:block">
+      <div style="flex:1;min-width:0">
+        <b style="font-size:15px;display:block">تطبيق سوبر بابا</b>
+        <span class="muted" style="font-size:13px">اطلب وتابع طلبك من موبايلك.</span>
+      </div>
+    </div>
+    <a class="btn" href="../apk/super-baba.apk" download="super-baba.apk" style="display:block;width:100%;text-align:center">حمّل التطبيق</a>
+  </div>
   <p class="muted">الصور توضيحية</p>
   <div id="track"></div>
   <p class="muted" id="track-hint" style="display:none">احفظ لينك التتبع ده، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.</p>
@@ -65,6 +75,17 @@ if(token)startTrack();
 window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem(KEY,t);mountTrack();if(window.SB_FEEDBACK)SB_FEEDBACK.refresh();window.scrollTo({top:0,behavior:'smooth'});}});
 </script>
 <script src="../assets/feedback.js?v=2"></script>
-<script src="../assets/pwa.js?v=4"></script>
+<script src="../assets/pwa.js?v=5"></script>
+<script>
+(function(){
+  var c=document.getElementById('sb-appcard'); if(!c) return;
+  var ua=navigator.userAgent||'';
+  var st=false; try{ st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){}
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var wv=/\bwv\b/.test(ua), q=/[?&]source=app/.test(location.search||'');
+  if(!st&&!wv&&!q&&!ios) c.style.display='block';
+})();
+</script>
+
 </body>
 </html>
