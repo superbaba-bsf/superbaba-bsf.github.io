@@ -12,8 +12,7 @@
   <div class="sbo-hero"><img src="../assets/hero.png" alt=""><div><h1>سوبر بابا</h1><p>بيتزا وسندوتشات</p></div></div>
   <nav class="nav" aria-label="الصفحات">
     <a href="../order/">العميل</a>
-    <a href="../kitchen/">المطبخ</a>
-    <a href="../courier/" class="on" aria-current="page">المندوب</a>
+    <a href="../courier/" id="nav-courier" class="on" aria-current="page" hidden>المندوب</a>
   </nav>
 
   <section class="card" id="login-card">
@@ -111,6 +110,7 @@ async function reload(){
   }catch(e){err.textContent=errText(e);err.style.display='';}
 }
 function showBoard(){
+  var nc=document.getElementById('nav-courier'); if(nc) nc.hidden=false;
   document.getElementById('login-card').style.display='none';
   document.getElementById('board').style.display='';
   reload();if(timer)clearInterval(timer);timer=setInterval(reload,20000);
