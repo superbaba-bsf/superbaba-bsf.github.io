@@ -15,6 +15,7 @@
     <a href="../order/">العميل</a>
     <a href="../track/">تتبّع الطلب</a>
     <a href="../kitchen/" id="nav-kitchen" class="on" aria-current="page" hidden>المطبخ</a>
+    <a href="../courier/" id="nav-courier" hidden>المندوب</a>
     <a href="https://dafter-super-baba.mmmsssrrrhhhsssaaa95.workers.dev/" id="nav-dafter" hidden>الدفتر</a>
   </nav>
 
@@ -82,7 +83,7 @@ const OWNER_UID = 'bf907c40-03c5-4cc2-959a-9e458b1ad5a1';
 function navSub(t){try{var b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b)))).sub||''}catch(e){return ''}}
 function navUnlock(t){
   var k=document.getElementById('nav-kitchen'), d=document.getElementById('nav-dafter');
-  if(navSub(t)===OWNER_UID){ if(k)k.hidden=false; if(d)d.hidden=false; }
+  if(navSub(t)===OWNER_UID){ if(k)k.hidden=false; var c2=document.getElementById('nav-courier'); if(c2)c2.hidden=false; if(d)d.hidden=false; }
 }
 function navStaff(){ var k=document.getElementById('nav-kitchen'); if(k)k.hidden=false; }
 
