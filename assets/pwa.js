@@ -5,6 +5,8 @@
   if (standalone) return;
   const ua = navigator.userAgent || '';
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // Pages that show their own app download card keep a single prompt.
+  if (document.getElementById('sb-appcard') && !ios) return;
   let deferred = null;
 
   const bar = document.createElement('div');
