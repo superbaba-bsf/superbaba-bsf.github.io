@@ -40,7 +40,7 @@
       + '<div class="sbo-form" id="fb-form"><div class="sbo-actions" style="gap:8px"><label class="sbo-chip on" id="fb-l1"><input type="radio" name="fbk" value="complaint" checked> شكوى</label><label class="sbo-chip" id="fb-l2"><input type="radio" name="fbk" value="suggestion"> اقتراح</label></div>'
       + '<label>رسالتك<textarea id="fb-msg" rows="5" maxlength="600" placeholder="اكتب هنا"></textarea></label>'
       + '<p class="muted" id="fb-cnt" style="margin:0">0 / 600</p>'
-      + '<p class="muted" style="margin:0">اسمك ورقمك ورقم طلبك بيوصلوا للمطبخ تلقائي. محدش غير المطبخ بيشوف رسالتك.</p>'
+      + '<p class="muted" style="margin:0">اسمك ورقمك ورقم طلبك بيوصلوا للمطبخ والإدارة تلقائي. محدش غيرهم بيشوف رسالتك.</p>'
       + '<div class="sbo-actions"><button type="button" class="btn" id="fb-send" disabled>إرسال</button><button type="button" class="btn ghost" id="fb-x">إلغاء</button></div>'
       + '<p class="err" id="fb-err" role="alert" style="display:none"></p></div>'
       + '<div id="fb-done" style="display:none"><div class="callout"><b>وصلتنا رسالتك</b>شكرًا ليك. المطبخ هيشوفها.</div><div class="sbo-actions"><button type="button" class="btn" id="fb-ok">تمام</button></div></div></div>';
