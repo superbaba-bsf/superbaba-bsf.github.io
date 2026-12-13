@@ -41,6 +41,13 @@
     <a href="./" class="on" aria-current="page">المنيو</a>
   </nav>
 
+  <div id="mn-offline" style="display:none;background:#fff3c4;color:#6b4e00;border:1px solid #e0c9a0;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.7">
+    <b>انت أوفلاين.</b> اللي بتشوفه ده آخر منيو محفوظ على جهازك. الأسعار والتوفر بيتأكدوا لما النت يرجع. <a href="../offline/" style="color:#6b4e00;font-weight:700">العب لحد ما النت يرجع</a>
+  </div>
+  <div id="mn-neednet" style="display:none;background:#fdecec;color:#b3402a;border:1px solid #f0c9c9;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.7">
+    <b>محتاج نت عشان تبعت الطلب.</b> المنيو شغال عادي، بس إرسال الطلب محتاج اتصال. جرّب تاني أول ما النت يرجع.
+  </div>
+
   <section class="card">
     <h2 style="margin:0 0 6px">المنيو بالأسعار</h2>
     <p class="muted" style="margin:0 0 10px">كل الأسعار بالجنيه المصري. 70 صنف: بيتزا، سندوتشات، بطاطس، حاجات بتكمل بيها، مشروبات وركن الكيدز.</p>
@@ -202,5 +209,17 @@
   <div class="sb-credit" style="text-align:center;font-size:10px;opacity:.4;line-height:1.5;margin:4px 0 8px;pointer-events:none">محمد شعبان<br>آية مغاوري</div>
 </div>
 <script>(function(){var B='https://oyrebngeqxfkiczsltru.supabase.co',K='sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';fetch(B+'/rest/v1/menu_items?select=name,price_egp&hot=eq.true&active=eq.true',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[];}).then(function(rows){var s={};rows.forEach(function(r){s[r.name+'|'+r.price_egp]=1;});document.querySelectorAll('.mn-list li').forEach(function(li){var n=li.querySelector('.mn-n'),p=li.querySelector('.mn-p');if(!n||!p||n.querySelector('.mn-hot'))return;if(s[n.textContent.trim()+'|'+parseInt(p.textContent,10)]){var b=document.createElement('span');b.className='mn-hot';b.textContent='( بيتطلب كتير🔥)';n.appendChild(document.createTextNode(' '));n.appendChild(b);}});}).catch(function(){});})();</script>
+<script>
+(function(){
+  var bar=document.getElementById('mn-offline'), need=document.getElementById('mn-neednet');
+  function upd(){ if(bar) bar.style.display = navigator.onLine ? 'none' : ''; if(navigator.onLine && need) need.style.display='none'; }
+  window.addEventListener('online',upd); window.addEventListener('offline',upd); upd();
+  var btn=document.querySelector('a.btn[href="../order/"]');
+  if(btn) btn.addEventListener('click',function(e){
+    if(navigator.onLine) return;
+    e.preventDefault(); if(need){ need.style.display=''; need.scrollIntoView({block:'center'}); }
+  });
+})();
+</script>
 </body>
 </html>
