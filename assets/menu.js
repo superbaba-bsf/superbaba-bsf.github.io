@@ -286,6 +286,7 @@ window.SB_OM=(function(){
     ['f-name','f-phone','f-phone2','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
     $('om-sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
     $('send').addEventListener('click',function(){
+      if(!navigator.onLine){busy=false;var en=$('err');if(en){en.textContent='محتاج نت عشان تبعت الطلب. جرّب تاني أول ما النت يرجع.';en.style.display='';}validate();return;}
       if(showClosed()){var cn=$('om-closed');if(cn&&cn.scrollIntoView)cn.scrollIntoView({block:'center'});}
       busy=true;validate();var err=$('err');err.style.display='none';
       var ph=normPhone($('f-phone').value),ph2=normPhone($('f-phone2').value);
