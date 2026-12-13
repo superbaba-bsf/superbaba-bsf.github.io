@@ -14,9 +14,8 @@
   <nav class="nav" aria-label="الصفحات">
     <a href="../order/">العميل</a>
     <a href="../track/">تتبّع الطلب</a>
-    <a href="../kitchen/" class="on" aria-current="page">المطبخ</a>
-    <a href="../courier/">المندوب</a>
-    <a href="https://dafter-super-baba.mmmsssrrrhhhsssaaa95.workers.dev/">الدفتر</a>
+    <a href="../kitchen/" id="nav-kitchen" class="on" aria-current="page" hidden>المطبخ</a>
+    <a href="https://dafter-super-baba.mmmsssrrrhhhsssaaa95.workers.dev/" id="nav-dafter" hidden>الدفتر</a>
   </nav>
 
   <section class="card" id="login-card">
@@ -77,6 +76,16 @@
 const api=window.SB_API, money=window.SB_MONEY, errText=window.SB_ERR, STATUS_AR=window.SB_STATUS_AR;
 let jwt='', timer=null;
 
+// Nav tabs: the kitchen tab appears only after a real staff sign-in (the orders call only
+// succeeds for staff), and the book tab only for the owner's own account.
+const OWNER_UID = 'bf907c40-03c5-4cc2-959a-9e458b1ad5a1';
+function navSub(t){try{var b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b)))).sub||''}catch(e){return ''}}
+function navUnlock(t){
+  var k=document.getElementById('nav-kitchen'), d=document.getElementById('nav-dafter');
+  if(navSub(t)===OWNER_UID){ if(k)k.hidden=false; if(d)d.hidden=false; }
+}
+function navStaff(){ var k=document.getElementById('nav-kitchen'); if(k)k.hidden=false; }
+
 const email=document.getElementById('f-email'), pw=document.getElementById('f-pw'), loginBtn=document.getElementById('login');
 function lv(){loginBtn.disabled=!(email.value&&pw.value);}
 email.addEventListener('input',lv);pw.addEventListener('input',lv);
@@ -84,7 +93,7 @@ email.addEventListener('input',lv);pw.addEventListener('input',lv);
 loginBtn.addEventListener('click',async()=>{
   loginBtn.disabled=true;loginBtn.textContent='...';
   const err=document.getElementById('login-err');err.style.display='none';
-  try{jwt=await api.login(email.value.trim(),pw.value);pw.value='';showBoard();}
+  try{jwt=await api.login(email.value.trim(),pw.value);pw.value='';navUnlock(jwt);showBoard();}
   catch(e){err.textContent='الدخول فشل. راجع الإيميل وكلمة السر.';err.style.display='';}
   loginBtn.textContent='دخول';lv();
 });
@@ -265,6 +274,7 @@ async function reload(){
     document.getElementById('board-title').textContent=`الطلبات الحالية (${list.length})`;
     document.getElementById('orders').innerHTML=list.length?list.map(o=>orderCard(o,couriers||[])).join(''):'<p class="muted">مفيش طلبات دلوقتي.</p>';
     err.style.display='none';
+    navStaff();
     loadReviews();
   }catch(e){err.textContent=errText(e);err.style.display='';}
 }
