@@ -2,7 +2,7 @@
 // Network first for pages and files; cached copy only when offline. Never touches API calls.
 const CACHE = 'sb-shell-v5';
 // Saved up front so the menu still opens with no connection.
-const PRE = ['/menu/', '/offline/', '/assets/shared.css', '/assets/hero.png'];
+const PRE = ['/menu/', '/assets/shared.css', '/assets/hero.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(PRE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null)))).catch(() => null));
   self.skipWaiting();
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
     fetch(req, { cache: 'no-store' }).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
-    }).catch(() => caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('/offline/') : null)).then(r => r || caches.match('/')))
+    }).catch(() => caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('/menu/') : null)).then(r => r || caches.match('/')))
   );
 });
 
