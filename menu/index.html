@@ -42,12 +42,18 @@
   </nav>
 
   <div id="mn-offline" style="display:none;background:#fff3c4;color:#6b4e00;border:1px solid #e0c9a0;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.7">
-    <b>انت أوفلاين.</b> اللي بتشوفه ده آخر منيو محفوظ على جهازك. الأسعار والتوفر بيتأكدوا لما النت يرجع. <a href="../offline/" style="color:#6b4e00;font-weight:700">العب لحد ما النت يرجع</a>
+    <b>انت أوفلاين.</b> اللي بتشوفه ده آخر منيو محفوظ على جهازك. الأسعار والتوفر بيتأكدوا لما النت يرجع. <a href="#mn-game" id="mn-play" style="color:#6b4e00;font-weight:700">العب لحد ما النت يرجع</a>
   </div>
   <div id="mn-neednet" style="display:none;background:#fdecec;color:#b3402a;border:1px solid #f0c9c9;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.7">
     <b>محتاج نت عشان تبعت الطلب.</b> المنيو شغال عادي، بس إرسال الطلب محتاج اتصال. جرّب تاني أول ما النت يرجع.
   </div>
 
+  <section class="card" id="mn-game" style="display:none;padding:12px">
+    <h2 style="margin:0 0 4px;font-size:17px">سوبر بابا أوفلاين</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:13px">دوس على اللعبة أو المسافة عشان تنط. المنيو تحت زيه زي ما هو.</p>
+    <canvas id="of-stage" width="360" height="200" aria-label="لعبة سوبر بابا أوفلاين" style="display:block;width:100%;height:auto;border-radius:14px;background:#fff4dc;border:1px solid var(--hair);touch-action:manipulation"></canvas>
+    <p class="of-hint" id="of-score" style="font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0">دوس تنط</p>
+  </section>
   <section class="card">
     <h2 style="margin:0 0 6px">المنيو بالأسعار</h2>
     <p class="muted" style="margin:0 0 10px">كل الأسعار بالجنيه المصري. 70 صنف: بيتزا، سندوتشات، بطاطس، حاجات بتكمل بيها، مشروبات وركن الكيدز.</p>
@@ -219,6 +225,82 @@
     if(navigator.onLine) return;
     e.preventDefault(); if(need){ need.style.display=''; need.scrollIntoView({block:'center'}); }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var sec = document.getElementById('mn-game'), cv = document.getElementById('of-stage');
+  if (!sec || !cv) return;
+  var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, groundY = H - 34;
+  var hero = new Image(); hero.src = '../assets/hero.png';
+  var scoreEl = document.getElementById('of-score');
+  var heroX = 44, heroW = 42, heroH = 42, y = 0, vy = 0, jumping = false, G = 0.85, JUMP = -12.4;
+  var speed = 4.2, obs = [], t = 0, best = 0, dead = false, started = false, sinceLast = 0, running = false;
+  var KINDS = ['cone', 'crate', 'tuktuk'];
+  function reset(){ y=0; vy=0; jumping=false; obs=[]; t=0; sinceLast=0; speed=4.2; dead=false; }
+  function jump(){ if(dead){ reset(); started=true; return; } if(!jumping){ vy=JUMP; jumping=true; started=true; } }
+  function spawn(){
+    var kind = KINDS[Math.floor(Math.random()*KINDS.length)];
+    var w = kind==='tuktuk'?46:(kind==='crate'?30:24), h = kind==='tuktuk'?32:(kind==='crate'?28:30);
+    obs.push({x:W+10,w:w,h:h,kind:kind});
+  }
+  function draw(){
+    ctx.fillStyle='#fff4dc'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#e3dccd'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,groundY); ctx.lineTo(W,groundY); ctx.stroke();
+    ctx.fillStyle='#efe6d2';
+    for(var i=0;i<6;i++){ var dx=((t*speed*0.5)+i*70)%(W+70); ctx.fillRect(W-dx,groundY+10,26,3); }
+    for(var k=0;k<obs.length;k++){
+      var o=obs[k], oy=groundY-o.h;
+      if(o.kind==='cone'){
+        ctx.fillStyle='#e2691f'; ctx.beginPath(); ctx.moveTo(o.x+o.w/2,oy); ctx.lineTo(o.x+o.w,groundY); ctx.lineTo(o.x,groundY); ctx.closePath(); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.fillRect(o.x+4,oy+o.h*0.55,o.w-8,4);
+      } else if(o.kind==='crate'){
+        ctx.fillStyle='#b07b46'; ctx.fillRect(o.x,oy,o.w,o.h);
+        ctx.fillStyle='#f5e2c8'; ctx.fillRect(o.x+4,oy+5,o.w-8,o.h-10);
+        ctx.fillStyle='#c0392b'; ctx.beginPath(); ctx.arc(o.x+o.w/2,oy+o.h/2,5,0,6.3); ctx.fill();
+      } else {
+        ctx.fillStyle='#103d3b'; ctx.fillRect(o.x,oy+6,o.w,o.h-12);
+        ctx.fillStyle='#df642c'; ctx.fillRect(o.x+6,oy+10,o.w-16,o.h-22);
+        ctx.fillStyle='#2b2b2b'; ctx.beginPath(); ctx.arc(o.x+10,groundY-3,5,0,6.3); ctx.fill();
+        ctx.beginPath(); ctx.arc(o.x+o.w-10,groundY-3,5,0,6.3); ctx.fill();
+      }
+    }
+    var hy = groundY-heroH+y;
+    if(hero.complete&&hero.naturalWidth){ ctx.drawImage(hero,heroX,hy,heroW,heroH); }
+    else { ctx.fillStyle='#df642c'; ctx.fillRect(heroX,hy,heroW,heroH); }
+    if(dead){ ctx.fillStyle='rgba(16,61,59,.08)'; ctx.fillRect(0,0,W,H); }
+  }
+  function step(){
+    if(!running) return;
+    t++;
+    if(started&&!dead){
+      if(jumping){ vy+=G; y+=vy; if(y>=0){ y=0; vy=0; jumping=false; } }
+      sinceLast+=speed; if(sinceLast>90+Math.random()*70){ spawn(); sinceLast=0; }
+      speed=Math.min(8.2,4.2+t/900);
+      for(var i=obs.length-1;i>=0;i--){
+        var o=obs[i]; o.x-=speed;
+        var hy=groundY-heroH+y;
+        if(o.x<heroX+heroW-6 && o.x+o.w>heroX+6 && hy+heroH>groundY-o.h+4){
+          dead=true; best=Math.max(best,Math.floor(t/6));
+          scoreEl.textContent='خلاص كده! نتيجتك '+Math.floor(t/6)+' · دوس تاني تلعب من الأول';
+        }
+        if(o.x+o.w<-10) obs.splice(i,1);
+      }
+      if(!dead) scoreEl.textContent='نتيجتك '+Math.floor(t/6)+(best?' · أحسن نتيجة '+best:'')+' · دوس تنط';
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+  cv.addEventListener('pointerdown',function(e){ e.preventDefault(); jump(); });
+  document.addEventListener('keydown',function(e){ if(e.code==='Space'||e.code==='ArrowUp'){ if(sec.style.display!=='none'){ e.preventDefault(); jump(); } } });
+  function start(){ if(running) return; running=true; requestAnimationFrame(step); }
+  function sync(){
+    var off = !navigator.onLine;
+    sec.style.display = off ? '' : 'none';
+    if(off) start();
+  }
+  window.addEventListener('online', sync); window.addEventListener('offline', sync); sync();
 })();
 </script>
 </body>
