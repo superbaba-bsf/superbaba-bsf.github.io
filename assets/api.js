@@ -1,7 +1,7 @@
 // Super Baba ordering API (Supabase). Same backend as before, unchanged.
 window.SB_API = (() => {
   const BASE = 'https://oyrebngeqxfkiczsltru.supabase.co';
-  const KEY = 'sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';
+  const KEY = 'sb_publishable_v3P9xTwwPuwTeAWlkPAsAA_9q-b1mR4';
   async function call(path, method, body, token) {
     const res = await fetch(BASE + path, {
       method,
