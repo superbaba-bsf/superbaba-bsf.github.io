@@ -111,7 +111,7 @@ window.SB_MENU = [
    The list above is only the first paint / offline fallback. ---- */
 (function(){
   var ROOT=new URL('../',document.currentScript.src).href;
-  var BASE='https://oyrebngeqxfkiczsltru.supabase.co', KEY='sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';
+  var BASE='https://oyrebngeqxfkiczsltru.supabase.co', KEY='sb_publishable_v3P9xTwwPuwTeAWlkPAsAA_9q-b1mR4';
   var stat={}; window.SB_MENU.forEach(function(m){stat[m.id]=m;});
   function abs(p){return !p?'':/^https?:/.test(p)?p:new URL(p,ROOT).href;}
   window.SB_MENU.forEach(function(m){m.photo=abs(m.photo);});
