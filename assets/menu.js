@@ -102,10 +102,10 @@ window.SB_MENU = [
   {id:'cb12',kind:'combo',num:'12',name:'كومبو هوت دوج',price:95,detail:'هوت دوج + باكت بطاطس + مشروب (حاجة ساقعة أو عصير). بتوفر 15 جنيه',photo:'assets/n-hotdog.jpg'},
   {id:'cb13',kind:'combo',num:'13',name:'كومبو فاهيتا فراخ',price:115,detail:'فاهيتا فراخ + باكت بطاطس + مشروب (حاجة ساقعة أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-combo-fajita.jpg'},
   {id:'cb14',kind:'combo',num:'14',name:'كومبو ناشفيل',price:130,detail:'سندوتش ناشفيل + باكت بطاطس + مشروب (حاجة ساقعة أو عصير)',photo:''},
-  {id:'of1',kind:'combo',num:'1',name:'كومبو الفرد',price:109,detail:'ساندوتش زنجر + باكت بطاطس + مشروب ساقع (حاجة ساقعة أو عصير)',photo:'assets/n-sandwich-zinger.jpg'},
-  {id:'of2',kind:'combo',num:'2',name:'كومبو الثنائي',price:189,detail:'ساندوتش زنجر + ساندوتش كريسبي تشيكن + باكت بطاطس + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-sandwich-crispy-red-hot.jpg'},
-  {id:'of3',kind:'combo',num:'3',name:'كومبو العيلة (صوص شيدر)',price:349,detail:'بيتزا سوبر سوبريم + بيتزا تشيكن رانش + بطاطس بصوص شيدر + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-supreme.jpg'},
-  {id:'of4',kind:'combo',num:'4',name:'كومبو العيلة (صوص رانش)',price:349,detail:'بيتزا سوبر سوبريم + بيتزا تشيكن رانش + بطاطس بصوص رانش + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-supreme.jpg'},
+  {id:'of1',kind:'combo',num:'1',name:'كومبو الفرد',price:109,detail:'ساندوتش زنجر + باكت بطاطس + مشروب ساقع (حاجة ساقعة أو عصير)',photo:'assets/combo-solo.jpg'},
+  {id:'of2',kind:'combo',num:'2',name:'كومبو الثنائي',price:189,detail:'ساندوتش زنجر + ساندوتش كريسبي تشيكن + باكت بطاطس + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/combo-duo.jpg'},
+  {id:'of3',kind:'combo',num:'3',name:'كومبو العيلة (صوص شيدر)',price:349,detail:'بيتزا سوبر سوبريم + بيتزا تشيكن رانش + بطاطس بصوص شيدر + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/combo-family.jpg'},
+  {id:'of4',kind:'combo',num:'4',name:'كومبو العيلة (صوص رانش)',price:349,detail:'بيتزا سوبر سوبريم + بيتزا تشيكن رانش + بطاطس بصوص رانش + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/combo-family.jpg'},
 ];
 window.SB_OFFERS_SEED = window.SB_MENU.filter(function(m){return /^of[0-9]+$/.test(String(m.id));}).slice();
 /* ---- live menu: the database is the source of truth (staff edit it from the kitchen page).
