@@ -103,7 +103,7 @@ window.SB_MENU = [
   {id:'cb13',kind:'combo',num:'13',name:'كومبو فاهيتا فراخ',price:115,detail:'فاهيتا فراخ + باكت بطاطس + مشروب (حاجة ساقعة أو عصير). بتوفر 15 جنيه',photo:'https://oyrebngeqxfkiczsltru.supabase.co/storage/v1/object/public/menu/n-combo-fajita.jpg'},
   {id:'cb14',kind:'combo',num:'14',name:'كومبو ناشفيل',price:130,detail:'سندوتش ناشفيل + باكت بطاطس + مشروب (حاجة ساقعة أو عصير)',photo:''},
   {id:'of1',kind:'combo',num:'1',name:'كومبو الفرد',price:109,detail:'ساندوتش زنجر + باكت بطاطس + مشروب ساقع (حاجة ساقعة أو عصير)',photo:'assets/n-sandwich-zinger.jpg'},
-  {id:'of2',kind:'combo',num:'2',name:'كومبو الثنائي',price:189,detail:'ساندوتش زنجر + ساندوتش كريسبي تشيكن + باكت بطاطس + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-crispy.jpg'},
+  {id:'of2',kind:'combo',num:'2',name:'كومبو الثنائي',price:189,detail:'ساندوتش زنجر + ساندوتش كريسبي تشيكن + باكت بطاطس + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-sandwich-crispy-red-hot.jpg'},
   {id:'of3',kind:'combo',num:'3',name:'كومبو العيلة (صوص شيدر)',price:349,detail:'بيتزا سوبر سوبريم + بيتزا تشيكن رانش + بطاطس بصوص شيدر + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-supreme.jpg'},
   {id:'of4',kind:'combo',num:'4',name:'كومبو العيلة (صوص رانش)',price:349,detail:'بيتزا سوبر سوبريم + بيتزا تشيكن رانش + بطاطس بصوص رانش + 2 مشروب (حاجة ساقعة أو عصير)',photo:'assets/n-supreme.jpg'},
 ];
@@ -322,8 +322,8 @@ window.SB_OM=(function(){
     tryRestore();loadForm();addrWire();try{window.SB_LOC&&SB_LOC.mount($('f-loc'));}catch(x){}showClosed();renderAll();
     if(lines.length)toast('رجّعنا طلبك اللي كنت بتعمله');
     ['f-name','f-phone','f-phone2','f-addr','f-note'].forEach(function(i){var e=$(i);if(e)e.addEventListener('input',saveForm);});
-    window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(function(ch){if(!ch)return;rebuild();if(oBox)paintOffers(oBox);tryRestore();var n0=lines.length;lines=lines.filter(function(l){return byId[l.id]&&byId[l.id].active!==false;}).map(function(l){l.extras=(l.extras||[]).filter(function(x){return byId[x]&&byId[x].active!==false;});return l;});if(lines.length<n0)toast('اتشال من طلبك صنف مش متاح دلوقتي');renderAll();});
-    var offerSauce='of3',oBox=null;
+    window.SB_MENU_LOAD&&window.SB_MENU_LOAD().then(function(ch){if(!ch)return;rebuild();tryRestore();var n0=lines.length;lines=lines.filter(function(l){return byId[l.id]&&byId[l.id].active!==false;}).map(function(l){l.extras=(l.extras||[]).filter(function(x){return byId[x]&&byId[x].active!==false;});return l;});if(lines.length<n0)toast('اتشال من طلبك صنف مش متاح دلوقتي');renderAll();});
+    var offerSauce='of3';
     function offerBefore(id){var map={of1:['s05','f01','d01'],of2:['s05','s03','f01','d01','d01'],of3:['p08','p03','f02','d01','d01'],of4:['p08','p03','f02','d01','d01']};
       var a=map[id]||[],t=0,i;for(i=0;i<a.length;i++){var mm=byId[a[i]];if(!mm)return 0;t+=mm.price;}return t;}
     function offerTitle(m){return m.name.replace(/\s*\(صوص[^)]*\)\s*$/,'');}
@@ -354,7 +354,7 @@ window.SB_OM=(function(){
         if(pid){add(pid);}
       });
     }
-    return {lines:function(){return lines;},offers:function(el){oBox=el;paintOffers(el);wireOffers(el);}};
+    return {lines:function(){return lines;},offers:function(el){paintOffers(el);wireOffers(el);}};
   }
   var live=null;
   return {mount:function(root,opt){live=mount(root,opt);return live;},offers:function(el){if(live&&live.offers)live.offers(el);}};
