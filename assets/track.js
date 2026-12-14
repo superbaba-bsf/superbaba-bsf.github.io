@@ -309,13 +309,13 @@ window.SB_TRACK = (() => {
     if (!finished(o.status)) setTimeout(() => banner(el, trackUrl), 20000);
   }
 
-  // "تتبع طلبي" box: phone (+ optional order code). Result renders into outEl.
+  // "تتبع طلبي" box: phone + order code (both required). Result renders into outEl.
   function lookup(boxEl, outEl) {
     boxEl.innerHTML = `<h3 style="margin-top:0">تتبّع طلبي</h3>
-      <p class="muted">اكتب رقم التليفون اللي طلبت بيه، وهتشوف حالة طلبك فورًا.</p>
+      <p class="muted">اكتب رقم التليفون ورقم الطلب اللي جالك في رسالة التأكيد على واتساب، وهتشوف حالة طلبك.</p>
       <div class="sbo-form">
         <label>رقم التليفون<input id="lk-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
-        <label>رقم الطلب (اختياري، لو عاوز تفاصيل الطلب)<input id="lk-code" dir="ltr" placeholder="1012001#5"></label>
+        <label>رقم الطلب<input id="lk-code" dir="ltr" placeholder="1012001#5" autocomplete="off"></label>
       </div>
       <button type="button" class="btn" id="lk-go">اعرض طلبي</button>
       <p class="err" id="lk-err" role="alert" style="display:none"></p>`;
@@ -326,9 +326,16 @@ window.SB_TRACK = (() => {
       const phone = normPhone(boxEl.querySelector('#lk-phone').value);
       const code = boxEl.querySelector('#lk-code').value.trim();
       if (phone.length < 8) { err('اكتب رقم التليفون صح.'); return; }
+      if (!code) { err('اكتب رقم الطلب اللي جالك في رسالة التأكيد.'); return; }
       let rows;
-      try { rows = await window.SB_API.find(phone, code); } catch (e) { err('حصلت مشكلة. جرّب تاني.'); return; }
-      if (!rows || !rows.length) { outEl.innerHTML = '<div class="callout warn"><b>مفيش طلب حديث على الرقم ده</b>بندوّر في آخر 24 ساعة. لو لسه طالب، كلمنا على واتساب.</div>'; return; }
+      try { rows = await window.SB_API.find(phone, code); }
+      catch (e) {
+        const m = String((e && e.message) || e);
+        if (m.indexOf('too many attempts') >= 0) { err('حاولت كتير. استنى شوية وجرّب تاني.'); return; }
+        if (m.indexOf('code required') >= 0) { err('اكتب رقم الطلب اللي جالك في رسالة التأكيد.'); return; }
+        err('حصلت مشكلة. جرّب تاني.'); return;
+      }
+      if (!rows || !rows.length) { outEl.innerHTML = '<div class="callout warn"><b>مفيش طلب مطابق للبيانات دي</b>بندوّر في آخر 24 ساعة برقم التليفون ورقم الطلب. راجع رقم الطلب في رسالة التأكيد، أو كلمنا على واتساب.</div>'; return; }
       const o = rows[0];
       if (o.token) { localStorage.setItem(KEY, o.token); live = mount(outEl, o.token, { share: true }); return; }
       live = mount(outEl, async () => {
