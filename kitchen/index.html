@@ -87,6 +87,22 @@ function navUnlock(t){
 }
 function navStaff(){ var k=document.getElementById('nav-kitchen'); if(k)k.hidden=false; }
 
+// Stay signed in: the device keeps the session so the board opens without retyping the password.
+const SKEY='sb.kitchen.session';
+function saveSession(r){try{localStorage.setItem(SKEY,JSON.stringify({a:r.access_token,r:r.refresh_token,e:Date.now()+((r.expires_in||3600)-120)*1000}))}catch(e){}}
+function dropSession(){try{localStorage.removeItem(SKEY)}catch(e){}}
+async function resume(force){
+  var s=null; try{s=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+  if(!s||(!s.a&&!s.r))return false;
+  try{
+    if(force||!s.a||Date.now()>s.e){
+      if(!s.r)return false;
+      var r=await api.refreshSession(s.r); saveSession(r); jwt=r.access_token;
+    } else jwt=s.a;
+    return true;
+  }catch(e){ dropSession(); return false; }
+}
+
 const email=document.getElementById('f-email'), pw=document.getElementById('f-pw'), loginBtn=document.getElementById('login');
 function lv(){loginBtn.disabled=!(email.value&&pw.value);}
 email.addEventListener('input',lv);pw.addEventListener('input',lv);
@@ -94,12 +110,12 @@ email.addEventListener('input',lv);pw.addEventListener('input',lv);
 loginBtn.addEventListener('click',async()=>{
   loginBtn.disabled=true;loginBtn.textContent='...';
   const err=document.getElementById('login-err');err.style.display='none';
-  try{jwt=await api.login(email.value.trim(),pw.value);pw.value='';navUnlock(jwt);showBoard();}
+  try{const r=await api.signIn(email.value.trim(),pw.value);pw.value='';jwt=r.access_token;saveSession(r);navUnlock(jwt);showBoard();}
   catch(e){err.textContent='الدخول فشل. راجع الإيميل وكلمة السر.';err.style.display='';}
   loginBtn.textContent='دخول';lv();
 });
 document.getElementById('logout').addEventListener('click',()=>{
-  jwt='';seen=null;stopAlarm();$('menu-ed').style.display='none';$('menu-open').style.display='';['orders','rv-staff','push-box'].forEach(i=>$(i).style.display='');if(timer)clearInterval(timer);
+  jwt='';seen=null;stopAlarm();dropSession();$('menu-ed').style.display='none';$('menu-open').style.display='';['orders','rv-staff','push-box'].forEach(i=>$(i).style.display='');if(timer)clearInterval(timer);
   document.getElementById('board').style.display='none';
   document.getElementById('login-card').style.display='';
 });
@@ -266,7 +282,7 @@ $('mf-save').addEventListener('click',async()=>{
   b.disabled=false;b.textContent='حفظ';
 });
 
-async function reload(){
+async function reload(again){
   const err=document.getElementById('board-err');
   try{
     const [orders,couriers]=await Promise.all([api.listOrders(jwt),api.listCouriers(jwt)]);
@@ -277,7 +293,10 @@ async function reload(){
     err.style.display='none';
     navStaff();
     loadReviews();
-  }catch(e){err.textContent=errText(e);err.style.display='';}
+  }catch(e){
+    if(!again&&/HTTP_401/.test(String((e&&e.message)||e))){ if(await resume(true)){ return reload(true); } }
+    err.textContent=errText(e);err.style.display='';
+  }
 }
 function showBoard(){
   document.getElementById('login-card').style.display='none';
@@ -326,6 +345,9 @@ async function assign(id,courier){
   const err=document.getElementById('board-err');
   try{await api.assign(jwt,id,courier);await reload();}catch(e){err.textContent=errText(e);err.style.display='';}
 }
+
+// Open straight on the board when this device already signed in.
+(async()=>{ try{ if(await resume()){ navUnlock(jwt); showBoard(); } }catch(e){} })();
 </script>
 </body>
 </html>
