@@ -47,6 +47,7 @@ window.SB_API = (() => {
     async login(email, password) {
       const r = await call('/auth/v1/token?grant_type=password', 'POST', { email, password });
       return r.access_token;
+    },
     // Full sign-in payload (access + refresh token) so the kitchen page can stay signed in.
     signIn(email, password) {
       return call('/auth/v1/token?grant_type=password', 'POST', { email, password });
@@ -54,7 +55,6 @@ window.SB_API = (() => {
     // Renew an expired access token. Returns a fresh access + refresh pair.
     refreshSession(refreshToken) {
       return call('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: refreshToken });
-    },
     },
     listOrders(token) {
       return call('/rest/v1/orders?select=*&order=created_at.desc&limit=100', 'GET', undefined, token);
