@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإعدادات | سوبر بابا</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/hero.png" type="image/png">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+.sb-hd{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.sb-hd a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--hair);color:var(--green);text-decoration:none;font-size:20px;flex:none}
+.sb-hd h1{margin:0;font-size:20px}
+.sb-row{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin:0 0 10px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;min-height:58px;cursor:pointer;text-align:right}
+.sb-row .ico{font-size:19px;line-height:1;width:24px;text-align:center}
+.sb-row .val{margin-inline-start:auto;color:var(--muted);font-size:13px;font-weight:600}
+.sb-row .chev{color:var(--muted);font-size:18px}
+.sb-seg{display:none;gap:8px;margin:-4px 0 12px}
+.sb-seg.on{display:flex}
+.sb-seg button{flex:1;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:12px;font:inherit;font-weight:700;color:var(--green);min-height:48px;cursor:pointer}
+.sb-seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.sb-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:640px">
+  <div class="sb-hd">
+    <a href="../" aria-label="رجوع">→</a>
+    <h1 data-en="Settings">الإعدادات</h1>
+  </div>
+
+  <button type="button" class="sb-row" id="sb-lang-row">
+    <span class="ico">🌐</span>
+    <span data-en="Language">لغة</span>
+    <span class="val" id="sb-lang-val">العربية</span>
+    <span class="chev">‹</span>
+  </button>
+  <div class="sb-seg" id="sb-lang-seg">
+    <button type="button" data-lang="ar">العربية</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
+  <p class="sb-note" data-en="The full site translation is still in progress. For now the menu, settings and notifications pages switch language.">الترجمة الكاملة للموقع لسه بتتنفذ. دلوقتي القائمة والإعدادات والإشعارات هي اللي بتتغير.</p>
+
+  <a class="sb-row" href="notifications/">
+    <span class="ico">🔔</span>
+    <span data-en="Notifications">إشعارات</span>
+    <span class="val" id="sb-notif-val"></span>
+    <span class="chev">‹</span>
+  </a>
+
+  <a class="sb-row" href="legal/">
+    <span class="ico">📄</span>
+    <span data-en="Legal consents">الموافقات القانونية</span>
+    <span class="val" id="sb-legal-val"></span>
+    <span class="chev">‹</span>
+  </a>
+
+  <p class="sb-note" data-en="Your preferences are saved on this device. No marketing messages are sent until you allow them.">تفضيلاتك محفوظة على الجهاز ده. مفيش أي رسالة تسويقية بتتبعت غير لما تسمح بيها.</p>
+</div>
+<script src="../assets/account.js?v=41"></script>
+<script>
+(function(){
+  var A=window.SB_ACCT;
+  function paint(){
+    var p=A.prefs(), c=A.get().consent;
+    document.getElementById('sb-lang-val').textContent = (p.lang==='en')?'English':'العربية';
+    var seg=document.getElementById('sb-lang-seg');
+    seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===p.lang); });
+    var on=0; if(p.offers_push)on++; if(p.offers_email)on++; if(p.offers_sms)on++;
+    document.getElementById('sb-notif-val').textContent = (p.lang==='en') ? (on?on+' on':'order updates only') : (on?on+' مفعّل':'تحديثات الطلب بس');
+    document.getElementById('sb-legal-val').textContent = c.marketing ? ((p.lang==='en')?'marketing allowed':'موافق على التسويق') : '';
+    window.SB_I18N();
+  }
+  document.getElementById('sb-lang-row').addEventListener('click',function(){
+    document.getElementById('sb-lang-seg').classList.toggle('on');
+  });
+  document.getElementById('sb-lang-seg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-lang]'); if(!b) return;
+    A.setPref('lang', b.dataset.lang);
+    paint();
+  });
+  A.onChange(paint); paint();
+})();
+</script>
+</body>
+</html>
