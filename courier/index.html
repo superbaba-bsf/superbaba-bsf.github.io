@@ -46,7 +46,7 @@ const email=document.getElementById('f-email'), pw=document.getElementById('f-pw
 function lv(){loginBtn.disabled=!(email.value&&pw.value);}
 email.addEventListener('input',lv);pw.addEventListener('input',lv);
 
-const BASE='https://oyrebngeqxfkiczsltru.supabase.co', KEY='sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69', RT='sbc_rt';
+const BASE='https://oyrebngeqxfkiczsltru.supabase.co', KEY='sb_publishable_v3P9xTwwPuwTeAWlkPAsAA_9q-b1mR4', RT='sbc_rt';
 async function tok(grant,body){
   const res=await fetch(BASE+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!res.ok){const e=new Error('HTTP_'+res.status);e.status=res.status;throw e;}
