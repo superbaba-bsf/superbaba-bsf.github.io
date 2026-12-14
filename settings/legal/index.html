@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الموافقات القانونية | سوبر بابا</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/hero.png" type="image/png">
+<link rel="stylesheet" href="../../assets/shared.css">
+<style>
+.sb-hd{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.sb-hd a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--hair);color:var(--green);text-decoration:none;font-size:20px;flex:none}
+.sb-hd h1{margin:0;font-size:20px}
+.sb-tog{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px 14px;margin:0 0 10px;min-height:58px}
+.sb-tog .tx{flex:1;min-width:0;font-size:15px;font-weight:600}
+.sb-tog .tx small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.6}
+.sw{position:relative;width:52px;height:32px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;background:#cfc6b8;border-radius:999px;transition:background .18s}
+.sw i:after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked + i{background:var(--green)}
+.sw input:checked + i:after{transform:translateX(20px)}
+.doc{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:16px;margin:0 0 12px}
+.doc h2{margin:0 0 6px;font-size:16px}
+.doc p{margin:6px 0;font-size:13.5px;line-height:1.9;color:#3a3a3a}
+.doc ul{margin:6px 0;padding-inline-start:20px;font-size:13.5px;line-height:1.9;color:#3a3a3a}
+.sb-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:8px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:640px">
+  <div class="sb-hd">
+    <a href="../" aria-label="رجوع">→</a>
+    <h1 data-en="Legal consents">الموافقات القانونية</h1>
+  </div>
+
+  <div class="sb-tog">
+    <span class="tx"><span data-en="I agree to receive offers by notification, email or SMS">موافق على استلام العروض بالإشعار أو الإيميل أو الرسالة القصيرة</span>
+      <small data-en="Off by default. You can turn it off any time.">مقفول افتراضيًا. تقدر تقفله في أي وقت.</small>
+    </span>
+    <span class="sw"><input type="checkbox" id="sb-t-mkt" aria-label="موافقة على الرسائل التسويقية"><i></i></span>
+  </div>
+  <p class="sb-note" id="sb-consent-at"></p>
+
+  <div class="doc">
+    <h2 data-en="Privacy policy">سياسة الخصوصية</h2>
+    <ul>
+      <li data-en="Order data (name, phone, address, items) is stored to prepare and deliver your order and to let you track it.">بيانات الطلب (الاسم، الموبايل، العنوان، الأصناف) بتتحفظ عشان نجهز طلبك ونوصّله وتقدر تتابعه.</li>
+      <li data-en="Your settings (language, notification choices, user ID) are saved on this device only.">إعداداتك (اللغة، اختيارات الإشعارات، معرّف المستخدم) محفوظة على الجهاز ده بس.</li>
+      <li data-en="We do not sell your data, and no marketing message is sent unless you allow it here.">مش بنبيع بياناتك، ومفيش أي رسالة تسويقية بتتبعت غير لما تسمح بيها من هنا.</li>
+      <li data-en="Delivery fees and order details are confirmed with you on WhatsApp before execution.">رسوم التوصيل وتفاصيل الطلب بتتأكد معاك على واتساب قبل التنفيذ.</li>
+    </ul>
+  </div>
+
+  <div class="doc">
+    <h2 data-en="Terms and conditions">الشروط والأحكام</h2>
+    <ul>
+      <li data-en="Delivery only. No dine-in and no table reservations.">توصيل بس. مفيش قعدة ولا حجز ترابيزات.</li>
+      <li data-en="Working hours are 2 PM to 2 AM Cairo time; orders outside these hours are closed.">مواعيد الشغل من 2 الظهر لـ 2 الفجر بتوقيت القاهرة، والطلب بره المواعيد مقفول.</li>
+      <li data-en="Payment is cash on delivery. There is no online payment on this site.">الدفع كاش للمندوب. مفيش دفع أونلاين على الموقع.</li>
+      <li data-en="Prices are in Egyptian pounds and the total is confirmed before the order is prepared.">الأسعار بالجنيه المصري، والإجمالي بيتأكد قبل تجهيز الطلب.</li>
+    </ul>
+  </div>
+</div>
+<script src="../../assets/account.js?v=41"></script>
+<script>
+(function(){
+  var A=window.SB_ACCT, t=document.getElementById('sb-t-mkt'), at=document.getElementById('sb-consent-at');
+  function paint(){
+    var c=A.get().consent, en=(A.prefs().lang==='en');
+    t.checked=!!c.marketing;
+    at.textContent = c.marketing && c.accepted_at
+      ? ((en?'You agreed on ':'وافقت بتاريخ ')+new Date(c.accepted_at).toLocaleDateString(en?'en-GB':'ar-EG'))
+      : '';
+    window.SB_I18N();
+  }
+  t.addEventListener('change',function(){ A.setConsent(t.checked); paint(); });
+  A.onChange(paint); paint();
+})();
+</script>
+</body>
+</html>
