@@ -273,6 +273,7 @@
   /* ---------- زرار القائمة ---------- */
   function mountButton() {
     if (document.getElementById('sb-mbtn') || document.getElementById('sb-mbtn-fix')) return;
+    if (document.querySelector('.sb-hd')) return; // صفحات فيها هيدر بزرار رجوع
     style();
     var bar = document.getElementById('sb-install-bar');
     if (bar) {
