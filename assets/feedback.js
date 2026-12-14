@@ -1,7 +1,7 @@
 // Super Baba: complaints and suggestions. Shown only on a device that has an order.
 (function () {
   var BASE = 'https://oyrebngeqxfkiczsltru.supabase.co';
-  var KEY = 'sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';
+  var KEY = 'sb_publishable_v3P9xTwwPuwTeAWlkPAsAA_9q-b1mR4';
   var TK = 'sb-order-token.v1', SNAP = 'sb-last-order.v1', DEV = 'sb-device.v1';
   function token() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
   function device() {
