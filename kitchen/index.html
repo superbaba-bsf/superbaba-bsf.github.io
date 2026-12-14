@@ -319,7 +319,7 @@ async function loadReviews(){
   }catch(e){}
 }
 async function hideReview(id,hidden){try{await api.reviewHide(jwt,id,hidden);await loadReviews();}catch(e){}}
-const FB_BASE='https://oyrebngeqxfkiczsltru.supabase.co',FB_KEY='sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';
+const FB_BASE='https://oyrebngeqxfkiczsltru.supabase.co',FB_KEY='sb_publishable_v3P9xTwwPuwTeAWlkPAsAA_9q-b1mR4';
 async function fbCall(fn,body){
   const r=await fetch(FB_BASE+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:FB_KEY,Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
   const t=await r.text();if(!r.ok)throw new Error(t.slice(0,200));return t?JSON.parse(t):null;
