@@ -134,6 +134,7 @@ function copyTrack(btn){
   if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,done);}else{prompt('لينك التتبع:',link);}
 }
 
+function itemDetail(id){try{if(!/^of[0-9]+$/.test(String(id||'')))return '';const m=(window.SB_MENU||[]).find(x=>x.id===id);return (m&&m.detail)||'';}catch(e){return '';}}
 function orderCard(o,couriers){
   const actions=[];
   if(o.status==='new')actions.push(`<button type="button" class="btn sm" onclick="act('${o.id}','preparing')">ابدأ التجهيز</button>`);
@@ -146,7 +147,7 @@ function orderCard(o,couriers){
     ${o.lat!=null&&o.lng!=null&&isFinite(o.lat)&&isFinite(o.lng)?`<p class="sbo-links"><a href="https://www.google.com/maps/search/?api=1&query=${Number(o.lat)},${Number(o.lng)}" target="_blank" rel="noreferrer">موقع العميل على الخريطة</a><small class="muted" dir="ltr">${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}</small></p>`:''}
     <p class="sbo-links"><a href="${waTrack(o)}" target="_blank" rel="noreferrer">ابعت لينك التتبع واتساب</a><button type="button" class="btn ghost sm" onclick="copyTrack(this)" data-link="${trackLink(o)}">انسخ لينك التتبع</button></p>
     ${o.note?`<p class="muted">ملاحظات: ${o.note}</p>`:''}
-    <ul>${o.items.map(i=>`<li>${i.qty} × ${i.name}${i.extras.length?' + '+i.extras.join(' + '):''}</li>`).join('')}</ul>
+    <ul>${o.items.map(i=>{const d=itemDetail(i.id);return `<li>${i.qty} × ${i.name}${i.extras.length?' + '+i.extras.join(' + '):''}${d?`<span class="muted" style="display:block;font-size:.88em;line-height:1.6">${escK(d)}</span>`:''}</li>`;}).join('')}</ul>
     ${(+(o.discount_egp||0))>0
       ? `<p><b>${money(o.total_egp)}</b> بدون التوصيل</p><p><span class="sbo-pill" style="background:#fff3c4;color:#8a5a00">خصم أول طلب ${o.discount_pct||25}% −${money(o.discount_egp)}</span> <span class="muted">قبل الخصم ${money(o.subtotal_egp||o.total_egp)}</span></p>`
       : `<p><b>${money(o.total_egp)}</b> بدون التوصيل</p>`}
@@ -318,7 +319,7 @@ async function loadReviews(){
   }catch(e){}
 }
 async function hideReview(id,hidden){try{await api.reviewHide(jwt,id,hidden);await loadReviews();}catch(e){}}
-const FB_BASE='https://oyrebngeqxfkiczsltru.supabase.co',FB_KEY='sb_publishable_BRk0ALVVuSwxKj1PpCB37g_uZycYy69';
+const FB_BASE='https://oyrebngeqxfkiczsltru.supabase.co',FB_KEY='sb_publishable_v3P9xTwwPuwTeAWlkPAsAA_9q-b1mR4';
 async function fbCall(fn,body){
   const r=await fetch(FB_BASE+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:FB_KEY,Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
   const t=await r.text();if(!r.ok)throw new Error(t.slice(0,200));return t?JSON.parse(t):null;
