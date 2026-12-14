@@ -45,6 +45,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="card" id="sb-staff-door" style="display:none;padding:12px;text-align:center">
+    <a class="btn" href="kitchen/" style="display:block">لوحة المطبخ</a>
+  </div>
   <div class="card" id="sb-appcard" style="display:none;padding:14px">
     <div style="display:flex;align-items:center;gap:10px;margin:0 0 10px">
       <img src="assets/hero.png" alt="" width="40" height="40" style="border-radius:10px;flex:0 0 auto;display:block">
@@ -191,6 +194,10 @@ window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){try{
   var wv=/\bwv\b/.test(ua), q=/[?&]source=app/.test(location.search||'');
   if(!st&&!wv&&!q&&!ios) c.style.display='block';
 })();
+</script>
+<script>
+// Kitchen door: only for a device that already signed in to the kitchen (staff), never for visitors.
+try{var _k=JSON.parse(localStorage.getItem('sb.kitchen.session')||'null');if(_k&&(_k.a||_k.r)){var _d=document.getElementById('sb-staff-door');if(_d)_d.style.display='';}}catch(e){}
 </script>
 <script src="assets/pwa.js?v=5"></script>
 <script src="assets/assets/fig.js?v=2" defer></script>
