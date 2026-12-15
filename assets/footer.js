@@ -3,7 +3,7 @@
 (function () {
   var CFG = {
     instagram: 'https://www.instagram.com/superbaba_bsf/',
-    facebook: '', // ← فاضي لحد ما نتأكد من الصفحة الرسمية
+    facebook: 'https://www.facebook.com/share/1JvnLzfhVE/', // صفحة سوبر بابا الرسمية
     whatsapp: 'https://wa.me/201102707994',
     site: '' // فاضي = لينك الموقع نفسه
   };
