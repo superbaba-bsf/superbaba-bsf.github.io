@@ -144,7 +144,7 @@ window.SB_STATUS_AR = {new:'استلمنا طلبك',preparing:'بيتجهز',re
 window.SB_MONEY = n => n + ' ج.م';
 
 /* ---- in-menu ordering (shared by home and /order) ---- */
-window.SB_HOURS={open:14,close:2,tz:'Africa/Cairo',msg:'بيتزا ؟🤦\nدلوقتي ؟🥹\nسوبر بابا نايم دلوقتي حضرتك🙂\nتعالى الساعة 2 الضهر هتلاقينا صاحيين لحد 2 الفجر🫶'};
+window.SB_HOURS={open:12,close:4,tz:'Africa/Cairo',msg:'بيتزا ؟🤦\nدلوقتي ؟🥹\nسوبر بابا نايم دلوقتي حضرتك🙂\nتعالى الساعة 12 الضهر هتلاقينا صاحيين لحد 4 الفجر🫶'};
 window.SB_OM=(function(){
   var css='.om-off img,.om-off .sbo-ico,.om-off .sbo-detail,.om-off .sbo-price{opacity:.5;filter:grayscale(1)}.om-off .sbo-card-b>b{color:#777}.om-out{display:inline-block;background:#e9e4d8;color:#555;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}.om-sec{margin:14px 0}.om-sec>h3{margin:0 0 4px}.om-sec>small{display:block;color:var(--muted);margin-bottom:8px}.om-note{background:var(--cream);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--green);margin:6px 0}'
   +'.om-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--sand,#f6f1e7);z-index:5}.om-nav a{white-space:nowrap;border:1px solid var(--hair);background:#fff;border-radius:18px;padding:8px 14px;text-decoration:none;font-size:14px}'
