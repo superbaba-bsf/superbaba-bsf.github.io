@@ -24,13 +24,15 @@
   if (CFG.instagram) items += item(CFG.instagram, 'قم بزيارتنا على انستجرام', IG);
   if (CFG.facebook) items += item(CFG.facebook, 'قم بزيارتنا على فيسبوك', FB);
   if (CFG.whatsapp) items += item(CFG.whatsapp, 'كلمنا على واتساب', WA);
-  items += item(CFG.site || root, 'قم بزيارة موقعنا', WEB);
+  if (CFG.site) items += item(CFG.site, 'قم بزيارة موقعنا', WEB);
 
   var css = ''
     + '.sb-social{margin:16px auto 90px;max-width:620px;padding:14px 8px 0;border-top:1px solid rgba(16,61,59,.12);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}'
     + '.sb-social .sbs-i{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border:1px solid rgba(16,61,59,.16);border-radius:14px;background:#fff;color:#103d3b;text-decoration:none;font-size:13px;font-weight:700;line-height:1.25}'
     + '.sb-social .sbs-i:active{transform:scale(.98)}'
     + '.sb-social .sbs-i svg{flex:0 0 auto;opacity:.9}'
+    + '.sb-legal{width:100%;text-align:center;margin:8px 0 0;font-size:12px;line-height:1.6}'
+    + '.sb-legal a{color:#103d3b;opacity:.75;text-decoration:underline}'
     + '@media(max-width:380px){.sb-social{gap:6px 8px}.sb-social .sbs-i{font-size:12px;padding:8px 11px;gap:6px;min-height:44px}}';
 
   function build() {
@@ -43,6 +45,10 @@
     box.setAttribute('role', 'navigation');
     box.setAttribute('aria-label', 'حسابات سوبر بابا');
     box.innerHTML = items;
+    var lg = document.createElement('p');
+    lg.className = 'sb-legal';
+    lg.innerHTML = '<a href="' + root + 'settings/legal/">سياسة الخصوصية والشروط</a>';
+    box.appendChild(lg);
     var anchor = document.querySelector('footer.closing');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
     else document.body.appendChild(box);
