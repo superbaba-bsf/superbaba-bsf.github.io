@@ -43,7 +43,7 @@
     + '<h3 id="sbop-t">هل تريد عروض التطبيق الحصرية؟</h3>'
     + '<p>عروض وخصومات بنزّلها في التطبيق بس، مش على الموقع. لو موافق نديك خبر أول ما تنزل.</p>'
     + '<button type="button" class="sbop-yes">نعم، أريد العروض!</button>'
-    + '<button type="button" class="sbop-no">لا، سأدفع السعر كاملاً</button>'
+    + '<button type="button" class="sbop-no">لا شكراً</button>'
     + '<p class="sbop-fine">رسايل قليلة بس، وتقدر توقفها في أي وقت.</p>'
     + '</div>';
   document.body.appendChild(box);
@@ -52,7 +52,20 @@
     box.classList.remove('on');
     setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 300);
   }
-  setTimeout(function () { box.classList.add('on'); }, 2500);
+  var shown = false;
+  function show() {
+    if (shown) return;
+    shown = true;
+    clearTimeout(idle);
+    window.removeEventListener('scroll', show);
+    document.removeEventListener('click', show);
+    document.removeEventListener('touchstart', show);
+    box.classList.add('on');
+  }
+  var idle = setTimeout(show, 15000);
+  window.addEventListener('scroll', show, { passive: true });
+  document.addEventListener('click', show);
+  document.addEventListener('touchstart', show, { passive: true });
 
   box.querySelector('.sbop-x').addEventListener('click', function () { remember('closed'); close(); });
   box.querySelector('.sbop-no').addEventListener('click', function () { remember('no'); close(); });
