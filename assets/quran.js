@@ -16,8 +16,9 @@
   function ui(){
     if(!btn)return;
     var m=A1.muted;
-    btn.textContent=m?'🔇':'🔊';
-    btn.setAttribute('aria-label',m?'تشغيل الصوت':'كتم الصوت');
+    var on=playing();
+    btn.textContent=on?'⏸ إيقاف التلاوة':'🔊 اسمع التلاوة';
+    btn.setAttribute('aria-label',on?'إيقاف التلاوة':'تشغيل التلاوة');
     btn.title=m?'تشغيل الصوت':'كتم الصوت';
   }
   function go(){
@@ -33,7 +34,7 @@
   function mount(){
     btn=document.createElement('button');btn.type='button';btn.className='sbq-btn';
     var st=document.createElement('style');
-    st.textContent='.sbq-btn{position:fixed;top:150px;left:10px;z-index:2147483000;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#0f3c3a;color:#fff;font-size:22px;line-height:44px;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}';
+    st.textContent='.sbq-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(16,61,59,.16);background:#fff;color:#103d3b;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.sbq-wrap{width:100%;text-align:center;margin:10px auto 0}';
     document.head.appendChild(st);
     btn.addEventListener('click',function(e){
       e.stopPropagation();
@@ -41,11 +42,12 @@
       else{var m=!A1.muted;A1.muted=A2.muted=m;set(MUTE,m);}
       ui();
     });
-    document.body.appendChild(btn);ui();
+    var wrap=document.createElement('div');wrap.className='sbq-wrap';wrap.appendChild(btn);
+    var anchor=document.querySelector('.sb-social')||document.querySelector('footer.closing');
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(wrap,anchor.nextSibling);
+    else document.body.appendChild(wrap);
+    ui();
   }
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
-  if(!done){
-    tryPlay();
-    if(!done)EV.forEach(function(n){document.addEventListener(n,tryPlay,{capture:true,passive:true});});
-  }
+  /* opt-in only: the recitation starts when the listener taps the button. */
 })();
