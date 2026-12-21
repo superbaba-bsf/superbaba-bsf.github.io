@@ -1,6 +1,6 @@
 // Super Baba: minimal service worker so the site installs as an app.
 // Network first for pages and files; cached copy only when offline. Never touches API calls.
-const CACHE = 'sb-shell-v7';
+const CACHE = 'sb-shell-v8';
 // Saved up front so the menu still opens with no connection.
 const PRE = ['/menu/', '/assets/shared.css', '/assets/hero.png'];
 self.addEventListener('install', e => {
