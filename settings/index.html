@@ -48,13 +48,6 @@
     <span class="chev">‹</span>
   </a>
 
-  <a class="sb-row" href="legal/">
-    <span class="ico">📄</span>
-    <span data-en="Legal consents">الموافقات القانونية</span>
-    <span class="val" id="sb-legal-val"></span>
-    <span class="chev">‹</span>
-  </a>
-
   <p class="sb-note" data-en="Your preferences are saved on this device. No marketing messages are sent until you allow them.">تفضيلاتك محفوظة على الجهاز ده. مفيش أي رسالة تسويقية بتتبعت غير لما تسمح بيها.</p>
 </div>
 <script src="../assets/account.js?v=41"></script>
@@ -62,13 +55,12 @@
 (function(){
   var A=window.SB_ACCT;
   function paint(){
-    var p=A.prefs(), c=A.get().consent;
+    var p=A.prefs();
     document.getElementById('sb-lang-val').textContent = (p.lang==='en')?'English':'العربية';
     var seg=document.getElementById('sb-lang-seg');
     seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===p.lang); });
     var on=0; if(p.offers_push)on++; if(p.offers_email)on++; if(p.offers_sms)on++;
     document.getElementById('sb-notif-val').textContent = (p.lang==='en') ? (on?on+' on':'order updates only') : (on?on+' مفعّل':'تحديثات الطلب بس');
-    document.getElementById('sb-legal-val').textContent = c.marketing ? ((p.lang==='en')?'marketing allowed':'موافق على التسويق') : '';
     window.SB_I18N();
   }
   document.getElementById('sb-lang-row').addEventListener('click',function(){
