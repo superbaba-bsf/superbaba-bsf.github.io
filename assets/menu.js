@@ -174,7 +174,7 @@ window.SB_OM=(function(){
      +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-back">↑ رجوع للأصناف</button> <button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
      +'<div class="om-note om-closed" id="om-closed" style="display:none"></div><div id="om-cart"></div><p id="om-total" style="font-weight:700"></p>'
      +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone-err" role="alert" style="display:none"></p><label>رقم تاني (اختياري)<input id="f-phone2" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone2-err" role="alert" style="display:none"></p><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><div id="f-loc"></div><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
-     +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
+     +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><button type="button" class="btn sec" id="om-reconfirm" style="display:none">أكد بالسعر الجديد</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
     var $=function(i){return document.getElementById(i);};
     var AK='sb-addr4.v1';
     function addrParts(){try{return JSON.parse(localStorage.getItem(AK)||'null');}catch(e){return null;}}
@@ -259,9 +259,9 @@ window.SB_OM=(function(){
       if(!lines.length){el.innerHTML='';return;}
       var h='<div class="om-sum"><span>إجمالي الأصناف</span><b>'+money(t)+'</b></div>';
       if(d>0){
-        h+='<div class="om-sum om-disc"><span>خصم '+(disc.percent||25)+'% (أول أوردر ليك أو أول أوردر في اليوم)</span><b>−'+money(d)+'</b></div>';
+        h+='<div class="om-sum om-disc"><span>خصم '+(disc.percent||25)+'% (أول أوردر في اليوم)</span><b>−'+money(d)+'</b></div>';
         h+='<div class="om-sum"><span>الإجمالي بعد الخصم</span><b>'+money(t-d)+'</b></div>';
-        h+='<div class="om-sum"><small class="muted">بدون رسوم التوصيل. الخصم ٢٥٪ بحد أقصى ١٠٠ ج، مرة واحدة لكل رقم، ومرة واحدة في اليوم للمحل، وبيتأكد لما تبعت الطلب.</small></div>';
+        h+='<div class="om-sum"><small class="muted">بدون رسوم التوصيل. الخصم ٢٥٪ بحد أقصى ١٠٠ ج لأول أوردر في اليوم، وبيتأكد لما تبعت الطلب.</small></div>';
       } else {
         h+='<div class="om-sum"><small class="muted">بدون رسوم التوصيل</small></div>';
       }
@@ -329,17 +329,35 @@ window.SB_OM=(function(){
     });
     ['f-name','f-phone','f-phone2','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
     $('om-sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
-    $('send').addEventListener('click',function(){
-      if(!navigator.onLine){busy=false;var en=$('err');if(en){en.textContent='محتاج نت عشان تبعت الطلب. جرّب تاني أول ما النت يرجع.';en.style.display='';}validate();return;}
-      if(showClosed()){var cn=$('om-closed');if(cn&&cn.scrollIntoView)cn.scrollIntoView({block:'center'});}
-      busy=true;validate();var err=$('err');err.style.display='none';
+    var pendingTotal=null;
+    function submitOrder(expected){
+      var err=$('err'),rc=$('om-reconfirm');
+      if(err)err.style.display='none';
+      if(rc)rc.style.display='none';
+      busy=true;validate();
       var ph=normPhone($('f-phone').value),ph2=normPhone($('f-phone2').value);
       if(!phoneOk(ph)||(ph2&&!phoneOk(ph2))){busy=false;validate();return;}
       $('f-phone').value=ph;if(ph2)$('f-phone2').value=ph2;
-      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,loc:(window.SB_LOC&&SB_LOC.get())||null,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
-      .then(function(t){try{window.SB_LOC&&SB_LOC.clear();}catch(x){}lines=[];busy=false;disc=null;discFor=-1;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(t);})
-      .catch(function(e){err.textContent=/closed/.test(String((e&&e.message)||e))?window.SB_HOURS.msg:/unknown item/.test(String((e&&e.message)||e))?'فيه صنف في طلبك مش متاح دلوقتي. حدّث الصفحة وجرّب تاني.':errText(e);err.style.display='';busy=false;validate();});
+      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,loc:(window.SB_LOC&&SB_LOC.get())||null,expected_total:expected,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
+      .then(function(r){try{window.SB_LOC&&SB_LOC.clear();}catch(x){}var tok=(r&&typeof r==='object')?r.token:r;pendingTotal=null;lines=[];busy=false;disc=null;discFor=-1;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(tok,r);})
+      .catch(function(e){
+        var m=String((e&&e.message)||e),pc=/price_changed\|(\d+)\|(\d+)\|(\d+)\|(\d+)/.exec(m);
+        if(pc){
+          var nw=+pc[4];pendingTotal=nw;
+          err.textContent='السعر اتغير: '+(nw<expected?'الخصم بقى متاح ليك':'الخصم اتملى قبلك النهاردة')+'، الإجمالي بقى '+money(nw)+' جنيه بدل '+money(expected)+'. لو موافق اضغط «أكد بالسعر الجديد».';
+          err.style.display='';if(rc)rc.style.display='';busy=false;validate();return;
+        }
+        err.textContent=/closed/.test(m)?window.SB_HOURS.msg:/unknown item/.test(m)?'فيه صنف في طلبك مش متاح دلوقتي. حدّث الصفحة وجرّب تاني.':errText(e);
+        err.style.display='';busy=false;validate();
+      });
+    }
+    $('send').addEventListener('click',function(){
+      if(!navigator.onLine){busy=false;var en=$('err');if(en){en.textContent='محتاج نت عشان تبعت الطلب. جرّب تاني أول ما النت يرجع.';en.style.display='';}validate();return;}
+      if(showClosed()){var cn=$('om-closed');if(cn&&cn.scrollIntoView)cn.scrollIntoView({block:'center'});}
+      submitOrder(payable());
     });
+    var rcb=$('om-reconfirm');
+    if(rcb)rcb.addEventListener('click',function(){if(pendingTotal!=null)submitOrder(pendingTotal);});
     tryRestore();loadForm();addrWire();try{window.SB_LOC&&SB_LOC.mount($('f-loc'));}catch(x){}showClosed();renderAll();
     if(lines.length)toast('رجّعنا طلبك اللي كنت بتعمله');
     ['f-name','f-phone','f-phone2','f-addr','f-note'].forEach(function(i){var e=$(i);if(e)e.addEventListener('input',saveForm);});
