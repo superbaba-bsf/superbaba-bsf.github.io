@@ -49,7 +49,7 @@
     lg.className = 'sb-legal';
     lg.innerHTML = '<a href="' + root + 'privacy/">سياسة الخصوصية</a>'
       + ' <span aria-hidden="true">·</span> '
-      + '<a href="' + root + 'settings/legal/">الشروط والأحكام</a>';
+      + '<a href="' + root + 'terms/">الشروط والأحكام</a>';
     box.appendChild(lg);
     var anchor = document.querySelector('footer.closing');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
