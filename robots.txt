@@ -2,29 +2,35 @@ User-agent: *
 Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
+Disallow: /apk/p
 Sitemap: https://superbaba-bsf.github.io/sitemap.xml
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
+Disallow: /apk/p
 
 User-agent: GPTBot
 Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
+Disallow: /apk/p
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
+Disallow: /apk/p
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
+Disallow: /apk/p
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /kitchen/
 Disallow: /courier/
+Disallow: /apk/p
