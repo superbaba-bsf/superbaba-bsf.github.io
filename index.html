@@ -42,9 +42,50 @@
 .rv-bar .track{flex:1;height:8px;border-radius:4px;background:var(--sand);overflow:hidden}
 .rv-bar .fill{display:block;height:100%;background:#f5a623}
 </style>
+<style>
+/* بانر رأس السنة — بيظهر من ٢٨ ديسمبر لـ١ يناير بس، وبعدها بيتشال تلقائي */
+.sb-ny{background:linear-gradient(180deg,#103d3b,#0c302e);border:0;color:#fff4dc;overflow:hidden;position:relative}
+.sb-ny::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,rgba(223,100,44,.28),transparent 45%),radial-gradient(circle at 88% 85%,rgba(240,169,46,.22),transparent 50%);pointer-events:none}
+.sb-ny-in{position:relative;display:flex;align-items:center;gap:10px;padding:14px 12px}
+.sb-ny-star{font-size:24px;line-height:1;color:#f0a92e;flex:0 0 auto}
+.sb-ny-txt{flex:1;min-width:0}
+.sb-ny-t{display:block;font-size:17px;font-weight:800;color:#fff4dc;margin:0 0 3px}
+.sb-ny-p{margin:0;font-size:12.5px;line-height:1.7;color:#e8dfc8}
+.sb-ny-btn{flex:0 0 auto;background:#df642c;color:#fff;text-decoration:none;font-weight:800;font-size:13px;border-radius:12px;padding:10px 12px;white-space:nowrap}
+@media (max-width:340px){
+.sb-ny-in{gap:8px;padding:12px 10px;flex-wrap:wrap}
+.sb-ny-star{font-size:20px}
+.sb-ny-txt{flex:1 1 100%;order:1}
+.sb-ny-btn{order:2;flex:1 1 100%;text-align:center;margin-top:8px;padding:11px 10px;font-size:13px}
+.sb-ny-t{font-size:16px}
+.sb-ny-p{font-size:12px}
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
+<div class="card sb-ny" id="sb-ny">
+  <div class="sb-ny-in">
+    <span class="sb-ny-star" aria-hidden="true">✦</span>
+    <div class="sb-ny-txt">
+      <b class="sb-ny-t">كل سنة وانت طيب</b>
+      <p class="sb-ny-p">بيتمنالك سنة حلوة، وشغالين كل يوم من ١٢ الضهر لـ٤ الفجر.</p>
+    </div>
+    <a class="sb-ny-btn" href="order/">اطلب أونلاين</a>
+  </div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('sb-ny');
+  if (!el) return;
+  var day = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  if (day < '2026-12-28' || day > '2027-01-02') { el.remove(); return; }
+  var w = el.parentNode;
+  if (w && w.className && w.className.indexOf('wrap') >= 0) w.style.paddingTop = '60px';
+})();
+</script>
+
   <section class="card" id="offers" style="display:none;border:2px solid #f0a92e;background:linear-gradient(180deg,#fffaf0,#fff3d6)">
     <h2 style="margin:0 0 2px;font-size:20px;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="font-size:24px;line-height:1">🎁</span> أفضل العروض</h2>
     <p class="muted" style="margin:0 0 10px;font-size:13px">كومبو بسعر واحد، أوفر من إنك تطلبهم لوحدهم.</p>
