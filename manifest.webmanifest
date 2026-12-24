@@ -12,8 +12,14 @@
   "theme_color": "#103d3b",
   "icons": [
     {
-      "src": "/assets/hero.png",
-      "sizes": "1254x1254",
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
@@ -26,8 +32,8 @@
       "url": "/track/?source=app",
       "icons": [
         {
-          "src": "/assets/hero.png",
-          "sizes": "1254x1254",
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png"
         }
       ]
@@ -38,8 +44,8 @@
       "url": "/order/?source=app",
       "icons": [
         {
-          "src": "/assets/hero.png",
-          "sizes": "1254x1254",
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png"
         }
       ]
