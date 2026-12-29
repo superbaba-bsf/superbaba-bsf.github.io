@@ -10,7 +10,7 @@
   show(0);
   let cur = 0;
   const schedule = e => {
-    if (e.animationName !== 'sb-act') return;
+    if (e.animationName !== 'sb-act' && e.animationName !== 'sb-step') return;
     setTimeout(() => { cur = (cur + 1) % names.length; show(cur); }, 2340);
   };
   fig.addEventListener('animationstart', schedule);
