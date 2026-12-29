@@ -3,7 +3,7 @@
   const fig = document.querySelector('.sbm-hero .sb-fig');
   if (!fig) return;
   const imgs = fig.querySelectorAll('img');
-  const names = ['pizza', 'burger', 'crispy'];
+  const names = ['burger', 'pizza', 'crispy'];
   const urls = names.map(n => 'assets/assets/hero-v2-' + n + '.webp');
   urls.forEach(u => { const p = new Image(); p.src = u; });
   const show = i => imgs.forEach(im => { im.src = urls[i]; });
