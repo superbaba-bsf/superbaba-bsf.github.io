@@ -49,6 +49,8 @@
     lg.className = 'sb-legal';
     lg.innerHTML = '<a href="' + root + 'privacy/">سياسة الخصوصية</a>'
       + ' <span aria-hidden="true">·</span> '
+      + '<a href="' + root + 'returns/">الاسترجاع والاستبدال</a>'
+      + ' <span aria-hidden="true">·</span> '
       + '<a href="' + root + 'terms/">الشروط والأحكام</a>';
     box.appendChild(lg);
     var anchor = document.querySelector('footer.closing');
