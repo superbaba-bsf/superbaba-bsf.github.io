@@ -172,7 +172,7 @@ window.SB_TRACK = (() => {
   async function notify(title, body) {
     try {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const opts = { body, icon: '/assets/hero.png', tag: 'sb-delivered', renotify: true, lang: 'ar', dir: 'rtl' };
+      const opts = { body, icon: '/assets/sb-pwa-192.png', tag: 'sb-delivered', renotify: true, lang: 'ar', dir: 'rtl' };
       const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (reg && reg.showNotification) reg.showNotification(title, opts); else new Notification(title, opts);
     } catch (e) {}
