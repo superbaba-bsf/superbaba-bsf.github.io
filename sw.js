@@ -1,8 +1,8 @@
 // Super Baba: minimal service worker so the site installs as an app.
 // Network first for pages and files; cached copy only when offline. Never touches API calls.
-const CACHE = 'sb-shell-v9';
+const CACHE = 'sb-shell-v10';
 // Saved up front so the menu still opens with no connection.
-const PRE = ['/menu/', '/assets/shared.css', '/assets/icon-192.png'];
+const PRE = ['/menu/', '/assets/shared.css', '/assets/sb-pwa-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(PRE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null)))).catch(() => null));
   self.skipWaiting();
@@ -28,8 +28,8 @@ self.addEventListener('push', e => {
   const title = d.title || 'سوبر بابا';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || '',
-    icon: '/assets/icon-192.png',
-    badge: '/assets/icon-192.png',
+    icon: '/assets/sb-pwa-192.png',
+    badge: '/assets/sb-pwa-192.png',
     tag: d.tag || 'sb-review',
     renotify: true,
     requireInteraction: !!d.sticky,
