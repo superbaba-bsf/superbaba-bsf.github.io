@@ -156,6 +156,15 @@ footer.closing{text-align:center;color:var(--muted);font-size:13px;margin:24px 0
 .sbm-hero .sb-fig{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 85% at 50% 100%,#0b2f2d 0%,#103d3b 45%,#1b5a56 100%)}
 .sbm-hero .sb-fig::before{content:"";position:absolute;left:50%;bottom:5%;width:52%;height:7%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.38),rgba(0,0,0,0) 70%);border-radius:50%;animation:sb-shadow 1.5s ease-in-out infinite}
 .sbm-hero .sb-cape{display:none}
+.sbm-hero .sb-fig{animation:sb-pop .7s ease-out both,sb-step 3s ease-in-out .9s infinite}
+@keyframes sb-step{
+ 0%{transform:translateY(0) rotate(0)}
+ 12%{transform:translateY(-2px) rotate(-.6deg)}
+ 30%{transform:translateY(0) rotate(.5deg)}
+ 50%{transform:translateY(0) rotate(0)}
+ 70%{transform:translateY(-2px) rotate(-.4deg)}
+ 100%{transform:translateY(0) rotate(0)}
+}
 .sbm-hero .sb-fig img{aspect-ratio:1/1;height:auto;transform-origin:50% 92%;animation:sb-walk 1.5s ease-in-out infinite;will-change:transform}
 @keyframes sb-walk{
  0%{transform:translateY(0) rotate(-1.6deg) scaleY(1)}
@@ -168,7 +177,7 @@ footer.closing{text-align:center;color:var(--muted);font-size:13px;margin:24px 0
  0%,50%,100%{transform:translateX(-50%) scaleX(1);opacity:.8}
  25%,75%{transform:translateX(-50%) scaleX(.85);opacity:.55}
 }
-@media(prefers-reduced-motion:reduce){.sbm-hero .sb-fig img{animation:none}.sbm-hero .sb-fig::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.sbm-hero .sb-fig,.sbm-hero .sb-fig img{animation:none}.sbm-hero .sb-fig::before{animation:none}}
 
 /* Reviews */
 .rv-box{margin:16px 0;padding:14px;border:1px solid var(--hair);border-radius:14px;background:#fff}
