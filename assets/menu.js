@@ -158,7 +158,7 @@ window.SB_OM=(function(){
   function isOffer(l){return /^of[0-9]+$/.test(String((l&&l.id)||''));}
   function mount(root,opt){
     opt=opt||{};
-    var M,byId,extras,lines=[],keyN=0,busy=false,toastT,disc=null,discFor=-1,discT=0;
+    var M,byId,extras,lines=[],keyN=0,busy=false,toastT,disc=null,discFor=-1,discT=0,dz=null,zoneCode='';
     var money=window.SB_MONEY,api=window.SB_API,errText=window.SB_ERR;
     function rebuild(){M=window.SB_MENU;byId={};M.forEach(function(m){byId[m.id]=m;});extras=M.filter(function(m){return m.kind==='extra'&&m.active!==false;});}
     rebuild();
@@ -174,7 +174,7 @@ window.SB_OM=(function(){
      +'<div class="om-sheet" id="om-sheet"><div><div class="om-sh"><h3 style="margin:0">طلبك</h3><button type="button" class="btn sec sm" id="om-back">↑ رجوع للأصناف</button> <button type="button" class="btn sec sm" id="om-close">إغلاق</button></div>'
      +'<div class="om-note om-closed" id="om-closed" style="display:none"></div><div id="om-cart"></div><p id="om-total" style="font-weight:700"></p>'
      +'<div class="sbo-form"><label>الاسم<input id="f-name" autocomplete="name"></label><label>رقم التليفون<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone-err" role="alert" style="display:none"></p><label>رقم تاني (اختياري)<input id="f-phone2" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"></label><p class="err" id="f-phone2-err" role="alert" style="display:none"></p><label>العنوان بالتفصيل<textarea id="f-addr" rows="2"></textarea></label><div id="f-loc"></div><label>ملاحظات<textarea id="f-note" rows="2"></textarea></label></div>'
-     +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><button type="button" class="btn sec" id="om-reconfirm" style="display:none">أكد بالسعر الجديد</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
+     +'<button type="button" class="btn" id="send" disabled>إرسال الطلب</button><button type="button" class="btn sec" id="om-reconfirm" style="display:none">أكد بالسعر الجديد</button><p class="err" id="err" role="alert" style="display:none"></p><p class="muted" id="om-fee-note">مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.</p></div></div>';
     var $=function(i){return document.getElementById(i);};
     var AK='sb-addr4.v1';
     function addrParts(){try{return JSON.parse(localStorage.getItem(AK)||'null');}catch(e){return null;}}
@@ -252,7 +252,10 @@ window.SB_OM=(function(){
     function patch(k,f){var l=lines.filter(function(x){return x.key===k;})[0];if(!l)return;var nk=k;if(l.qty>1){l.qty--;nk=++keyN;var c={key:nk,id:l.id,qty:1,extras:(l.extras||[]).slice()};lines.push(c);l=c;}f(l);openK[nk]=true;merge();renderAll(true);}
     function qtyPatch(k,d){var l=lines.filter(function(x){return x.key===k;})[0];if(!l)return;l.qty=Math.min(20,l.qty+d);renderAll();}
     function discAmt(){return (disc&&disc.available&&discFor===total())?(+disc.discount_egp||0):0;}
-    function payable(){return total()-discAmt();}
+    function zonesOn(){return !!(dz&&dz.enabled);}
+    function zoneOf(code){if(!dz||!dz.zones)return null;for(var i=0;i<dz.zones.length;i++){if(dz.zones[i].code===code)return dz.zones[i];}return null;}
+    function zoneFee(){var z=zoneOf(zoneCode);return (zonesOn()&&z&&z.online)?(+z.fee||0):0;}
+    function payable(){return total()-discAmt()+zoneFee();}
     function renderTotals(){
       var el=$('om-total'),t=total(),d=discAmt();
       if(!el)return;
@@ -260,12 +263,31 @@ window.SB_OM=(function(){
       var h='<div class="om-sum"><span>إجمالي الأصناف</span><b>'+money(t)+'</b></div>';
       if(d>0){
         h+='<div class="om-sum om-disc"><span>خصم '+(disc.percent||25)+'% (أول أوردر في اليوم)</span><b>−'+money(d)+'</b></div>';
-        h+='<div class="om-sum"><span>الإجمالي بعد الخصم</span><b>'+money(t-d)+'</b></div>';
-        h+='<div class="om-sum"><small class="muted">بدون رسوم التوصيل. الخصم ٢٥٪ بحد أقصى ١٠٠ ج لأول أوردر في اليوم، وبيتأكد لما تبعت الطلب.</small></div>';
+      }
+      if(zonesOn()){
+        var z=zoneOf(zoneCode);
+        h+='<div class="om-zone"><div class="om-zone-t">منطقة التوصيل</div><div class="om-zones">'+dz.zones.map(function(x){var on=x.code===zoneCode;return '<button type="button" class="sbo-chip'+(on?' on':'')+'" data-zone="'+x.code+'">'+x.label+(x.online?' · '+x.fee+' ج':'')+'</button>';}).join('')+'</div>';
+        if(z&&z.online)h+='<div class="om-sum"><span>رسوم التوصيل</span><b>'+money(z.fee)+'</b></div>';
+        if(z&&!z.online)h+='<p class="om-note">التوصيل بره المدينة بالاتفاق على واتساب. كلمنا وهنحدد الرسوم معاك.</p>';
+        if(z&&z.online&&t<z.min)h+='<p class="om-note" style="color:#b3261e">أقل أوردر للمنطقة دي '+money(z.min)+' جنيه قبل رسوم التوصيل.</p>';
+        if(!z)h+='<p class="om-note">اختار منطقة التوصيل عشان نكمل.</p>';
+        h+='</div>';
+        if(z&&z.online)h+='<div class="om-sum" style="font-size:16px"><span>الإجمالي</span><b>'+money(payable())+'</b></div>';
       } else {
+        if(d>0)h+='<div class="om-sum"><span>الإجمالي بعد الخصم</span><b>'+money(t-d)+'</b></div>';
         h+='<div class="om-sum"><small class="muted">بدون رسوم التوصيل</small></div>';
       }
       el.innerHTML=h;
+    }
+    function loadZones(){
+      api.deliveryConfig().then(function(c){
+        dz=c||null;renderTotals();
+        var st=document.getElementById('om-zone-css');
+        if(dz&&dz.enabled&&!st){var s=document.createElement('style');s.id='om-zone-css';s.textContent='.om-zone{margin:8px 0 6px;padding:10px;border:1px solid var(--hair);border-radius:12px;background:#fff}.om-zone-t{font-size:13px;font-weight:700;margin-bottom:6px}.om-zones{display:flex;flex-wrap:wrap;gap:6px}.om-zones .sbo-chip{cursor:pointer;font:inherit;min-height:36px;line-height:1.4;text-align:right}.om-zone .om-note{margin:6px 0 0}';document.head.appendChild(s);}
+        var nt=document.getElementById('om-fee-note');
+        if(nt)nt.textContent=(dz&&dz.enabled)?'رسوم التوصيل بتتحدد حسب المنطقة اللي تختارها فوق، والدفع كاش للمندوب.':'مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.';
+        validate();
+      }).catch(function(){dz=null;});
     }
     function refreshDisc(){
       if(!lines.length){disc=null;discFor=-1;return;}
@@ -303,7 +325,8 @@ window.SB_OM=(function(){
       var bad1=phone.length>0&&!phoneOk(phone),bad2=phone2.length>0&&!phoneOk(phone2);
       phoneErr('f-phone-err',bad1?'رقم التليفون مش صح. اكتبه 11 رقم يبدأ بـ 01: 010 أو 011 أو 012 أو 015.':'');
       phoneErr('f-phone2-err',bad2?'الرقم التاني مش صح. اكتبه 11 رقم يبدأ بـ 01، أو سيب الخانة فاضية.':'');
-      var ready=lines.length>0&&name.trim().length>0&&phoneOk(phone)&&(phone2.length===0||phoneOk(phone2))&&addr.trim().length>=5&&halvesOk()&&!busy&&!sbClosed();
+      var z=zoneOf(zoneCode),zoneOk=!zonesOn()||(z&&z.online&&total()>=z.min);
+      var ready=lines.length>0&&name.trim().length>0&&phoneOk(phone)&&(phone2.length===0||phoneOk(phone2))&&addr.trim().length>=5&&halvesOk()&&!busy&&!sbClosed()&&zoneOk;
       var b=$('send');b.disabled=!ready;b.textContent=busy?'بيتبعت...':(sbClosed()?'المطعم مقفول دلوقتي':'إرسال الطلب');
     }
     function openHalf(){openSheet();var hs=$('om-cart').querySelector('select[data-hs]');if(hs)hs.scrollIntoView({block:'center'});}
@@ -328,6 +351,8 @@ window.SB_OM=(function(){
       else if(t.dataset.tx){var k2=+t.dataset.tx,x2=t.dataset.x;patch(k2,function(l){var a=l.extras||[];l.extras=a.indexOf(x2)>=0?a.filter(function(v){return v!==x2;}):a.concat([x2]);return l;});}
     });
     ['f-name','f-phone','f-phone2','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
+    $('om-total').addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-zone]'):null;if(!t)return;zoneCode=t.getAttribute('data-zone');renderTotals();renderBar();validate();});
+    loadZones();
     $('om-sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
     var pendingTotal=null;
     function submitOrder(expected){
@@ -338,7 +363,7 @@ window.SB_OM=(function(){
       var ph=normPhone($('f-phone').value),ph2=normPhone($('f-phone2').value);
       if(!phoneOk(ph)||(ph2&&!phoneOk(ph2))){busy=false;validate();return;}
       $('f-phone').value=ph;if(ph2)$('f-phone2').value=ph2;
-      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,loc:(window.SB_LOC&&SB_LOC.get())||null,expected_total:expected,items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
+      api.placeOrder({name:$('f-name').value,phone:ph,phone2:ph2||'',address:$('f-addr').value,note:$('f-note').value,loc:(window.SB_LOC&&SB_LOC.get())||null,expected_total:expected,zone:(zonesOn()?zoneCode:null),items:lines.map(function(l){return {id:l.id,qty:l.qty,extras:l.extras};})})
       .then(function(r){try{window.SB_LOC&&SB_LOC.clear();}catch(x){}var tok=(r&&typeof r==='object')?r.token:r;pendingTotal=null;lines=[];busy=false;disc=null;discFor=-1;$('om-sheet').classList.remove('on');renderAll();if(opt.onPlaced)opt.onPlaced(tok,r);})
       .catch(function(e){
         var m=String((e&&e.message)||e),pc=/price_changed\|(\d+)\|(\d+)\|(\d+)\|(\d+)/.exec(m);
@@ -347,7 +372,7 @@ window.SB_OM=(function(){
           err.textContent='السعر اتغير: '+(nw<expected?'الخصم بقى متاح ليك':'الخصم اتملى قبلك النهاردة')+'، الإجمالي بقى '+money(nw)+' جنيه بدل '+money(expected)+'. لو موافق اضغط «أكد بالسعر الجديد».';
           err.style.display='';if(rc)rc.style.display='';busy=false;validate();return;
         }
-        err.textContent=/closed/.test(m)?window.SB_HOURS.msg:/unknown item/.test(m)?'فيه صنف في طلبك مش متاح دلوقتي. حدّث الصفحة وجرّب تاني.':errText(e);
+        err.textContent=/choose zone/.test(m)?'اختار منطقة التوصيل الأول.':/min_order/.test(m)?'أقل أوردر للمنطقة دي أكبر من كده. زوّد صنف أو غيّر المنطقة.':/zone offline/.test(m)?'التوصيل بره المدينة بالاتفاق على واتساب. كلمنا.':/closed/.test(m)?window.SB_HOURS.msg:/unknown item/.test(m)?'فيه صنف في طلبك مش متاح دلوقتي. حدّث الصفحة وجرّب تاني.':errText(e);
         err.style.display='';busy=false;validate();
       });
     }

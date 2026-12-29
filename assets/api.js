@@ -23,6 +23,7 @@ window.SB_API = (() => {
         p_name: o.name.trim(), p_phone: o.phone.replace(/\s+/g, ''),
         p_phone2: (o.phone2 || '').trim() || null,
         p_address: o.address.trim(), p_note: o.note.trim() || null, p_items: o.items,
+        p_zone: o.zone || null,
       };
       // Optional map pin. Only sent when the customer set one, so the request is unchanged otherwise.
       if (o.loc && isFinite(o.loc.lat) && isFinite(o.loc.lng)) { body.p_lat = +o.loc.lat; body.p_lng = +o.loc.lng; }
@@ -30,6 +31,10 @@ window.SB_API = (() => {
       // create the order at a different total, so nothing is stored at a price they did not confirm.
       if (o.expected_total != null && isFinite(o.expected_total)) body.p_expected_total = Math.round(+o.expected_total);
       return call('/rest/v1/rpc/create_order', 'POST', body);
+    },
+    // Delivery zones and whether fees are live (server-side switch).
+    deliveryConfig() {
+      return call('/rest/v1/rpc/delivery_config', 'POST', {});
     },
     // First-order-of-the-day discount preview. The server decides the real discount at order time; this is display only.
     discount(subtotal) {
