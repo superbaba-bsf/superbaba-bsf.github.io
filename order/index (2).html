@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اطلب أونلاين من سوبر بابا | بيتزا وسندوتشات وتوصيل</title>
+<meta name="description" content="اطلب بيتزا وبرجر وكريسبي فراخ من سوبر بابا بني سويف مع توصيل.">
+<link rel="canonical" href="https://superbaba-bsf.github.io/order/">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#103d3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Super Baba">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../assets/sb-apple-180.png">
+<link rel="icon" href="../assets/sb-favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="wrap">
+  <section class="card" id="offers" style="display:none;border:2px solid #f0a92e;background:linear-gradient(180deg,#fffaf0,#fff3d6)">
+    <h2 style="margin:0 0 2px;font-size:20px;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="font-size:24px;line-height:1">🎁</span> أفضل العروض</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:13px">كومبو بسعر واحد، أوفر من إنك تطلبهم لوحدهم.</p>
+    <div id="sb-offers"></div>
+  </section>
+  <div class="sbo-hero"><img src="../assets/hero-baba.png" alt=""><div><h1>سوبر بابا</h1><p>بيتزا وسندوتشات</p></div></div>
+  <nav class="nav" aria-label="الصفحات">
+    <a href="../">الرئيسية</a>
+    <a href="../order/" class="on" aria-current="page">العميل</a>
+    <a href="../track/">تتبّع الطلب</a>
+    <a href="../menu/">المنيو</a>
+  </nav>
+
+  <div id="om-root"></div>
+
+  <p class="muted">الصور توضيحية</p>
+  <div id="track"></div>
+  <p class="muted" id="track-hint" style="display:none">احفظ لينك التتبع ده، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.</p>
+
+  <footer class="closing">سوبر بابا سوبر بجد. مواعيد الشغل يوميًا من 12 الظهر لـ 4 الفجر.</footer>
+  <div class="sb-credit" style="text-align:center;font-size:10px;opacity:.4;line-height:1.5;margin:4px 0 8px;pointer-events:none">محمد شعبان<br>آية مغاوري</div>
+  <div class="card" id="sb-appcard" style="display:none;padding:14px">
+    <div style="display:flex;align-items:center;gap:10px;margin:0 0 10px">
+      <img src="../assets/hero-baba.png" alt="" width="40" height="40" style="border-radius:10px;flex:0 0 auto;display:block">
+      <div style="flex:1;min-width:0">
+        <b style="font-size:15px;display:block">تطبيق سوبر بابا</b>
+        <span class="muted" style="font-size:13px">اطلب وتابع طلبك من موبايلك.</span>
+      </div>
+    </div>
+    <a class="btn" href="../apk/super-baba.apk" download="super-baba.apk" style="display:block;width:100%;text-align:center">حمّل التطبيق</a>
+  </div>
+</div>
+
+<script src="../assets/menu.js?v=45"></script>
+<script src="../assets/api.js?v=5"></script>
+<script src="../assets/track.js?v=4"></script>
+<script src="../assets/loc.js?v=2"></script>
+<script>
+const api=window.SB_API;
+const KEY='sb-order-token.v1';
+const elTrack=document.getElementById('track');
+const elHint=document.getElementById('track-hint');
+let token=localStorage.getItem(KEY)||'';
+// The tracking block shows only when this device has an order. Without one it stays hidden; /track/ keeps the phone lookup.
+function clearTrack(){elTrack.innerHTML='';elHint.style.display='none';}
+function mountTrack(){
+  window.SB_TRACK.mount(elTrack,token,{share:true});
+  elHint.style.display='';
+  elHint.innerHTML='لينك تتبع طلبك: <a href="../track/#'+token+'">افتح صفحة التتبع</a>. احفظه، تقدر تفتحه من أي موبايل وتشوف طلبك وصل فين.';
+}
+async function startTrack(){
+  if(!token){clearTrack();return;}
+  let o;
+  try{o=await api.track(token);}catch(e){mountTrack();return;}
+  if(!o){mountTrack();return;}
+  mountTrack();
+}
+if(token)startTrack();
+window.SB_OM.mount(document.getElementById('om-root'),{onPlaced:function(t){token=t;localStorage.setItem(KEY,t);mountTrack();if(window.SB_FEEDBACK)SB_FEEDBACK.refresh();window.scrollTo({top:0,behavior:'smooth'});}});
+try{window.SB_OM.offers(document.getElementById('sb-offers'));}catch(e){}
+</script>
+<script src="../assets/feedback.js?v=2"></script>
+<script src="../assets/pwa.js?v=5"></script>
+<script src="../assets/footer.js?v=43" defer></script>
+<script src="../assets/account.js?v=41" defer></script>
+<script>
+(function(){
+  var c=document.getElementById('sb-appcard'); if(!c) return;
+  var ua=navigator.userAgent||'';
+  var st=false; try{ st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){}
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var wv=/\bwv\b/.test(ua), q=/[?&]source=app/.test(location.search||'');
+  if(!st&&!wv&&!q&&!ios) c.style.display='block';
+})();
+</script>
+
+</body>
+</html>
