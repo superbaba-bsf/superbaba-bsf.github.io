@@ -334,7 +334,7 @@ window.SB_OM=(function(){
       var b=$('send');b.disabled=!ready;b.textContent=busy?'بيتبعت...':(sbClosed()?'المطعم مقفول دلوقتي':'إرسال الطلب');
     }
     function openHalf(){openSheet();var hs=$('om-cart').querySelector('select[data-hs]');if(hs)hs.scrollIntoView({block:'center'});}
-    function openSheet(){showClosed();refreshDisc();var pr=document.elementFromPoint(Math.round(window.innerWidth/2),6);var tp=pr?Math.max(0,pr.getBoundingClientRect().bottom):0;$('om-sheet').style.setProperty('--om-top',Math.round(tp+8)+'px');$('om-sheet').classList.add('on');}
+    function openSheet(){showClosed();refreshDisc();var pr=document.elementFromPoint(Math.round(window.innerWidth/2),6);var tp=pr?Math.max(0,Math.min(pr.getBoundingClientRect().bottom,window.innerHeight*0.35)):0;$('om-sheet').style.setProperty('--om-top',Math.round(tp+8)+'px');$('om-sheet').classList.add('on');}
     root.addEventListener('click',function(e){
       var t=e.target.closest('button');if(!t)return;
       if(t.dataset.p){add(t.dataset.p,t.dataset.x);if(t.dataset.open)openHalf();}
