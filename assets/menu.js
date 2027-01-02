@@ -263,6 +263,8 @@ window.SB_OM=(function(){
       var h='<div class="om-sum"><span>إجمالي الأصناف</span><b>'+money(t)+'</b></div>';
       if(d>0){
         h+='<div class="om-sum om-disc"><span>خصم '+(disc.percent||25)+'% (أول أوردر في اليوم)</span><b>−'+money(d)+'</b></div>';
+      } else if(disc && disc.available===false && disc.day_taken){
+        h+='<p class="om-note om-disc-used">الخصم ده لأول أوردر في اليوم بس — الرقم ده أخد خصمه النهاردة، والخصم بيرجع تاني بكرة.</p>';
       }
       if(zonesOn()){
         var z=zoneOf(zoneCode);
@@ -283,7 +285,7 @@ window.SB_OM=(function(){
       api.deliveryConfig().then(function(c){
         dz=c||null;renderTotals();
         var st=document.getElementById('om-zone-css');
-        if(dz&&dz.enabled&&!st){var s=document.createElement('style');s.id='om-zone-css';s.textContent='.om-zone{margin:8px 0 6px;padding:10px;border:1px solid var(--hair);border-radius:12px;background:#fff}.om-zone-t{font-size:13px;font-weight:700;margin-bottom:6px}.om-zones{display:flex;flex-wrap:wrap;gap:6px}.om-zones .sbo-chip{cursor:pointer;font:inherit;min-height:36px;line-height:1.4;text-align:right}.om-zone .om-note{margin:6px 0 0}';document.head.appendChild(s);}
+        if(dz&&dz.enabled&&!st){var s=document.createElement('style');s.id='om-zone-css';s.textContent='.om-zone{margin:8px 0 6px;padding:10px;border:1px solid var(--hair);border-radius:12px;background:#fff}.om-zone-t{font-size:13px;font-weight:700;margin-bottom:6px}.om-zones{display:flex;flex-wrap:wrap;gap:6px}.om-zones .sbo-chip{cursor:pointer;font:inherit;min-height:36px;line-height:1.4;text-align:right}.om-zone .om-note{margin:6px 0 0}.om-disc-used{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#fff7e6;border:1px solid #f0d9a8;font-size:13px;line-height:1.5;color:#7a5b12}';document.head.appendChild(s);}
         var nt=document.getElementById('om-fee-note');
         if(nt)nt.textContent=(dz&&dz.enabled)?'رسوم التوصيل بتتحدد حسب المنطقة اللي تختارها فوق، والدفع كاش للمندوب.':'مفيش دفع أونلاين من الصفحة. رسوم التوصيل والإجمالي النهائي بنأكدهم معاك قبل التنفيذ.';
         validate();
@@ -291,9 +293,11 @@ window.SB_OM=(function(){
     }
     function refreshDisc(){
       if(!lines.length){disc=null;discFor=-1;return;}
-      var t=total();clearTimeout(discT);
+      var ph=(($('f-phone')||{}).value||'').replace(/[^0-9]/g,'');clearTimeout(discT);
+      if(ph.length<11){disc=null;discFor=-1;renderTotals();renderBar();return;}
+      var t=total();
       discT=setTimeout(function(){
-        api.discount(t,($('f-phone')||{}).value||'').then(function(r){disc=r;discFor=t;renderTotals();renderBar();}).catch(function(){disc=null;discFor=-1;renderTotals();renderBar();});
+        api.discount(t,ph).then(function(r){disc=r;discFor=t;renderTotals();renderBar();}).catch(function(){disc=null;discFor=-1;renderTotals();renderBar();});
       },180);
     }
     function comboRow(l){if(isOffer(l))return '';var m=byId[l.id];if(m.kind==='sandwich'){var c=byId['cb'+l.id.slice(1)];if(!c||c.active===false)return '';return '<div class="sbo-chips om-cb"><label class="sbo-chip"><input type="checkbox" data-cb="'+l.key+'">خليها كومبو +'+(c.price-m.price)+' (بطاطس وحاجة ساقعة)</label></div>';}
