@@ -37,8 +37,8 @@ window.SB_API = (() => {
       return call('/rest/v1/rpc/delivery_config', 'POST', {});
     },
     // First-order-of-the-day discount preview. The server decides the real discount at order time; this is display only.
-    discount(subtotal) {
-      return call('/rest/v1/rpc/order_discount', 'POST', { p_subtotal: subtotal });
+    discount(subtotal, phone) {
+      return call('/rest/v1/rpc/order_discount', 'POST', { p_subtotal: subtotal, p_phone: phone || null });
     },
     // Full customer-facing tracking payload: status, steps timeline, items, courier.
     track(token) {
