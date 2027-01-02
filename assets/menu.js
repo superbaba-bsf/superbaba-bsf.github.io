@@ -293,7 +293,7 @@ window.SB_OM=(function(){
       if(!lines.length){disc=null;discFor=-1;return;}
       var t=total();clearTimeout(discT);
       discT=setTimeout(function(){
-        api.discount(t).then(function(r){disc=r;discFor=t;renderTotals();renderBar();}).catch(function(){disc=null;discFor=-1;renderTotals();renderBar();});
+        api.discount(t,($('f-phone')||{}).value||'').then(function(r){disc=r;discFor=t;renderTotals();renderBar();}).catch(function(){disc=null;discFor=-1;renderTotals();renderBar();});
       },180);
     }
     function comboRow(l){if(isOffer(l))return '';var m=byId[l.id];if(m.kind==='sandwich'){var c=byId['cb'+l.id.slice(1)];if(!c||c.active===false)return '';return '<div class="sbo-chips om-cb"><label class="sbo-chip"><input type="checkbox" data-cb="'+l.key+'">خليها كومبو +'+(c.price-m.price)+' (بطاطس وحاجة ساقعة)</label></div>';}
@@ -350,7 +350,7 @@ window.SB_OM=(function(){
       else if(t.dataset.hs){var k4=+t.dataset.hs,i4=+t.dataset.i,v4=t.value;patch(k4,function(l){var a=l.extras||[],hs=a.filter(isH),rest=a.filter(function(e){return !isH(e);});hs[i4]=v4;hs=hs.filter(Boolean);if(i4===0&&!v4)hs=[];l.extras=rest.concat(hs);return l;});}
       else if(t.dataset.tx){var k2=+t.dataset.tx,x2=t.dataset.x;patch(k2,function(l){var a=l.extras||[];l.extras=a.indexOf(x2)>=0?a.filter(function(v){return v!==x2;}):a.concat([x2]);return l;});}
     });
-    ['f-name','f-phone','f-phone2','f-addr'].forEach(function(i){$(i).addEventListener('input',validate);});
+    ['f-name','f-phone','f-phone2','f-addr'].forEach(function(i){$(i).addEventListener('input',function(){validate();if(i==='f-phone')refreshDisc();});});
     $('om-total').addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-zone]'):null;if(!t)return;zoneCode=t.getAttribute('data-zone');renderTotals();renderBar();validate();});
     loadZones();
     $('om-sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
